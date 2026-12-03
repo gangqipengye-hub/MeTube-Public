@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Window} from 'happy-dom';
+import search from '../../src/main/webapp/static/js/global-search.js';
+const wait=()=>new Promise(r=>setTimeout(r,15));
+test('global search routes only typed positive IDs',()=>{
+ assert.equal(search.hitHref('video',7),'#watch/7');
+ assert.equal(search.hitHref('music',8),'#music?track=8');
+ assert.equal(search.hitHref('anime',9),'#animeDetail/9');
+ assert.equal(search.hitHref('bad',1),null);
+ assert.equal(search.hitHref('video',-1),null);
+});
+test('debounced header search rejects stale results, renders safe text and supports keyboard navigation',async t=>{
+ const win=new Window({url:'https://fixture.invalid/'});t.after(()=>win.happyDOM.close());
+ const d=win.document;d.body.innerHTML='<form><input></form><section hidden><p data-search-status></p><div data-search-groups></div></section><main tabindex="0"></main>';
+ const form=d.querySelector('form'),panel=d.querySelector('section'),input=form.querySelector('input'),main=d.querySelector('main');
+ let owner='1',pending=[],calls=[];
+ const controller=search.bind({document:d,form,panel,active:()=>owner,request:(keyword,signal)=>{calls.push(keyword);return new Promise(resolve=>pending.push({resolve,signal}));},searchHref:k=>'#search?keyword='+encodeURIComponent(k),delay:0});
+ t.after(()=>controller.dispose());
+ const key=(el,k)=>el.dispatchEvent(new win.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+ main.focus();key(main,'/');assert.equal(d.activeElement,input);
+ const type=value=>{input.value=value;input.dispatchEvent(new win.Event('input'));};
+ type('old');await wait();type('new');await wait();assert.deepEqual(calls,['old','new']);assert.equal(pending[0].signal.aborted,true);
+ pending[1].resolve({groups:[{kind:'video',items:[{id:2,title:'<img>',subtitle:'creator'}]},{kind:'music',items:[{id:3,title:'song'}]}]});await wait();
+ pending[0].resolve({groups:[{kind:'video',items:[{id:1,title:'stale'}]}]});await wait();
+ assert.equal(panel.querySelector('img'),null);assert.match(panel.textContent,/<img>/);assert.doesNotMatch(panel.textContent,/stale/);
+ assert.equal(panel.querySelector('a').getAttribute('href'),'#watch/2');
+ key(input,'ArrowDown');assert.equal(d.activeElement,panel.querySelector('a'));key(d.activeElement,'Escape');assert.equal(panel.hidden,true);
+ type('private');await wait();owner='2';pending[2].resolve({groups:[{kind:'anime',items:[{id:5,title:'private'}]}]});await wait();assert.doesNotMatch(panel.textContent,/private/);
+ controller.close(true);assert.equal(input.value,'');
+});

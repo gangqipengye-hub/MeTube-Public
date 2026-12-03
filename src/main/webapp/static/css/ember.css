@@ -1,0 +1,29 @@
+/* Glyph Ember on the login hero. The canvas is a background layer; the copy
+   stays on top, and the sakura photograph is only removed while the engine is
+   mounted (.has-ember), so a JS failure keeps the original background. */
+.auth-intro.has-ember{background-image:none;background-color:var(--ember-bg,#050406)}
+.auth-intro.has-ember::before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:66%;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 100%,rgba(255,119,139,.34),rgba(123,61,255,.16) 42%,transparent 72%);
+ filter:blur(20px);opacity:calc(.55 + var(--ember-glow,.35));
+}
+/* Keep the headline and subcopy legible without dimming the white-hot bed. */
+.auth-intro.has-ember::after{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:linear-gradient(180deg,#050406 0%,rgba(5,4,6,.94) 30%,rgba(5,4,6,.55) 52%,transparent 70%);
+}
+.auth-intro.has-ember .ember-canvas{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;pointer-events:auto}
+.auth-intro.has-ember .brand,
+.auth-intro.has-ember .auth-copy,
+.auth-intro.has-ember .auth-foot{position:relative;z-index:3}
+.auth-intro.has-ember .auth-foot{
+ z-index:3;margin-bottom:84px;
+ text-shadow:0 1px 12px #000,0 0 6px #000;
+}
+.auth-intro.has-ember .auth-tags span{background:#0009;border-color:#ffffff33}
+@media(max-width:900px){
+ .auth-intro{min-height:340px}
+ .auth-intro.has-ember{justify-content:flex-start}
+ .auth-intro.has-ember .auth-copy{margin-top:26px}
+ .auth-intro.has-ember::after{background:linear-gradient(180deg,#050406 0%,#050406 82%,rgba(5,4,6,.95) 88%,transparent 96%)}
+}

@@ -1,0 +1,80 @@
+/* Line Sidebar — pointer proximity lifts the nearest navigation row.
+ * Values are written by line-sidebar.js through --ls-effect; static states
+ * below keep active/folded/narrow layouts readable without the script.
+ */
+.sidebar nav[data-line-sidebar] > a {
+  --ls-effect: 0;
+  translate: calc(var(--ls-effect) * 3px) 0;
+}
+
+.sidebar nav[data-line-sidebar] > a.active {
+  --ls-effect: .35;
+}
+
+.sidebar nav[data-line-sidebar] .ls-marker {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 2px;
+  height: calc(6px + var(--ls-effect) * 14px);
+  border-radius: 2px;
+  background: var(--primary);
+  opacity: calc(var(--ls-effect) * .7);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sidebar nav[data-line-sidebar] .ui-icon {
+  scale: calc(1 + var(--ls-effect) * .06);
+}
+
+.sidebar nav[data-line-sidebar].is-line-moving > a {
+  will-change: translate;
+}
+
+.sidebar nav[data-line-sidebar].is-line-moving .ui-icon {
+  will-change: scale;
+}
+
+body.sidebar-collapsed .sidebar nav[data-line-sidebar] > a,
+body.sidebar-collapsed .sidebar nav[data-line-sidebar] > a.active {
+  translate: none;
+}
+
+body.sidebar-collapsed .sidebar nav[data-line-sidebar] .ls-marker {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar nav[data-line-sidebar] .ui-icon {
+  scale: none;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .sidebar nav[data-line-sidebar] > a,
+  .sidebar nav[data-line-sidebar] > a.active {
+    translate: none;
+  }
+
+  .sidebar nav[data-line-sidebar] .ls-marker {
+    display: none;
+  }
+
+  .sidebar nav[data-line-sidebar] .ui-icon {
+    scale: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar nav[data-line-sidebar] > a,
+  .sidebar nav[data-line-sidebar] > a.active {
+    translate: none;
+  }
+
+  .sidebar nav[data-line-sidebar] .ls-marker {
+    display: none;
+  }
+
+  .sidebar nav[data-line-sidebar] .ui-icon {
+    scale: none;
+  }
+}

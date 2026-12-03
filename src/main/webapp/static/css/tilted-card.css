@@ -1,0 +1,67 @@
+/* TiltedCard — 3D spring poster tilt & specular glare ported from React Bits TiltedCard */
+
+.tilted-card[data-tc-live="1"] {
+  transform-style: preserve-3d;
+}
+
+.tc-glare-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.anime-page .anime-card.tilted-card[data-tc-live="1"]:hover,
+.tilted-card.tilted-card[data-tc-live="1"][data-tc-active="true"],
+.tilted-card.tilted-card[data-tc-live="1"][data-tc-settling="true"] {
+  transform: perspective(900px) translate3d(0, var(--tc-ty, 0px), 0)
+    rotateX(var(--tc-rx, 0deg)) rotateY(var(--tc-ry, 0deg))
+    scale(var(--tc-scale, 1));
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tilted-card.tilted-card[data-tc-live="1"][data-tc-active="true"],
+.tilted-card.tilted-card[data-tc-live="1"][data-tc-settling="true"] {
+  will-change: transform;
+}
+
+.tilted-card__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--tc-glare-o, 0);
+  background: radial-gradient(
+    circle 180px at var(--tc-glare-x, 50%) var(--tc-glare-y, 50%),
+    rgba(255, 252, 245, 0.34),
+    rgba(255, 250, 240, 0.1) 42%,
+    transparent 72%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 180ms ease;
+}
+
+body.theme-dark .tilted-card__glare {
+  background: radial-gradient(
+    circle 190px at var(--tc-glare-x, 50%) var(--tc-glare-y, 50%),
+    rgba(168, 224, 255, 0.28),
+    rgba(255, 255, 255, 0.08) 44%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+}
+
+html[data-glass="off"] .tilted-card__glare {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .tilted-card__glare {
+    display: none;
+  }
+
+  .tilted-card.tilted-card[data-tc-live="1"][data-tc-active="true"],
+  .tilted-card.tilted-card[data-tc-live="1"][data-tc-settling="true"] {
+    transform: none;
+    will-change: auto;
+  }
+}

@@ -1,0 +1,44 @@
+/* Page header title shine.
+   Concept adapted from React Bits Shiny Text:
+   https://reactbits.dev/text-animations/shiny-text
+   glass-shell.css already paints the aqua gradient; this layer adds the soft
+   highlight that travels across the real glyphs. The first background is the
+   shine, the second keeps the cool aqua base. */
+body[data-page]:not([data-page="auth"]) .page-heading h1 .decrypt-text.is-shiny-title {
+  background-image:
+    linear-gradient(102deg,
+      rgba(255, 255, 255, 0) 42%,
+      rgba(255, 255, 255, .08) 45%,
+      rgba(255, 255, 255, .45) 48%,
+      rgba(255, 255, 255, .95) 50%,
+      rgba(255, 255, 255, .45) 52%,
+      rgba(255, 255, 255, .08) 55%,
+      rgba(255, 255, 255, 0) 58%),
+    linear-gradient(110deg, #9ee9ff, #7ef0dd 34%, #a9f5ea 50%, #7cdfd4 66%, #8fc9ff);
+  background-size: 240% 100%, 100% 100%;
+  background-position: 0% 0, 0 0;
+  background-repeat: no-repeat, no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-title-sweep 6.8s cubic-bezier(.42, 0, .26, 1) infinite;
+}
+
+/* A pointer visit replays the pass immediately instead of waiting out the
+   rest of the loop. Removing the class hands the element back to the sweep.
+   These overrides repeat the theme prefix so they outrank the sweep rule. */
+body[data-page]:not([data-page="auth"]) .page-heading h1 .decrypt-text.is-shiny-title.is-shiny-restart { animation: none; }
+
+body[data-page]:not([data-page="auth"]) .page-heading h1 .decrypt-text.is-shiny-title.is-shiny-paused { animation-play-state: paused; }
+
+@keyframes shiny-title-sweep {
+  0%, 68% { background-position: 0% 0, 0 0; }
+  100% { background-position: 100% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page]:not([data-page="auth"]) .page-heading h1 .decrypt-text.is-shiny-title {
+    animation: none;
+    background-position: 0% 0, 0 0;
+  }
+}

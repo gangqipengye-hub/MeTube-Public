@@ -1,0 +1,97 @@
+/* Squish Switch. Concept adapted from React Bits Squish Switch:
+ * https://www.reactbits.dev/micro/squish-switch */
+.squish-switch {
+  --ss-w: 62px;
+  --ss-h: 24px;
+  --ss-inset: 3px;
+  --ss-thumb: 18px;
+  --ss-travel: calc(var(--ss-w) - var(--ss-thumb) - var(--ss-inset) * 2);
+  --ss-track: rgba(238, 234, 226, .14);
+  --ss-track-on: linear-gradient(180deg, rgba(46, 200, 218, .55), rgba(13, 95, 109, .65));
+  --ss-thumb-color: #9aa4ae;
+  --ss-thumb-on: #eafeff;
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.squish-switch::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.squish-switch__track {
+  position: relative;
+  display: block;
+  width: var(--ss-w);
+  height: var(--ss-h);
+  border-radius: 12px;
+  background: var(--ss-track);
+  box-shadow: inset 0 0 0 1px rgba(238, 234, 226, .1);
+  transition: background-color 320ms ease, box-shadow 320ms ease;
+}
+
+.squish-switch[data-on] .squish-switch__track,
+.squish-switch[data-peek="on"] .squish-switch__track {
+  background: var(--ss-track-on);
+  box-shadow: inset 0 0 0 1px rgba(46, 200, 218, .45);
+}
+
+.squish-switch__thumb {
+  position: absolute;
+  top: var(--ss-inset);
+  left: var(--ss-inset);
+  width: var(--ss-thumb);
+  height: var(--ss-thumb);
+  border-radius: 9px;
+  background: var(--ss-thumb-color);
+  transform: translateX(0);
+  transition: transform 320ms cubic-bezier(.23, 1, .32, 1), background-color 320ms ease;
+}
+
+.squish-switch[data-on] .squish-switch__thumb,
+.squish-switch[data-peek="on"] .squish-switch__thumb {
+  background: var(--ss-thumb-on);
+}
+
+.squish-switch[data-on]:not([data-peek]) .squish-switch__thumb,
+.squish-switch[data-peek="on"] .squish-switch__thumb {
+  transform: translateX(var(--ss-travel));
+}
+
+.squish-switch[data-peek="off"] .squish-switch__thumb {
+  transform: translateX(0);
+}
+
+.squish-switch:focus-visible {
+  outline: 2px solid #2ec8da;
+  outline-offset: 3px;
+}
+
+.squish-switch[aria-disabled="true"] {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.admin-status-label {
+  margin-left: 8px;
+  color: var(--text-muted, #969da5);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squish-switch__track,
+  .squish-switch__thumb {
+    transition: none;
+  }
+}

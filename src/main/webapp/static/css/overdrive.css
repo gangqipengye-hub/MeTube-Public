@@ -1,0 +1,126 @@
+/* ============================================================
+   MeTube OVERDRIVE · 霓虹过载增强层
+   在既有红黑赛博朋克 HUD 之上叠加的独立增强模块：
+   ① 主题升级：霓虹渐变 / 光泽材质 / 深空底色
+   ② 光影动效：按钮扫光、霓虹辉光、渐变描边
+   ③ 3D 沉浸：卡片与 Hero 的鼠标视差 / 磁吸倾斜
+   全部尊重 prefers-reduced-motion；纯 CSS 叠加，不改动既有交互。
+   ============================================================ */
+
+:root{
+  --od-a:#ff2d55;              /* 品红霓虹 */
+  --od-b:#ff6b35;              /* 橙 */
+  --od-c:#7f5bff;              /* 紫 */
+  --od-d:#22e0ff;              /* 青 */
+  --od-grad:linear-gradient(120deg,#ffb347,#ff2d55 46%,#b14bff);
+  --od-grad-soft:linear-gradient(120deg,#ff6b3540,#ff2d5530 50%,#7f5bff38);
+  --od-border:linear-gradient(135deg,rgba(255,77,109,.72),rgba(147,90,255,.55) 48%,rgba(34,224,255,.62));
+  --od-glow-a:0 0 6px rgba(255,45,85,.55),0 0 20px rgba(255,45,85,.26);
+  --od-glow-b:0 0 7px rgba(34,224,255,.5),0 0 24px rgba(127,91,255,.30);
+  --od-glow-c:0 0 8px rgba(255,107,53,.6),0 0 26px rgba(177,75,255,.32);
+}
+
+/* ---------- ① 深空底色：在既有纯黑之上叠一层微妙霓虹渐变 ---------- */
+body{
+  background-image:
+    radial-gradient(120% 90% at 12% -8%, rgba(127,91,255,.16), transparent 55%),
+    radial-gradient(110% 85% at 92% 0%, rgba(34,224,255,.10), transparent 50%),
+    radial-gradient(130% 100% at 50% 115%, rgba(255,45,85,.13), transparent 60%),
+    var(--bg-page);
+  background-color:var(--bg-page);
+  background-attachment:fixed;
+}
+
+/* ---------- 霓虹辉光标题（不破坏既有 decrypt/blur 动画） ---------- */
+.home-experience .discover-heading h1,
+.page-heading h1,
+.auth-intro h1{
+  text-shadow:0 0 10px rgba(255,45,85,.30),0 0 30px rgba(127,91,255,.18),0 0 60px rgba(34,224,255,.12);
+}
+.home-experience .discover-heading h1 .rb-title-accent,
+.page-heading h1 .decrypt-text{
+  background:var(--od-grad);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 0 14px rgba(255,45,85,.35));
+}
+.home-experience .discover-heading h1 .red-period{color:#ff2d55;text-shadow:0 0 12px rgba(255,45,85,.9);}
+
+/* ---------- ② 主按钮：霓虹渐变 + 能量扫光 ---------- */
+.button.primary:not(:disabled):not([aria-disabled="true"]){
+  position:relative;
+  background:var(--od-grad);
+  border-color:transparent;
+  overflow:hidden;
+  box-shadow:var(--od-glow-a);
+}
+.button.primary:not(:disabled):not([aria-disabled="true"])::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.42) 50%,transparent 70%);
+  transform:translateX(-130%);
+  transition:transform .55s ease;
+  pointer-events:none;
+}
+.button.primary:not(:disabled):not([aria-disabled="true"]):hover::after{transform:translateX(130%);}
+.button.primary:not(:disabled):not([aria-disabled="true"]):hover{box-shadow:var(--od-glow-a),0 0 34px rgba(177,75,255,.45);}
+
+/* ---------- 渐变描边卡片：光泽 + 霓虹边框 ---------- */
+.video-card,.resume-card,.artwork-card,.playlist-card{
+  position:relative;
+}
+.video-card::before,.resume-card::before,.artwork-card::before,.playlist-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:var(--od-border);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .28s ease;pointer-events:none;z-index:2;
+}
+.video-card:hover::before,.resume-card:hover::before,.artwork-card:hover::before,.playlist-card:hover::before{opacity:1;}
+.video-card:hover,.resume-card:hover,.artwork-card:hover,.playlist-card:hover{
+  box-shadow:0 0 0 1px rgba(255,77,109,.28),0 12px 40px rgba(10,6,24,.55),0 0 30px rgba(127,91,255,.18);
+}
+
+/* 顶部内高光（光泽材质） */
+.video-card .cover-wrap::after,.resume-card .cover-wrap::after,.artwork-card img::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 34%);
+  pointer-events:none;
+}
+
+/* ---------- 导航高亮：选中项霓虹发光 ---------- */
+.sidebar nav>a.active .ui-icon{filter:drop-shadow(0 0 6px rgba(34,224,255,.7));}
+.sidebar nav>a.active{text-shadow:0 0 14px rgba(34,224,255,.35);}
+
+/* ---------- 顶部搜索框聚焦光晕 ---------- */
+.search:focus-within{box-shadow:0 0 0 1px rgba(34,224,255,.55),0 0 22px rgba(127,91,255,.22);}
+
+/* ---------- 进度条 / 计数霓虹 ---------- */
+progress{filter:drop-shadow(0 0 6px rgba(255,45,85,.55));}
+
+/* ---------- ③ 3D 视差过渡（JS 设置 transform，CSS 提供缓动） ---------- */
+.od-tilt{
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .18s ease-out;
+}
+.od-tilt .od-layer{transform-style:preserve-3d;}
+
+/* 分隔信号条霓虹 */
+.section-heading h2{
+  text-shadow:0 0 12px rgba(255,45,85,.22),0 0 34px rgba(127,91,255,.14);
+}
+
+/* ---------- 星云背景层层级：内容之上、body 底色之下 ---------- */
+.od-nebula{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;}
+#shell,#auth-page{position:relative;z-index:1;}
+
+/* ---------- reduced-motion：全部关闭 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .button.primary:not(:disabled)::after{display:none;}
+  .home-experience .discover-heading h1 .rb-title-accent,
+  .page-heading h1 .decrypt-text{background:none;color:inherit;filter:none;}
+  .home-experience .discover-heading h1 .red-period{text-shadow:none;}
+  .od-tilt{transition:none;}
+}

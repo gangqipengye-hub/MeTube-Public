@@ -1,0 +1,56 @@
+.metube-personal-checkpoints {
+    margin-block: 18px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.metube-personal-checkpoints [hidden] { display: none !important; }
+.metube-personal-checkpoints .pcp-heading,
+.metube-personal-checkpoints .pcp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+.metube-personal-checkpoints .pcp-heading { justify-content: space-between; }
+.metube-personal-checkpoints .pcp-heading h2 { margin: 0; }
+.metube-personal-checkpoints .pcp-body { margin-top: 16px; }
+.metube-personal-checkpoints .pcp-fields { display: grid; gap: 12px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.metube-personal-checkpoints .pcp-fields > label { display: grid; gap: 6px; font-size: 13px; }
+.metube-personal-checkpoints input[type=text] {
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border-radius: 9px;
+    padding: 9px 10px;
+    border: 1px solid color-mix(in srgb,currentColor 25%,transparent);
+    background: color-mix(in srgb,currentColor 4%,transparent);
+}
+.metube-personal-checkpoints .pcp-status { min-height: 24px; font-size: 13px; }
+.metube-personal-checkpoints .pcp-list { display: grid; gap: 8px; }
+.metube-personal-checkpoints .pcp-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid color-mix(in srgb,currentColor 20%,transparent);
+    border-radius: 12px;
+}
+.metube-personal-checkpoints .pcp-copy { display: grid; gap: 4px; min-width: 0; flex: 1 1 160px; }
+.metube-personal-checkpoints .pcp-copy span { font-size: 12px; }
+.metube-personal-checkpoints .pcp-preview {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid color-mix(in srgb,currentColor 20%,transparent);
+    border-radius: 12px;
+}
+.metube-personal-checkpoints .pcp-preview h3,
+.metube-personal-checkpoints .pcp-preview p { margin: 0; }
+.metube-personal-checkpoints .pcp-preview ul { margin: 0; padding-inline-start: 20px; }
+.metube-personal-checkpoints .pcp-confirm { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.metube-personal-checkpoints .pcp-confirm input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: #198e85; }
+.metube-personal-checkpoints :focus-visible { outline: 2px solid #198e85; outline-offset: 2px; }

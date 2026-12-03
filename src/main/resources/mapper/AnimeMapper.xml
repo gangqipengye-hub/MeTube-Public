@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.yingku.mapper.AnimeMapper">
+ <select id="rules" resultType="cn.yingku.entity.AnimeRule">
+  SELECT id,user_id,name,version,base_url,search_url,search_list,search_name,search_result,
+   chapter_roads,chapter_result,search_mode,chapter_mode,search_api_config,chapter_api_config,
+   anti_crawler_config,user_agent,referer,enabled,create_time,update_time
+  FROM anime_rule WHERE user_id=#{uid} ORDER BY update_time DESC,id DESC LIMIT 200
+ </select>
+ <select id="rule" resultType="cn.yingku.entity.AnimeRule">
+  SELECT * FROM anime_rule WHERE id=#{id} AND user_id=#{uid}
+ </select>
+ <insert id="insertRule" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO anime_rule(user_id,name,version,base_url,search_url,search_list,search_name,search_result,
+   chapter_roads,chapter_result,search_mode,chapter_mode,search_api_config,chapter_api_config,
+   anti_crawler_config,user_agent,referer,enabled)
+  VALUES(#{userId},#{name},#{version},#{baseUrl},#{searchUrl},#{searchList},#{searchName},#{searchResult},
+   #{chapterRoads},#{chapterResult},#{searchMode},#{chapterMode},#{searchApiConfig},#{chapterApiConfig},
+   #{antiCrawlerConfig},#{userAgent},#{referer},#{enabled})
+ </insert>
+ <update id="updateRule">
+  UPDATE anime_rule SET name=#{name},version=#{version},base_url=#{baseUrl},search_url=#{searchUrl},
+   search_list=#{searchList},search_name=#{searchName},search_result=#{searchResult},
+   chapter_roads=#{chapterRoads},chapter_result=#{chapterResult},search_mode=#{searchMode},chapter_mode=#{chapterMode},
+   search_api_config=#{searchApiConfig},chapter_api_config=#{chapterApiConfig},anti_crawler_config=#{antiCrawlerConfig},
+   user_agent=#{userAgent},referer=#{referer},enabled=#{enabled}
+  WHERE id=#{id} AND user_id=#{userId}
+ </update>
+ <update id="setRuleEnabled">
+  UPDATE anime_rule SET enabled=#{enabled} WHERE id=#{id} AND user_id=#{uid}
+ </update>
+ <delete id="deleteRule">DELETE FROM anime_rule WHERE id=#{id} AND user_id=#{uid}</delete>
+ <select id="countRules" resultType="int">SELECT COUNT(*) FROM anime_rule WHERE user_id=#{uid}</select>
+ <select id="animeDefaultsSeeded" resultType="boolean">SELECT anime_defaults_seeded FROM `user` WHERE id=#{uid}</select>
+ <update id="markAnimeDefaultsSeeded">UPDATE `user` SET anime_defaults_seeded=TRUE WHERE id=#{uid}</update>
+ <select id="countSeriesByRule" resultType="int">
+  SELECT COUNT(*) FROM anime_series WHERE user_id=#{uid} AND rule_id=#{ruleId}
+ </select>
+ <select id="countEpisodesByRule" resultType="int">
+  SELECT COUNT(*) FROM anime_episode e JOIN anime_series s ON s.id=e.series_id
+  WHERE s.user_id=#{uid} AND s.rule_id=#{ruleId}
+ </select>
+ <select id="countProgressByRule" resultType="int">
+  SELECT COUNT(*) FROM anime_progress p JOIN anime_series s ON s.id=p.series_id
+  WHERE p.user_id=#{uid} AND s.rule_id=#{ruleId}
+ </select>
+
+ <sql id="seriesProjection">
+  s.id,s.user_id,s.rule_id,s.source_key,s.title,s.cover,s.description,s.source_url,s.create_time,s.last_open_time,
+  r.name rule_name,
+  (SELECT p.episode_id FROM anime_progress p WHERE p.user_id=#{uid} AND p.series_id=s.id ORDER BY p.last_watch_time DESC,p.id DESC LIMIT 1) last_episode_id,
+  (SELECT e.episode_name FROM anime_episode e JOIN anime_progress p ON p.episode_id=e.id WHERE p.user_id=#{uid} AND p.series_id=s.id ORDER BY p.last_watch_time DESC,p.id DESC LIMIT 1) last_episode_name,
+  (SELECT p.position_sec FROM anime_progress p WHERE p.user_id=#{uid} AND p.series_id=s.id ORDER BY p.last_watch_time DESC,p.id DESC LIMIT 1) progress,
+  (SELECT p.duration_sec FROM anime_progress p WHERE p.user_id=#{uid} AND p.series_id=s.id ORDER BY p.last_watch_time DESC,p.id DESC LIMIT 1) duration,
+  (SELECT p.last_watch_time FROM anime_progress p WHERE p.user_id=#{uid} AND p.series_id=s.id ORDER BY p.last_watch_time DESC,p.id DESC LIMIT 1) last_watch_time
+ </sql>
+ <select id="series" resultType="cn.yingku.entity.AnimeSeries">
+  SELECT <include refid="seriesProjection"/> FROM anime_series s JOIN anime_rule r ON r.id=s.rule_id
+  WHERE s.user_id=#{uid} ORDER BY s.last_open_time DESC,s.id DESC LIMIT 200
+ </select>
+ <select id="seriesById" resultType="cn.yingku.entity.AnimeSeries">
+  SELECT <include refid="seriesProjection"/> FROM anime_series s JOIN anime_rule r ON r.id=s.rule_id
+  WHERE s.id=#{id} AND s.user_id=#{uid}
+ </select>
+ <select id="seriesBySource" resultType="cn.yingku.entity.AnimeSeries">
+  SELECT <include refid="seriesProjection"/> FROM anime_series s JOIN anime_rule r ON r.id=s.rule_id
+  WHERE s.user_id=#{uid} AND s.rule_id=#{ruleId} AND s.source_key=#{sourceKey}
+ </select>
+ <insert id="insertSeries" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO anime_series(user_id,rule_id,source_key,title,cover,description,source_url)
+  VALUES(#{userId},#{ruleId},#{sourceKey},#{title},#{cover},#{description},#{sourceUrl})
+ </insert>
+ <update id="touchSeries">UPDATE anime_series SET last_open_time=CURRENT_TIMESTAMP WHERE id=#{id}</update>
+ <update id="updateSeriesMeta">UPDATE anime_series SET title=#{title}, cover=#{cover} WHERE id=#{id}</update>
+ <delete id="deleteSeries">DELETE FROM anime_series WHERE id=#{id} AND user_id=#{uid}</delete>
+
+ <select id="episodes" resultType="cn.yingku.entity.AnimeEpisode">
+  SELECT e.id,e.series_id,e.road_name,e.episode_name,e.episode_index,e.page_url,e.resolved_url,e.resolved_kind,
+   e.resolved_at,e.resolve_error,COALESCE(p.position_sec,0) progress,COALESCE(p.duration_sec,0) duration
+  FROM anime_episode e LEFT JOIN anime_progress p ON p.episode_id=e.id AND p.user_id=#{uid}
+  WHERE e.series_id=#{seriesId} ORDER BY e.episode_index,e.id
+ </select>
+ <select id="episode" resultType="cn.yingku.entity.AnimeEpisode">SELECT * FROM anime_episode WHERE id=#{id}</select>
+ <delete id="clearEpisodes">DELETE FROM anime_episode WHERE series_id=#{seriesId}</delete>
+ <select id="maxEpisodeIndex" resultType="int">
+  SELECT COALESCE(MAX(episode_index),-1) FROM anime_episode WHERE series_id=#{seriesId}
+ </select>
+ <insert id="insertEpisode" useGeneratedKeys="true" keyProperty="id">
+  INSERT INTO anime_episode(series_id,road_name,episode_name,episode_index,page_url)
+  VALUES(#{seriesId},#{roadName},#{episodeName},#{episodeIndex},#{pageUrl})
+ </insert>
+ <update id="resolved">
+  UPDATE anime_episode SET resolved_url=#{url},resolved_kind=#{kind},resolved_at=CURRENT_TIMESTAMP,resolve_error=#{error}
+  WHERE id=#{id}
+ </update>
+
+ <select id="progress" resultType="cn.yingku.entity.AnimeProgress">
+  SELECT * FROM anime_progress WHERE user_id=#{uid} AND episode_id=#{episodeId}
+ </select>
+ <insert id="upsertProgress">
+  INSERT INTO anime_progress(user_id,series_id,episode_id,position_sec,duration_sec)
+  VALUES(#{userId},#{seriesId},#{episodeId},#{positionSec},#{durationSec})
+  ON DUPLICATE KEY UPDATE position_sec=VALUES(position_sec),duration_sec=VALUES(duration_sec),last_watch_time=CURRENT_TIMESTAMP
+ </insert>
+</mapper>

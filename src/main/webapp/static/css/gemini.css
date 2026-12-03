@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Gemini flowing glow - pre-baked mesh edition
+   ==========================================================================
+   Zero DOM: the player state lives in data-gemini-glow on .player-wrap; the
+   search box and video cards use their existing selectors only. The mesh is a
+   static custom property, so the state machine never regenerates a gradient.
+   ========================================================================== */
+
+:root{
+ --gemini-mesh:
+  radial-gradient(circle at 20% 20%,#4285f4 0%,transparent 55%),
+  radial-gradient(circle at 80% 20%,#9b72cb 0%,transparent 55%),
+  radial-gradient(circle at 80% 80%,#d96570 0%,transparent 55%),
+  radial-gradient(circle at 20% 80%,#4b90ff 0%,transparent 55%),
+  linear-gradient(120deg,#4285f4,#9b72cb,#d96570,#4b90ff,#4285f4);
+}
+
+/* ---------- Player: attribute engine ---------- */
+[data-gemini-glow]{position:relative;isolation:isolate;--glow-opacity:0;--glow-speed:6s;--glow-blur:12px;--border-speed:3s}
+[data-gemini-glow]::before{
+ content:"";position:absolute;inset:-6px;border-radius:inherit;background-image:var(--gemini-mesh);background-size:300% 300%;
+ filter:blur(var(--glow-blur));opacity:var(--glow-opacity);z-index:-1;pointer-events:none;
+ will-change:background-position,opacity,transform;transform:translate3d(0,0,0);backface-visibility:hidden;
+ transition:opacity .4s cubic-bezier(.22,1,.36,1);
+ animation:gemini-flow var(--glow-speed) ease-in-out infinite alternate;animation-play-state:paused;
+}
+[data-gemini-glow]::after{
+ content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:2px;pointer-events:none;
+ background-image:linear-gradient(90deg,#4285f4,#9b72cb,#d96570,#4b90ff,#9b72cb,#4285f4);background-size:300% 100%;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ opacity:calc(var(--glow-opacity) * 1.2);z-index:2;
+ will-change:background-position,opacity;transform:translate3d(0,0,0);
+ transition:opacity .35s ease;
+ animation:gemini-border-slide var(--border-speed) linear infinite;animation-play-state:paused;
+}
+[data-gemini-glow="loading"]{--glow-opacity:.85;--glow-speed:1.8s;--border-speed:1.5s}
+[data-gemini-glow="loading"]::before{animation:gemini-flow var(--glow-speed) ease-in-out infinite alternate,gemini-gpu-pulse 1.2s ease-in-out infinite alternate;animation-play-state:running}
+[data-gemini-glow="loading"]::after{animation-play-state:running}
+[data-gemini-glow="playing"]{--glow-opacity:.22;--glow-speed:10s;--border-speed:8s}
+[data-gemini-glow="playing"]::before{animation-play-state:running}
+[data-gemini-glow="playing"]::after{opacity:.15;animation-play-state:running}
+[data-gemini-glow="idle"]{--glow-opacity:0}
+[data-gemini-glow="idle"]::before,[data-gemini-glow="idle"]::after{animation-play-state:paused}
+[data-gemini-glow="error"]{--glow-opacity:.9;--gemini-mesh:linear-gradient(90deg,#ef4444,#f97316,#dc2626,#ef4444)}
+[data-gemini-glow="error"]::before,[data-gemini-glow="error"]::after{background-image:var(--gemini-mesh);animation:gemini-gpu-pulse .8s ease-in-out infinite alternate;animation-play-state:running}
+[data-gemini-glow]:has(video:fullscreen)::before,[data-gemini-glow]:has(video:fullscreen)::after{display:none}
+
+/* Keep the native video inside the rounded frame once the halo needs to paint outside. */
+.player-wrap{overflow:visible}
+.player-wrap>video{border-radius:inherit}
+
+/* ---------- Search: pure :has() focus, same mesh ---------- */
+.search{position:relative;overflow:visible;isolation:isolate}
+.search input{border-radius:22px 0 0 22px}
+.search button{border-radius:0 22px 22px 0}
+.search::before{
+ content:"";position:absolute;inset:-3px;border-radius:26px;pointer-events:none;z-index:-1;
+ background-image:linear-gradient(90deg,#4285f4,#9b72cb,#d96570,#4b90ff,#4285f4);background-size:300% 100%;
+ filter:blur(8px);opacity:0;transform:translate3d(0,0,0);transition:opacity .3s ease;
+ animation:gemini-border-slide 2.5s linear infinite;animation-play-state:paused;
+}
+.search::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background-image:linear-gradient(90deg,#4285f4,#9b72cb,#d96570,#4b90ff,#4285f4);background-size:300% 100%;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ opacity:0;transition:opacity .3s ease;animation:gemini-border-slide 2.5s linear infinite;animation-play-state:paused;
+}
+.search:has(> input:focus)::before{opacity:.7;animation-play-state:running}
+.search:has(> input:focus)::after{opacity:.9;animation-play-state:running}
+
+/* ---------- Video cards: hover / keyboard focus, ring stays inside the clipped cover ---------- */
+.video-card .cover::after{
+ content:"";position:absolute;inset:0;z-index:6;padding:2px;border-radius:inherit;pointer-events:none;
+ background-image:linear-gradient(90deg,#4285f4,#9b72cb,#d96570,#4b90ff,#4285f4);background-size:300% 100%;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ opacity:0;transition:opacity .25s ease;animation:gemini-border-slide 3s linear infinite;animation-play-state:paused;
+}
+.video-card:hover .cover::after,.video-card:has(:focus-visible) .cover::after{opacity:1;animation-play-state:running}
+.video-card:hover .cover,.video-card:has(:focus-visible) .cover{animation:gemini-card-breathe 3.2s ease-in-out infinite}
+
+/* ---------- Keyframes ---------- */
+@keyframes gemini-flow{
+ 0%{background-position:0% 0%}
+ 50%{background-position:100% 100%}
+ 100%{background-position:0% 100%}
+}
+@keyframes gemini-border-slide{
+ 0%{background-position:0% 50%}
+ 100%{background-position:300% 50%}
+}
+@keyframes gemini-gpu-pulse{
+ 0%{transform:translate3d(0,0,0) scale(.985)}
+ 100%{transform:translate3d(0,0,0) scale(1.015)}
+}
+@keyframes gemini-card-breathe{
+ 0%,100%{box-shadow:0 0 0 1px rgba(66,133,244,.32),0 8px 24px rgba(66,133,244,.16),0 0 18px rgba(155,114,203,.14)}
+ 50%{box-shadow:0 0 0 1px rgba(155,114,203,.55),0 10px 32px rgba(217,101,112,.22),0 0 26px rgba(75,144,255,.2)}
+}
+
+@media (prefers-reduced-motion:reduce){
+ [data-gemini-glow]::before,[data-gemini-glow]::after,.search::before,.search::after,.video-card .cover,.video-card .cover::after{animation:none!important}
+}

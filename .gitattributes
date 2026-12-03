@@ -1,0 +1,6 @@
+# Keep source bytes deterministic across platforms, including Windows CI.
+# Several offline contracts compare literal LF or exact upstream source hashes.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.woff2 -text

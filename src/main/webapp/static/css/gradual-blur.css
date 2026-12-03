@@ -1,0 +1,77 @@
+/* GradualBlur — native multi-layer stepped edge blur ported from React Bits GradualBlur */
+
+.gb-host--positioned {
+  position: relative;
+}
+
+.gradual-blur {
+  position: absolute;
+  left: var(--gb-left, 0px);
+  width: var(--gb-width, 100%);
+  height: var(--gb-height, 36px);
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  opacity: var(--gradual-blur-reveal, 0);
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+  --gb-scrim: rgba(250, 246, 239, 0.78);
+}
+
+.gradual-blur--top {
+  top: var(--gb-top, 0px);
+  background: linear-gradient(to bottom, var(--gb-scrim) 0%, transparent 100%);
+}
+
+.gradual-blur--bottom {
+  top: var(--gb-bottom-top, auto);
+  bottom: var(--gb-bottom, 0px);
+  background: linear-gradient(to top, var(--gb-scrim) 0%, transparent 100%);
+}
+
+.gradual-blur[data-has-rect="true"].gradual-blur--bottom {
+  bottom: auto;
+}
+
+.gradual-blur-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gradual-blur-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+body.theme-dark .gradual-blur {
+  --gb-scrim: rgba(12, 16, 26, 0.78);
+}
+
+.scene-picker .gradual-blur {
+  --gb-scrim: rgba(8, 14, 24, 0.72);
+  border-radius: 12px;
+}
+
+body:not(.theme-dark) .scene-picker .gradual-blur {
+  --gb-scrim: rgba(247, 251, 249, 0.76);
+}
+
+html[data-glass="off"] .gradual-blur-layer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+html[data-glass="off"] .gradual-blur {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradual-blur {
+    display: none;
+    transition: none;
+  }
+}

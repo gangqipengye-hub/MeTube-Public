@@ -1,0 +1,34 @@
+/* Staggered list entries plus a pointer/focus sheen. Only items explicitly
+   marked with data-animated-item are touched; native buttons keep their
+   behaviour, roles and focus rings. */
+.animated-list [data-animated-item]{
+ position:relative;isolation:isolate;
+ transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.animated-list__item.is-hover,
+.animated-list__item.is-focus{
+ transform:translateY(-1px) scale(1.006);
+ border-color:color-mix(in srgb,var(--hud,#ff2b3d) 32%,var(--border,#2a2630) 68%);
+}
+.animated-list__glow{
+ position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(circle at var(--al-x,50%) var(--al-y,50%),color-mix(in srgb,var(--hud,#ff2b3d) 26%,transparent),transparent 64%);
+ transition:opacity .24s ease;
+}
+.animated-list__item.is-hover .animated-list__glow,
+.animated-list__item.is-focus .animated-list__glow{opacity:1}
+.animated-list__item > *:not(.animated-list__glow){position:relative;z-index:1}
+.animated-list.is-in .animated-list__item{
+ animation:animated-list-in .42s cubic-bezier(.22,.61,.36,1) backwards;
+ animation-delay:calc(var(--al-i,0) * 54ms);
+}
+@keyframes animated-list-in{
+ from{opacity:0;transform:translateY(10px) scale(.985)}
+ to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .animated-list__item{transition:none}
+ .animated-list__item.is-hover,
+ .animated-list__item.is-focus{transform:none}
+ .animated-list.is-in .animated-list__item{animation:none}
+}

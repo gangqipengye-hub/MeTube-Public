@@ -1,0 +1,20 @@
+/* Magnet: a small pointer-following translation on real primary actions.
+   The inline transform is set by magnet.js; layout, focus and links are left
+   to the original controls. */
+.magnet-surface {
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.magnet-surface.is-magnet-active {
+  transition-duration: 90ms;
+  transition-timing-function: linear;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .magnet-surface {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}

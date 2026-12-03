@@ -1,0 +1,187 @@
+/* Radar scope for real empty search results.
+   Concept adapted from React Bits Radar:
+   https://reactbits.dev/backgrounds/radar
+   Native Canvas 2D scope; the CSS fallback stays visible without Canvas/JS. */
+.radar-empty-visual {
+  position: relative;
+  width: min(196px, 42vw);
+  margin: 0 auto 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  isolation: isolate;
+}
+
+.radar-scope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #071316f2 0 47%, #08191dd9 66%, transparent 72%);
+  filter: drop-shadow(0 0 20px #71e6ee1a);
+}
+
+.radar-scope::before {
+  content: "";
+  position: absolute;
+  inset: 5.5%;
+  z-index: 2;
+  border: 1px solid #71e6ee3d;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 30px #71e6ee12,
+    0 0 24px #71e6ee0d;
+  pointer-events: none;
+}
+
+.radar-scope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, #02090b26 3px 4px),
+    radial-gradient(circle, transparent 55%, #02090b5c 100%);
+  pointer-events: none;
+}
+
+.radar-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.radar-fallback {
+  position: absolute;
+  inset: 11%;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 calc(20% - 1px), #71e6ee1f calc(20% - 1px) 20%),
+    conic-gradient(from 0deg, transparent 0 296deg, #71e6ee0d 310deg, #71e6ee8c 357deg, transparent 360deg);
+  transition: opacity 280ms ease;
+}
+
+.radar-fallback::before,
+.radar-fallback::after {
+  content: "";
+  position: absolute;
+  background: #71e6ee24;
+}
+
+.radar-fallback::before {
+  top: 50%;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+}
+
+.radar-fallback::after {
+  top: 7%;
+  bottom: 7%;
+  left: 50%;
+  width: 1px;
+}
+
+.radar-scope.is-live .radar-fallback {
+  opacity: 0;
+}
+
+.radar-hud {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: #71e6ee9e;
+  font: 8px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 8px #71e6ee2e;
+}
+
+.radar-hud-top {
+  top: 6.5%;
+}
+
+.radar-hud-bottom {
+  bottom: 6.5%;
+  color: #9bc1cc;
+}
+
+.radar-query {
+  max-width: 100%;
+  overflow: hidden;
+  color: #8099a7;
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.radar-query b {
+  color: #9fdfe4;
+  font-weight: 500;
+}
+
+.radar-query i {
+  margin: 0 7px;
+  color: #4d6672;
+  font-style: normal;
+}
+
+.empty.empty-radar {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 8%, #71e6ee0b, transparent 42%),
+    var(--bg-surface);
+}
+
+.empty.empty-radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(#71e6ee08 1px, transparent 1px),
+    linear-gradient(90deg, #71e6ee08 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(circle at 50% 25%, #000 0, transparent 62%);
+  pointer-events: none;
+}
+
+.empty.empty-radar > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 520px) {
+  .radar-empty-visual {
+    width: 156px;
+    margin-bottom: 14px;
+  }
+
+  .radar-hud {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .radar-query {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-fallback {
+    transition: none;
+  }
+}

@@ -1,0 +1,372 @@
+/* Profile Lanyard: static identity card plus an on-demand official three.js
+   scene mounted by lanyard-loader.js. */
+
+.profile-lanyard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 430px);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  margin: 22px 0;
+  padding: clamp(22px, 3.2vw, 40px);
+  overflow: hidden;
+}
+
+.profile-lanyard::before {
+  content: "";
+  position: absolute;
+  inset: -30% -10% auto auto;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 43, 61, .14), transparent 66%);
+  pointer-events: none;
+}
+
+.profile-lanyard::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -40% -10%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(71, 224, 208, .1), transparent 66%);
+  pointer-events: none;
+}
+
+.profile-lanyard-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.profile-lanyard-copy h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -.01em;
+}
+
+.profile-lanyard-copy > p {
+  margin: 0 0 18px;
+  color: var(--text-muted, #9a96a3);
+  line-height: 1.8;
+}
+
+.profile-lanyard-copy .button {
+  margin-bottom: 16px;
+}
+
+.profile-lanyard-status {
+  min-height: 1.5em;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--accent, #47e0d0) !important;
+}
+
+.profile-lanyard-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 570px;
+  perspective: 1300px;
+}
+
+.lanyard-static {
+  position: relative;
+  width: min(300px, 72vw);
+  aspect-ratio: 16 / 22.5;
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .55));
+}
+
+.lanyard-static::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -150px;
+  width: 54px;
+  height: 158px;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #181c24, #0b0e14);
+  border-inline: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .65);
+  pointer-events: none;
+}
+
+.lanyard-static::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 58px;
+  height: 30px;
+  transform: translateX(-50%);
+  border: 3px solid #9aa3b2;
+  border-radius: 10px 10px 16px 16px;
+  background: linear-gradient(180deg, #cfd5df, #6d7584);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+
+.lanyard-static__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.22, .68, .24, 1);
+}
+
+.lanyard-static.is-flipped .lanyard-static__inner {
+  transform: rotateY(180deg);
+}
+
+.lanyard-static__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 22px;
+  border: 1px solid rgba(160, 176, 198, .3);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 43, 61, .16), transparent 34%),
+    radial-gradient(circle at 82% 88%, rgba(71, 224, 208, .16), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(71, 224, 208, .05) 0 1px, transparent 1px 64px),
+    #07090e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04), 0 0 32px rgba(71, 224, 208, .1);
+}
+
+.lanyard-static__face::before,
+.lanyard-static__face::after {
+  content: "";
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+}
+
+.lanyard-static__face::before {
+  top: 14px;
+  left: 14px;
+  border-top: 2px solid #47e0d0;
+  border-left: 2px solid #47e0d0;
+}
+
+.lanyard-static__face::after {
+  bottom: 14px;
+  right: 14px;
+  border-bottom: 2px solid #ff2b3d;
+  border-right: 2px solid #ff2b3d;
+}
+
+.lanyard-static__eyebrow {
+  margin-top: 26px;
+  color: #47e0d0;
+  font: 700 11px/1 "Titan One", "Noto Sans SC", sans-serif;
+  letter-spacing: .22em;
+}
+
+.lanyard-static__avatar {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  margin-top: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(71, 224, 208, .8);
+  background: radial-gradient(circle at 38% 30%, rgba(71, 224, 208, .22), rgba(8, 12, 18, .9) 70%);
+  box-shadow: 0 0 26px rgba(71, 224, 208, .28), inset 0 0 18px rgba(71, 224, 208, .12);
+  color: #f3eff6;
+  font: 400 46px/1 "Titan One", "Noto Sans SC", sans-serif;
+}
+
+.lanyard-static__front > strong {
+  margin-top: 26px;
+  max-width: 84%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f3eff6;
+  font-size: 24px;
+  letter-spacing: .01em;
+}
+
+.lanyard-static__role {
+  margin-top: 8px;
+  color: #47e0d0;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.lanyard-static__meta {
+  margin-top: 20px;
+  max-width: 82%;
+  color: #918d99;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.lanyard-static__id {
+  margin-top: 8px;
+  color: #6f6b78;
+  font: 500 11px/1.6 "Titan One", "Noto Sans SC", sans-serif;
+  letter-spacing: .1em;
+}
+
+.lanyard-static__foot {
+  position: absolute;
+  bottom: 26px;
+  left: 0;
+  right: 0;
+  color: #67636f;
+  font: 500 11px/1.5 "Titan One", "Noto Sans SC", sans-serif;
+  letter-spacing: .16em;
+  text-align: center;
+}
+
+.lanyard-static__back {
+  justify-content: flex-start;
+  transform: rotateY(180deg);
+}
+
+.lanyard-static__back .lanyard-static__eyebrow {
+  margin-top: 34px;
+  color: #ff6378;
+}
+
+.lanyard-static__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: calc(100% - 44px);
+  margin-top: 34px;
+}
+
+.lanyard-static__stats > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid rgba(71, 224, 208, .22);
+  border-radius: 8px;
+  background: rgba(8, 12, 18, .66);
+}
+
+.lanyard-static__stats > span:nth-child(even) {
+  border-color: rgba(255, 43, 61, .28);
+}
+
+.lanyard-static__stats strong {
+  color: #f3eff6;
+  font: 400 32px/1 "Titan One", "Noto Sans SC", sans-serif;
+}
+
+.lanyard-static__stats small {
+  margin-top: 6px;
+  color: #d8d3dd;
+  font-size: 12px;
+}
+
+.lanyard-static__stats em {
+  margin-top: 2px;
+  color: #6f6b78;
+  font: 500 8px/1.4 "Titan One", "Noto Sans SC", sans-serif;
+  font-style: normal;
+  letter-spacing: .12em;
+}
+
+.lanyard-flip {
+  margin-top: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.lanyard-webgl {
+  position: absolute;
+  inset: -6px 0 34px;
+  z-index: 2;
+}
+
+.lanyard-webgl[hidden] {
+  display: none;
+}
+
+.is-webgl-ready .lanyard-static,
+.is-webgl-ready .lanyard-flip {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-webgl-ready .lanyard-webgl .lanyard {
+  height: 100%;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .profile-lanyard {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .profile-lanyard-stage {
+    min-height: 540px;
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-lanyard {
+    padding: 20px 16px;
+  }
+
+  .profile-lanyard-stage {
+    min-height: 500px;
+    /* 126px strap above the card must not cross the status line. */
+    margin-top: 72px;
+  }
+
+  .lanyard-static {
+    width: min(268px, 76vw);
+  }
+
+  .lanyard-static__avatar {
+    width: 92px;
+    height: 92px;
+    margin-top: 34px;
+    font-size: 40px;
+  }
+
+  .lanyard-static__front > strong {
+    font-size: 21px;
+  }
+
+  .lanyard-static::before {
+    top: -126px;
+    height: 134px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-static__inner {
+    transition: none;
+  }
+}

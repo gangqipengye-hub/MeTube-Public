@@ -1,0 +1,23 @@
+/* Quick actions sit beside the cover link, never inside an interactive link. */
+.video-card:not(.compact-card){position:relative}
+.card-quick-actions{position:absolute;top:14px;right:14px;z-index:5;display:flex;gap:5px;opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.video-card:is(:hover,:focus-within)>.card-quick-actions{opacity:1;pointer-events:auto}
+.card-quick-action{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #bdefff36;border-radius:8px;background:#08121ded;color:#e8f0f9;box-shadow:0 2px 8px #0002;transition:background-color 180ms,border-color 180ms,color 180ms}
+.card-quick-action .ui-icon{width:18px;height:18px}
+.card-quick-action>span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card-quick-action:hover{background:#1b3543;border-color:#71e6ee85;color:#c6ffff}
+.card-quick-action.is-saved{background:#321722ed;color:#ff9db1;border-color:#f1244780}
+.card-quick-action:focus-visible{outline:2px solid #8debf0;outline-offset:3px}
+.card-quick-action:disabled{cursor:wait;opacity:.6}
+.card-quick-action[aria-busy="true"]::after{content:"";position:absolute;inset:4px;border:1px solid #ffffff30;border-top-color:#a1f8ff;border-radius:5px;animation:quick-save 700ms linear infinite;pointer-events:none}
+@keyframes quick-save{to{transform:rotate(360deg)}}
+.video-card:has(>.cover-repair)>.card-quick-actions{left:14px;right:auto}
+/* The native metadata card is also the keyboard-operable control surface in depth view. */
+.is-depth-ready:not(.is-depth-grid)>.depth-source .card-quick-actions{position:static;justify-content:flex-start;margin:0 0 14px 40px;opacity:1;pointer-events:auto}
+.is-depth-ready:not(.is-depth-grid)>.depth-source .cover-repair{position:static;margin:0 0 12px 40px}
+.chips.has-chip-indicator{position:relative;padding-bottom:6px}
+.chip-indicator{position:absolute;left:0;bottom:0;height:2px;max-width:100%;border-radius:2px;background:linear-gradient(90deg,#f12447,#71e6ee);pointer-events:none;transform-origin:left center}
+.chip-indicator.is-ready{transition:transform 180ms cubic-bezier(.2,.7,.3,1),width 180ms cubic-bezier(.2,.7,.3,1)}
+.chips .chip:focus-visible{outline:2px solid #8debf0;outline-offset:-2px}
+@media(hover:none),(pointer:coarse){.card-quick-actions{opacity:1;pointer-events:auto}.card-quick-action{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.card-quick-actions,.card-quick-action,.chip-indicator.is-ready{transition:none}.card-quick-action[aria-busy="true"]::after{animation:none}}

@@ -1,0 +1,212 @@
+/* Small surfaces layer: ShinyText, GradientText, SpecularButton,
+   GradualBlur and the bell feedback. All of them are additive; the
+   application still owns layout, focus and click semantics. */
+.shiny-text {
+  display: inline-block;
+  background-image: linear-gradient(108deg,
+    var(--text-secondary) 0%,
+    var(--text-secondary) 34%,
+    #ffffff 47%,
+    var(--primary) 52%,
+    var(--text-secondary) 66%,
+    var(--text-secondary) 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .55));
+  animation: shiny-text-pass 6.5s linear infinite;
+}
+
+.section-link.has-shiny:hover .shiny-text,
+.home-category-all.has-shiny:hover .shiny-text {
+  animation-duration: 2.4s;
+}
+
+@keyframes shiny-text-pass {
+  from { background-position: 150% 0; }
+  to { background-position: -110% 0; }
+}
+
+.footer-brand {
+  background-image: linear-gradient(102deg,
+    var(--text-primary) 0%,
+    var(--text-primary) 24%,
+    #ff8b9d 38%,
+    #ffd5a8 50%,
+    #8ff0d8 62%,
+    var(--text-primary) 78%,
+    var(--text-primary) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-text-pan 9s ease-in-out infinite alternate;
+}
+
+.screening-number strong {
+  background-image: linear-gradient(104deg,
+    #ffe4d4 0%,
+    #ffb4bf 32%,
+    #ffd9a8 52%,
+    #97efdd 74%,
+    #ffe4d4 100%);
+  background-size: 210% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-text-pan 8s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-text-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* SpecularButton: the highlight lives in a child span because the primary
+   button pseudo-elements already run the CTA glint. */
+.has-specular {
+  position: relative;
+  overflow: hidden;
+}
+
+.has-specular .specular-sheen {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  display: block;
+  border-radius: inherit;
+  background: radial-gradient(72px circle at var(--specular-x, 50%) var(--specular-y, 50%),
+    rgba(255, 255, 255, .58),
+    rgba(255, 255, 255, .18) 36%,
+    transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity .16s ease;
+  pointer-events: none;
+}
+
+.has-specular:hover .specular-sheen,
+.has-specular:focus-visible .specular-sheen {
+  opacity: .85;
+}
+
+/* GradualBlur: two soft veils that feather the sticky bar and the footer. */
+.topbar {
+  isolation: isolate;
+}
+
+.topbar-blur,
+.footer-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  backdrop-filter: blur(11px) saturate(130%);
+  -webkit-backdrop-filter: blur(11px) saturate(130%);
+}
+
+.topbar-blur {
+  top: 100%;
+  height: 34px;
+  background: linear-gradient(to bottom, rgba(5, 8, 12, .28), rgba(5, 8, 12, 0));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .72) 34%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .72) 34%, transparent 100%);
+}
+
+footer {
+  position: relative;
+  isolation: isolate;
+}
+
+.footer-blur {
+  bottom: 100%;
+  height: 28px;
+  background: linear-gradient(to top, rgba(5, 8, 12, .26), rgba(5, 8, 12, 0));
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .66) 36%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .66) 36%, transparent 100%);
+}
+
+/* Notification bell: a short swing plus one raindrop ring, then still. */
+.notification-trigger .ui-icon {
+  transform-origin: 50% 16%;
+}
+
+.notification-trigger.is-ringing .ui-icon {
+  animation: bell-swing .68s cubic-bezier(.36, .07, .19, .97);
+}
+
+.notification-trigger .bell-wave {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(255, 255, 255, .52);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.notification-trigger .bell-wave.is-live {
+  animation: bell-wave .72s ease-out;
+}
+
+@keyframes bell-swing {
+  0%, 100% { transform: rotate(0deg); }
+  14% { transform: rotate(15deg); }
+  32% { transform: rotate(-12deg); }
+  50% { transform: rotate(8deg); }
+  68% { transform: rotate(-5deg); }
+  84% { transform: rotate(2deg); }
+}
+
+@keyframes bell-wave {
+  0% { transform: scale(.6); opacity: .8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .shiny-text,
+  .footer-brand,
+  .screening-number strong {
+    background: none;
+    color: var(--text-primary);
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text,
+  .footer-brand,
+  .screening-number strong {
+    animation: none;
+    background-position: 42% 50%;
+  }
+  .notification-trigger.is-ringing .ui-icon,
+  .notification-trigger .bell-wave.is-live {
+    animation: none;
+  }
+  .has-specular .specular-sheen {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .shiny-text,
+  .footer-brand,
+  .screening-number strong {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+  .topbar-blur,
+  .footer-blur {
+    display: none;
+  }
+}

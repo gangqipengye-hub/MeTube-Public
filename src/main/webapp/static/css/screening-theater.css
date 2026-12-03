@@ -1,0 +1,212 @@
+/* 放映室剧场层：入场幕布、放映机光锥、浮尘与胶片颗粒。
+   只在 .screening-hero 内叠加，不改变任何既有布局与交互；全部动效都可被
+   prefers-reduced-motion / data-motion="reduced" 关闭。 */
+.sc-theater {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  --sc-px: 0px;
+  --sc-py: 0px;
+  --sc-beam-x: 74%;
+}
+
+/* ---------- 放映机光锥 ---------- */
+.sc-beam {
+  position: absolute;
+  top: -14%;
+  left: var(--sc-beam-x);
+  width: 44%;
+  height: 128%;
+  translate: calc(-50% + var(--sc-px)) var(--sc-py);
+  transform-origin: 50% 0;
+  clip-path: polygon(44% 0, 56% 0, 99% 100%, 1% 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 243, 214, .32), rgba(255, 231, 198, .13) 42%, rgba(255, 226, 190, 0) 82%),
+    radial-gradient(60% 50% at 50% 0, rgba(255, 250, 226, .4), transparent 70%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+  opacity: .62;
+  animation: sc-beam-sway 13s ease-in-out infinite alternate, sc-beam-flicker 7.4s steps(1) infinite;
+}
+.sc-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 7px);
+  opacity: .35;
+}
+
+/* ---------- 放映机镜头炫光 ---------- */
+.sc-flare {
+  position: absolute;
+  top: 9%;
+  right: 5%;
+  width: 38%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 236, 196, .5) 26%, rgba(255, 255, 236, .9) 52%, rgba(255, 210, 158, .45) 74%, transparent);
+  box-shadow: 0 0 18px 5px rgba(255, 224, 176, .28), 0 0 46px 16px rgba(255, 210, 150, .12);
+  mix-blend-mode: screen;
+  opacity: .7;
+  translate: var(--sc-px) var(--sc-py);
+  animation: sc-flare-breathe 8.6s ease-in-out infinite;
+}
+.sc-flare::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 3%;
+  top: -14px;
+  height: 30px;
+  background: linear-gradient(96deg, transparent 30%, rgba(255, 236, 190, .28) 46%, rgba(255, 255, 240, .5) 60%, transparent 78%);
+  filter: blur(6px);
+  transform: skewX(-14deg);
+}
+.sc-flare::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 224, .55), rgba(255, 216, 160, .18) 45%, transparent 70%);
+  filter: blur(2px);
+}
+
+/* ---------- 暗角与颗粒 ---------- */.sc-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(128% 92% at 50% 42%, transparent 52%, rgba(9, 4, 10, .5) 100%),
+    linear-gradient(180deg, rgba(9, 4, 10, .28), transparent 24%, transparent 76%, rgba(9, 4, 10, .32));
+}
+.sc-grain {
+  position: absolute;
+  inset: -40%;
+  background-image: var(--sc-noise, none);
+  background-size: 180px 180px;
+  opacity: .09;
+  mix-blend-mode: overlay;
+  animation: sc-grain-shift 1.6s steps(4) infinite;
+}
+
+/* ---------- 浮尘画布 ---------- */
+.sc-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: .9;
+}
+
+/* ---------- 入场幕布 ---------- */
+.sc-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b060c;
+}
+.sc-curtain__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .055) 0 2px, transparent 2px 22px, rgba(0, 0, 0, .16) 22px 44px),
+    radial-gradient(120% 80% at 50% 0, rgba(120, 22, 52, .5), transparent 62%),
+    linear-gradient(180deg, #40101f, #22060f 58%, #170309);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, .65), inset 0 2px rgba(255, 208, 160, .25);
+  transition: transform 1.15s cubic-bezier(.72, .02, .18, 1);
+  will-change: transform;
+}
+.sc-curtain__half::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: linear-gradient(180deg, rgba(255, 226, 170, .5), rgba(214, 158, 92, .18) 55%, transparent);
+  filter: blur(.4px);
+}
+.sc-curtain__half--l { left: 0; border-right: 1px solid rgba(255, 222, 176, .22); }
+.sc-curtain__half--r { right: 0; border-left: 1px solid rgba(255, 222, 176, .22); }
+.sc-curtain.is-open .sc-curtain__half--l { transform: translateX(-102%) skewX(-1.2deg); }
+.sc-curtain.is-open .sc-curtain__half--r { transform: translateX(102%) skewX(1.2deg); }
+.sc-curtain__seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  translate: -1px 0;
+  background: linear-gradient(180deg, rgba(255, 240, 200, .85), rgba(255, 205, 140, .28) 40%, transparent 86%);
+  box-shadow: 0 0 22px 6px rgba(255, 216, 160, .35);
+  opacity: .9;
+  transition: opacity .5s .35s;
+}
+.sc-curtain.is-open .sc-curtain__seam { opacity: 0; }
+
+/* ---------- 封面相框扫光 ---------- */
+.sc-frame-sheen {
+  position: absolute;
+  inset: -30% -60%;
+  z-index: 3;
+  background: linear-gradient(104deg, transparent 34%, rgba(255, 244, 214, .34) 46%, rgba(255, 255, 255, .1) 50%, transparent 62%);
+  mix-blend-mode: screen;
+  transform: translateX(-120%);
+  animation: sc-sheen 6.8s cubic-bezier(.5, 0, .2, 1) infinite 1.4s;
+  pointer-events: none;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes sc-beam-sway {
+  0% { rotate: -1.4deg; opacity: .4; }
+  50% { opacity: .5; }
+  100% { rotate: 1.4deg; opacity: .44; }
+}
+@keyframes sc-beam-flicker {
+  0%, 100% { filter: blur(10px) brightness(1); }
+  3% { filter: blur(10px) brightness(.86); }
+  4% { filter: blur(10px) brightness(1.06); }
+  5%, 54% { filter: blur(10px) brightness(1); }
+  56% { filter: blur(10px) brightness(.9); }
+  57% { filter: blur(10px) brightness(1); }
+}
+@keyframes sc-flare-breathe {
+  0%, 100% { opacity: .5; scale: .92 1; }
+  50% { opacity: .88; scale: 1.06 1; }
+}
+@keyframes sc-grain-shift {
+  0% { background-position: 0 0; }
+  25% { background-position: -46px 18px; }
+  50% { background-position: 22px -34px; }
+  75% { background-position: -18px -12px; }
+  100% { background-position: 0 0; }
+}
+@keyframes sc-sheen {
+  0%, 12% { transform: translateX(-120%); opacity: 0; }
+  18% { opacity: 1; }
+  46% { transform: translateX(120%); opacity: 0; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* 减少动效：光锥、颗粒、扫光全停，只保留静态暗角。 */
+html[data-motion="reduced"] .sc-beam,
+html[data-motion="reduced"] .sc-grain,
+html[data-motion="reduced"] .sc-dust,
+html[data-motion="reduced"] .sc-flare,
+html[data-motion="reduced"] .sc-frame-sheen { animation: none; opacity: 0; }
+html[data-motion="reduced"] .sc-vignette { opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-beam, .sc-grain, .sc-dust, .sc-flare, .sc-frame-sheen { animation: none; opacity: 0; }
+  .sc-curtain__half { transition: none; }
+}

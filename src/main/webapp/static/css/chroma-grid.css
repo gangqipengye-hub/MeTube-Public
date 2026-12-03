@@ -1,0 +1,156 @@
+/* Chroma spotlight for the real inspiration gallery grid.
+   Concept adapted from React Bits Chroma Grid:
+   https://reactbits.dev/components/chroma-grid
+   Native CSS mask + pointer tracking. Stack view keeps the carousel/Holo path;
+   the grid view reveals real artwork colour under the cursor. */
+[data-chroma] {
+  --chroma-x: -9999px;
+  --chroma-y: -9999px;
+  --chroma-power: 0;
+  --chroma-r: 220px;
+  --chroma-accent: #71e6ee;
+}
+
+[data-chroma] .artwork-card:nth-child(4n + 2) {
+  --chroma-accent: #ef6a72;
+}
+
+[data-chroma] .artwork-card:nth-child(4n + 3) {
+  --chroma-accent: #dfb873;
+}
+
+[data-chroma] .artwork-card:nth-child(4n + 4) {
+  --chroma-accent: #a995ff;
+}
+
+/* Holo already owns the carousel and video covers; in the grid Chroma is the
+   only pointer-driven light layer, so the two effects never stack. */
+[data-chroma] .artwork-thumb {
+  transform: none !important;
+  transition: none;
+}
+
+[data-chroma] .artwork-thumb .holo-foil {
+  display: none;
+}
+
+/* The colour copy only exists for the spotlight. Keeping it hidden until the
+   script mounts means a failed module never adds a second image to the grid. */
+[data-chroma] .artwork-thumb .chroma-color {
+  display: none;
+}
+
+[data-chroma].is-chroma-ready .artwork-thumb > img:first-child {
+  filter: grayscale(1) brightness(0.74) contrast(1.06);
+  transition: filter 420ms ease, transform var(--transition);
+}
+
+[data-chroma].is-chroma-ready .artwork-thumb .chroma-color {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: var(--chroma-power);
+  -webkit-mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    #000 0%,
+    rgba(0, 0, 0, 0.95) 26%,
+    rgba(0, 0, 0, 0.62) 49%,
+    rgba(0, 0, 0, 0.2) 70%,
+    transparent 86%
+  );
+  mask-image: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    #000 0%,
+    rgba(0, 0, 0, 0.95) 26%,
+    rgba(0, 0, 0, 0.62) 49%,
+    rgba(0, 0, 0, 0.2) 70%,
+    transparent 86%
+  );
+  transition: opacity 160ms linear;
+}
+
+[data-chroma].is-chroma-ready .artwork-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--chroma-accent);
+  opacity: calc(var(--chroma-power) * 0.46);
+  pointer-events: none;
+}
+
+[data-chroma].is-chroma-ready .artwork-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle var(--chroma-r) at calc(var(--chroma-x) - var(--chroma-ox, 0px))
+      calc(var(--chroma-y) - var(--chroma-oy, 0px)),
+    color-mix(in srgb, var(--chroma-accent) 22%, transparent),
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: calc(var(--chroma-power) * 0.72);
+  pointer-events: none;
+}
+
+[data-chroma] .artwork-open {
+  z-index: 3;
+}
+
+[data-chroma] .artwork-card:focus-visible .artwork-thumb .chroma-color {
+  opacity: 1;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+[data-chroma] .artwork-card:focus-visible .artwork-thumb > img:first-child {
+  filter: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-chroma].is-chroma-ready .artwork-thumb > img:first-child {
+    filter: none;
+  }
+
+  [data-chroma].is-chroma-ready .artwork-thumb .chroma-color,
+  [data-chroma].is-chroma-ready .artwork-thumb::after {
+    display: none;
+  }
+
+  [data-chroma].is-chroma-ready .artwork-thumb::before {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-chroma].is-chroma-ready .artwork-thumb > img:first-child {
+    filter: none;
+    transition: none;
+  }
+
+  [data-chroma].is-chroma-ready .artwork-thumb .chroma-color,
+  [data-chroma].is-chroma-ready .artwork-thumb::after {
+    display: none;
+  }
+
+  [data-chroma].is-chroma-ready .artwork-thumb::before {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  [data-chroma] {
+    --chroma-r: 170px;
+  }
+}

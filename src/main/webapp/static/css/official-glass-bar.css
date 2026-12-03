@@ -1,0 +1,75 @@
+/* The existing carousel controls keep ownership; GlassSurface only paints the bar behind them. */
+.home-experience .spotlight-bottom .home-glass-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.home-glass-layer {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.home-glass-layer .glass-surface {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 19px !important;
+  pointer-events: none;
+}
+
+.home-glass-layer .glass-surface__content {
+  padding: 0;
+}
+
+.home-experience .spotlight-bottom .feature-dots,
+.home-experience .spotlight-bottom .feature-pagination {
+  position: relative;
+  z-index: 2;
+}
+
+/* Only the full tier takes over the bar; soft/off keep the existing CSS glass or solid fallback. */
+html[data-glass="full"] .home-experience .spotlight-bottom:has(.home-glass-layer.is-ready) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass="soft"] .home-experience .spotlight-bottom .home-glass-slot,
+html[data-glass="off"] .home-experience .spotlight-bottom .home-glass-slot {
+  display: none;
+}
+
+html[data-glass="soft"] .home-glass-layer .glass-surface,
+html[data-glass="off"] .home-glass-layer .glass-surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass="off"] .home-experience .spotlight-bottom {
+  border-color: rgba(8, 114, 79, .18) !important;
+  background: #fffcf6 !important;
+  box-shadow: none !important;
+}
+
+html[data-glass="off"] body.theme-dark .home-experience .spotlight-bottom {
+  border-color: rgba(255, 255, 255, .16) !important;
+  background: #0b1421 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-glass-slot { display: none; }
+}
+
+@media (max-width: 600px) {
+  .home-glass-layer,
+  .home-glass-layer .glass-surface,
+  .home-experience .spotlight-bottom .home-glass-slot { border-radius: 17px; }
+}

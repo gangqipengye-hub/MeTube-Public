@@ -1,0 +1,134 @@
+/* Lattice loader for real route loading states.
+   Concept and lattice timing adapted from React Bits Lattice Loader:
+   https://reactbits.dev/micro/lattice-loader
+   Native DOM/CSS implementation; no synthetic percentage or fake progress. */
+.lattice-loader {
+  --ll-n: 3;
+  --ll-cell: 5px;
+  --ll-gap: 3px;
+  --ll-font: 12px;
+  --ll-color: #71e6ee;
+  --ll-idle: 0.13;
+  --ll-peak: 0.95;
+  --ll-cycle: 864ms;
+  --ll-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: var(--ll-font);
+  line-height: 1;
+  color: #a7c2d2;
+}
+
+.skeleton-loader.lattice-loader {
+  min-height: 22px;
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 1px solid #71e6ee4a;
+}
+
+.lattice-loader__grid {
+  display: grid;
+  flex: none;
+}
+
+.lattice-loader__layer {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(var(--ll-n), var(--ll-cell));
+  gap: var(--ll-gap);
+}
+
+.lattice-loader__cell {
+  width: var(--ll-cell);
+  height: var(--ll-cell);
+  border-radius: 50%;
+  background: var(--ll-color);
+  opacity: var(--ll-idle);
+  animation: lattice-on var(--ll-cycle) var(--ll-ease-in-out) infinite;
+  box-shadow: 0 0 calc(var(--ll-cell) * 1.1) #71e6ee33;
+}
+
+.lattice-loader__cell[data-hole] {
+  animation: none;
+  opacity: calc(var(--ll-idle) * 0.42);
+  box-shadow: none;
+}
+
+.lattice-loader__label {
+  color: #b8cedb;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.lattice-loader__timer {
+  min-width: 34px;
+  color: #7f9bae;
+  font-size: calc(var(--ll-font) * 0.92);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.lattice-loader__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skeleton-loader .lattice-fallback {
+  color: #a7c2d2;
+  letter-spacing: 0.035em;
+}
+
+@keyframes lattice-on {
+  0%,
+  100% {
+    opacity: var(--ll-idle);
+  }
+
+  18%,
+  42% {
+    opacity: var(--ll-peak);
+  }
+
+  62% {
+    opacity: var(--ll-idle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lattice-loader__cell {
+    animation: none !important;
+    opacity: var(--ll-idle);
+    box-shadow: none;
+  }
+
+  /* The official orbit leaves the centre empty, so the still frame must
+     highlight a visible cell instead of the hole. */
+  .lattice-loader__cell:nth-child(2) {
+    opacity: var(--ll-peak);
+  }
+
+  .lattice-loader__cell[data-hole] {
+    opacity: calc(var(--ll-idle) * 0.42);
+  }
+}
+
+@media (max-width: 520px) {
+  .lattice-loader {
+    --ll-cell: 4px;
+    --ll-gap: 3px;
+    --ll-font: 11px;
+  }
+
+  .skeleton-loader.lattice-loader {
+    margin-bottom: 14px;
+  }
+}

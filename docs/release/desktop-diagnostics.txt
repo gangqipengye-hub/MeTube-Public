@@ -1,0 +1,23 @@
+﻿MeTube — 本地只读自检
+=====================
+启动失败时，可在完整解压目录双击 Diagnose-MeTube.cmd。
+也可以打开 PowerShell，运行：
+  .\Diagnose-MeTube.cmd inspect
+  .\Diagnose-MeTube.cmd inspect "D:\chosen-library"
+  .\Diagnose-MeTube.cmd media "D:\chosen-library" "videos/example.mp4"
+  .\Diagnose-MeTube.cmd backup "D:\chosen-backup"
+
+PACKAGE_INCOMPLETE：重新完整解压已校验 ZIP 至新目录。
+DATABASE_STATE_INCOMPLETE / DATABASE_SETUP_PENDING：
+  保留整个库和现有口令，未知状态不要重建数据库。
+PATH_ENCODING_UNSUPPORTED：系统代码页无法表达当前路径；先保护已有库。
+WEB_PORT_UNAVAILABLE / DATABASE_PORT_UNAVAILABLE：
+  可能是已打开的 MeTube 或其他服务；正常关闭本人服务，不强杀未知进程。
+MEDIA_UNAVAILABLE：指定的是托管文件相对名，不是原始导入名。检查备份。
+BACKUP_REFUSED：保留备份，不改 manifest；使用另一份已验证备份或联系维护者。
+BACKUP_VERIFIED：备份清单与文件匹配，不等于恢复演练。
+
+只读检查不启动服务、不写文件、不查询数据库、不输出完整路径或口令。
+候选目录、端口、干净退出标记均不是实际运行身份或数据库健康证明。
+退出码：0 本次未发现相应问题，1 异常或无法确认，2 用法错误。
+可分享固定诊断状态；不要分享含本人路径的命令、日志或配置。

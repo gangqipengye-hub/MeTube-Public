@@ -1,0 +1,84 @@
+/* Logo Loop: a decorative footer reel of real category names. It carries no
+   links and is hidden below tablet width; the main navigation stays intact. */
+.footer-loop {
+  --loop-duration: 30s;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 560px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin-left: 14px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.footer-loop[hidden] { display: none; }
+
+.footer-loop__viewport { width: 100%; overflow: hidden; }
+
+.footer-loop__track {
+  display: flex;
+  width: max-content;
+  animation: footer-loop-scroll var(--loop-duration) linear infinite;
+}
+
+.footer-loop:hover .footer-loop__track { animation-play-state: paused; }
+
+.footer-loop__group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.footer-loop__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+.footer-loop__item b {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.footer-loop__name { color: var(--text-secondary); }
+
+.footer-loop__item small {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.footer-loop__item::after {
+  content: "✦";
+  margin-left: 14px;
+  color: var(--amber, var(--primary));
+  opacity: .55;
+}
+
+@keyframes footer-loop-scroll {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 900px) {
+  .footer-loop { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-loop__track { animation: none; }
+  .footer-loop__group[aria-hidden="true"] { display: none; }
+}

@@ -1,0 +1,113 @@
+/* Native organizer: no animations, fixed GPU cost, no inline style hooks. */
+.metube-anime-plan {
+    margin-block: 18px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.metube-anime-plan [hidden] { display: none !important; }
+.metube-anime-plan .awp-heading,
+.metube-anime-plan .awp-actions,
+.metube-anime-plan .awp-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.metube-anime-plan .awp-heading { justify-content: space-between; }
+.metube-anime-plan h2,
+.metube-anime-plan h3 { margin: 0; }
+.metube-anime-plan .awp-heading p { margin-block: 5px 0; }
+.metube-anime-plan .awp-body { margin-top: 16px; }
+.metube-anime-plan .awp-status {
+    min-height: 24px;
+    font-size: 13px;
+    margin-block: 0 12px;
+}
+.metube-anime-plan .awp-fields {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+}
+.metube-anime-plan .awp-grid,
+.metube-anime-plan .awp-stats,
+.metube-anime-plan .awp-road-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr));
+    gap: 10px;
+}
+.metube-anime-plan .awp-field {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    min-width: 0;
+}
+.metube-anime-plan input:not([type=checkbox]),
+.metube-anime-plan textarea,
+.metube-anime-plan select {
+    color: inherit;
+    font: inherit;
+    background: color-mix(in srgb,currentColor 5%,transparent);
+    border: 1px solid color-mix(in srgb,currentColor 25%,transparent);
+    border-radius: 9px;
+    padding: 8px 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.metube-anime-plan .awp-actions select { width: auto; }
+.metube-anime-plan select option { color: CanvasText; background: Canvas; }
+.metube-anime-plan textarea { resize: vertical; }
+.metube-anime-plan input[type=checkbox] {
+    width: 20px;
+    height: 20px;
+    accent-color: #198e85;
+    flex: 0 0 auto;
+}
+.metube-anime-plan .awp-stats > div,
+.metube-anime-plan .awp-road-stat {
+    display: grid;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid color-mix(in srgb,currentColor 15%,transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb,currentColor 4%,transparent);
+    min-width: 0;
+}
+.metube-anime-plan .awp-stats strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.metube-anime-plan .awp-stats span,
+.metube-anime-plan .awp-road-stat span { font-size: 12px; }
+.metube-anime-plan .awp-road-stat progress { width: 100%; accent-color: #198e85; }
+.metube-anime-plan .awp-list { display: grid; gap: 8px; }
+.metube-anime-plan .awp-series,
+.metube-anime-plan .awp-episode {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb,currentColor 17%,transparent);
+    border-radius: 10px;
+}
+.metube-anime-plan .awp-copy {
+    flex: 1 1 180px;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+}
+.metube-anime-plan .awp-copy a { font-size: 15px; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.metube-anime-plan .awp-copy span,
+.metube-anime-plan .awp-meta { font-size: 12px; }
+.metube-anime-plan .awp-meta { display: grid; gap: 4px; flex: 0 1 150px; }
+.metube-anime-plan .awp-pagination { justify-content: center; font-size: 13px; }
+.metube-anime-plan :focus-visible { outline: 2px solid #198e85; outline-offset: 2px; }
+@media (max-width: 600px) {
+    .metube-anime-plan .awp-series { flex-wrap: wrap; }
+    .metube-anime-plan .awp-meta { flex-basis: calc(100% - 42px); margin-inline-start: 30px; }
+    .metube-anime-plan .awp-grid,
+    .metube-anime-plan .awp-road-summary { grid-template-columns: minmax(0,1fr); }
+    .metube-anime-plan .awp-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

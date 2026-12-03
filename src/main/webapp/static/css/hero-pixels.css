@@ -1,0 +1,9 @@
+.feature-content{position:absolute;inset:0;isolation:isolate}
+.hero-pixel-layer{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));overflow:hidden;pointer-events:none;opacity:.88;border-radius:inherit}
+.hero-pixel-layer>i{display:block;background:#c12246;animation:hero-pixel-clear 280ms ease-out var(--pixel-delay,0ms) both;pointer-events:none}
+.hero-pixel-layer>i.is-cyan{background:#278c9e}
+/* Text and controls remain above the pixels, including keyboard focus rings. */
+.feature-content>.spotlight-copy{z-index:2}
+.feature-content>.spotlight-shade{z-index:1;pointer-events:none}
+@keyframes hero-pixel-clear{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(.7)}}
+@media(prefers-reduced-motion:reduce){.hero-pixel-layer{display:none!important}.hero-pixel-layer>i{animation:none!important}}

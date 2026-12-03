@@ -1,0 +1,105 @@
+/* React Bits "TrueFocus" adaptation — a camera racking focus across the room's prose.
+ * The bracket is a viewfinder, not a decoration: it is the only thing that moves, the
+ * clauses outside the focal plane merely go soft, and when the lens stops down both the
+ * bracket and the wrappers are gone and the paragraph is plain text again. */
+
+/* The tunables are only ever declared on the two paragraphs the room writes prose into,
+ * and only once the module has marked them — so a paragraph on any other page, and this
+ * one at rest, inherit nothing from here. */
+.screening-lead[data-fr-live],
+.screening-reel__overlay p[data-fr-live] {
+  --fr-blur: 2.4px;
+  --fr-dim: .34;
+  --fr-hold: 210;
+  --fr-travel: 300;
+  --fr-delay: 1650;
+  --fr-corner: 13px;
+  --fr-arm: 5px;
+  --fr-border: 1.5px;
+  --fr-ink: rgba(255, 226, 208, .9);
+  --fr-glow: rgba(255, 150, 140, .45);
+  --fr-order: sequential;
+}
+
+/* The middle of the room opens on scroll and its copy lies across the picture, so the
+ * wait is shorter, the rack is quicker and the blur shallower. */
+.screening-reel__overlay p[data-fr-live] {
+  --fr-delay: 950;
+  --fr-hold: 170;
+  --fr-blur: 2px;
+  --fr-corner: 15px;
+}
+
+/* The host gains a containing block and nothing else — the text, its colour, its line
+ * height and its wrapping all stay the room's. */
+.screening-lead[data-fr-playing],
+.screening-reel__overlay p[data-fr-playing] {
+  position: relative;
+}
+
+/* Inline on purpose: the clause keeps its own line breaks, and a filter on an inline box
+ * is painted over the fragments it broke into, which is what "this clause is soft" has to
+ * look like when the clause straddles a line. No display change, so no layout change. */
+.fr-seg {
+  display: inline;
+}
+
+.fr-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Four arms, each one box, each one moved by a single translate3d per frame. */
+.fr-arm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: var(--fr-corner);
+  height: var(--fr-corner);
+  border: var(--fr-border) solid var(--fr-ink);
+  filter: drop-shadow(0 0 4px var(--fr-glow));
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.fr-tl {
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 4px;
+}
+
+.fr-tr {
+  border-left: none;
+  border-bottom: none;
+  border-top-right-radius: 4px;
+}
+
+.fr-bl {
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 4px;
+}
+
+.fr-br {
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 4px;
+}
+
+/* A rack that cannot be seen must not be felt either: the wrappers hold the paragraph's
+ * own words, so the fallback takes the blur off them rather than hiding them — hiding
+ * them would delete the sentence. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .fr-seg {
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .fr-frame {
+    display: none;
+  }
+}

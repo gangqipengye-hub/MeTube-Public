@@ -1,0 +1,19 @@
+/* 放映室主按钮的暖色星轨：画布只负责描边光，不改变按钮结构。 */
+.has-star-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.screening-starline {
+  position: absolute;
+  inset: -28px;
+  z-index: -1;
+  display: block;
+  width: calc(100% + 56px);
+  height: calc(100% + 56px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screening-starline { opacity: .9; }
+}

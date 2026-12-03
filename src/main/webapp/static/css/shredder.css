@@ -1,0 +1,125 @@
+/* Shredder: the history page's remove action turns a cover into vertical
+   strips that fall into a small dock. The dock only appears while cutting. */
+.shredder-dock {
+  position: fixed;
+  right: clamp(14px, 2vw, 26px);
+  bottom: calc(clamp(14px, 2.2vh, 24px) + 64px);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 12px 7px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1c2431, #090d13 72%);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45), inset 0 1px rgba(255, 255, 255, .12);
+  color: rgba(214, 226, 240, .7);
+  opacity: 0;
+  transform: translateY(8px) scale(.96);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+}
+
+.shredder-dock.is-shredding {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  border-color: rgba(239, 35, 60, .34);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .5), 0 0 22px rgba(239, 35, 60, .18), inset 0 1px rgba(255, 255, 255, .14);
+}
+
+.shredder-dock__slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 62px;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 3px;
+  background: linear-gradient(#04070b, #111923);
+  box-shadow: inset 0 2px 6px #000;
+}
+
+.shredder-dock__slot i {
+  width: 9px;
+  height: 7px;
+  background: linear-gradient(90deg, #6e7989, #dbe4f0 48%, #6e7989);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  animation: shredder-teeth .38s linear infinite;
+  animation-play-state: paused;
+}
+
+.shredder-dock.is-shredding .shredder-dock__slot i {
+  animation-play-state: running;
+}
+
+.shredder-dock__slot::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ef233c;
+  box-shadow: 0 0 7px #ef233c;
+  opacity: .35;
+  transition: opacity .2s;
+}
+
+.shredder-dock.is-shredding .shredder-dock__slot::after {
+  opacity: 1;
+  animation: shredder-led .6s ease-in-out infinite alternate;
+}
+
+.shredder-dock__label {
+  font: 11px/1 var(--font-mono, monospace);
+  letter-spacing: .16em;
+  color: rgba(206, 220, 235, .58);
+}
+
+@keyframes shredder-teeth {
+  to { transform: translateY(7px); }
+}
+
+@keyframes shredder-led {
+  to { opacity: .35; }
+}
+
+.shredder-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shredder-strip {
+  position: absolute;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  will-change: transform, opacity;
+}
+
+.video-card.is-shredded {
+  opacity: 0;
+  transform: scale(.985);
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.depth-carousel__card.is-shredded {
+  opacity: 0 !important;
+  transition: opacity .16s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shredder-dock,
+  .shredder-dock__slot i,
+  .shredder-dock__slot::after {
+    transition: none;
+    animation: none !important;
+  }
+}

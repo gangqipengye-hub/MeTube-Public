@@ -1,0 +1,219 @@
+/* Frame around the official React Bits OrbitImages used on the home artwork
+   gallery. Everything is scoped under [data-orbit-gallery]; the component's
+   own CSS stays untouched. */
+.artwork-orbit {
+  position: relative;
+  margin: 20px 0 28px;
+  padding: clamp(10px, 1.4vw, 18px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(150, 235, 245, 0.14);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 150% at 18% -20%, rgba(113, 230, 238, 0.1), transparent 55%),
+    radial-gradient(120% 150% at 88% 120%, rgba(90, 210, 180, 0.08), transparent 60%),
+    linear-gradient(150deg, rgba(8, 20, 26, 0.56), rgba(7, 10, 14, 0.26) 55%, rgba(10, 24, 22, 0.42));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -44px rgba(0, 0, 0, 0.95);
+}
+
+.artwork-orbit-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 280px;
+}
+
+.artwork-orbit[data-orbit-size="wide"] .artwork-orbit-stage {
+  aspect-ratio: 1507 / 527;
+  min-height: 0;
+}
+
+.artwork-orbit[data-orbit-size="medium"] .artwork-orbit-stage {
+  aspect-ratio: 1194 / 534;
+  min-height: 0;
+}
+
+.artwork-orbit[data-orbit-size="compact"] .artwork-orbit-stage {
+  aspect-ratio: 658 / 438;
+  min-height: 0;
+}
+
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .artwork-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 22%, rgba(143, 227, 231, .05) 34%, rgba(143, 227, 231, .5) 46%, rgba(255, 255, 255, .35) 50%, rgba(143, 227, 231, .12) 56%, transparent 70%);
+    background-size: 260% 260%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: orbit-border-sheen 14s ease-in-out infinite;
+  }
+}
+
+@keyframes orbit-border-sheen {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 100%; }
+}
+
+.orbit-island {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.artwork-orbit-loading {
+  position: absolute;
+  inset: 8% 12%;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(150, 235, 245, 0.16);
+  border-radius: 50%;
+  color: rgba(210, 238, 242, 0.5);
+  font: 11px/1.4 var(--font-sans);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.artwork-orbit-loading::before {
+  content: "";
+  position: absolute;
+  inset: 18% 24%;
+  border: 1px dashed rgba(150, 235, 245, 0.1);
+  border-radius: 50%;
+}
+
+.artwork-orbit.is-orbit-ready .artwork-orbit-loading {
+  display: none;
+}
+
+.artwork-orbit-inner {
+  position: relative;
+  width: 100%;
+}
+
+.metube-artwork-orbit {
+  max-width: 1400px;
+}
+
+.metube-artwork-orbit .orbit-image {
+  filter: saturate(0.94) contrast(1.03);
+}
+
+.metube-artwork-orbit .orbit-item-inner {
+  border: 1px solid rgba(198, 245, 248, 0.16);
+  background: rgba(6, 12, 16, 0.6);
+}
+
+.metube-artwork-orbit .orbit-item:hover .orbit-item-inner,
+.metube-artwork-orbit .orbit-item:focus-visible .orbit-item-inner {
+  border-color: rgba(150, 240, 245, 0.5);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(113, 230, 238, 0.2),
+    0 0 26px rgba(113, 230, 238, 0.16);
+}
+
+.artwork-orbit-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 18px 28px;
+  border: 1px solid rgba(173, 242, 246, 0.18);
+  border-radius: 18px;
+  background: rgba(6, 14, 18, 0.52);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.42),
+    inset 0 0 34px rgba(113, 230, 238, 0.05);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  text-align: center;
+  color: #eaf7f7;
+}
+
+.artwork-orbit-center span {
+  color: #8fe3e7;
+  font: 11px/1 var(--font-mono);
+  letter-spacing: 0.22em;
+}
+
+.artwork-orbit-center strong {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.artwork-orbit-center small {
+  color: #a9bcc4;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .artwork-orbit-center {
+    padding: 14px 20px;
+    gap: 5px;
+  }
+  .artwork-orbit-center small {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .artwork-section .section-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .artwork-section .section-heading > div {
+    flex: 1 1 100%;
+  }
+  .artwork-section .artwork-total {
+    white-space: nowrap;
+  }
+  .artwork-orbit {
+    margin: 14px 0 20px;
+    border-radius: 18px;
+  }
+  .artwork-orbit-center {
+    padding: 12px 16px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+  .artwork-orbit-center span {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+  .artwork-orbit-center strong {
+    font-size: 18px;
+  }
+  .artwork-orbit-loading {
+    inset: 4% 2%;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-artwork-orbit .orbit-item-inner {
+    transition: none;
+  }
+  .artwork-orbit-loading {
+    border-style: solid;
+  }
+  .artwork-orbit::before {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}

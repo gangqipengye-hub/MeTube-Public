@@ -1,0 +1,325 @@
+/* Follow, creator pages and co-creation controls.
+   The schema mirrors glass-shell.css so these surfaces stay transparent and
+   the shared scene field remains visible underneath them. */
+.creator-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+.creator-link:hover {
+  color: #9be8eb;
+  border-bottom-color: rgba(113, 230, 238, .4);
+}
+.creator-x {
+  margin: 0 2px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.watch-author { flex-wrap: wrap; }
+.watch-author-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.watch-author-copy strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2px;
+}
+.followers-count {
+  color: #9be8eb;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* controls.css pins a two-class .button surface over single-class buttons, so
+   the follow variants below carry its full specificity chain to stay teal. */
+.button.button.follow-button {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 12px;
+  gap: 6px;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition: background-color var(--transition), background-image var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+.button.button.follow-button:not(.is-following):not(:disabled):not([aria-disabled="true"]) {
+  border-color: rgba(126, 240, 221, .46);
+  background-color: #0f8e8f;
+  background-image: linear-gradient(150deg, rgba(28, 184, 166, .88), rgba(10, 116, 140, .84));
+  color: #f2fffd;
+  box-shadow: 0 10px 24px rgba(2, 20, 24, .28), inset 0 1px rgba(255, 255, 255, .26), 0 0 22px rgba(45, 212, 191, .14);
+}
+.button.button.follow-button:not(.is-following):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  border-color: rgba(153, 246, 228, .76);
+  background-color: #12a2a3;
+  background-image: linear-gradient(150deg, rgba(38, 205, 186, .92), rgba(10, 136, 166, .9));
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(2, 20, 24, .32), 0 0 30px rgba(45, 212, 191, .28), inset 0 1px rgba(255, 255, 255, .3);
+}
+.follow-button .ui-icon { width: 15px; height: 15px; }
+.button.button.follow-button.is-following:not(:disabled):not([aria-disabled="true"]) {
+  border-color: rgba(113, 230, 238, .34);
+  background-color: rgba(8, 20, 28, .34);
+  background-image: linear-gradient(150deg, rgba(255, 255, 255, .07), transparent 55%);
+  color: #9be8eb;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .14), 0 8px 20px rgba(0, 0, 0, .14);
+}
+.button.button.follow-button.is-following:not(.primary):not(.danger):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  border-color: rgba(255, 158, 196, .4);
+  background-color: rgba(24, 14, 22, .34);
+  background-image: linear-gradient(150deg, rgba(255, 158, 196, .14), transparent 60%);
+  color: #ff9ec4;
+}
+
+.creator-page { display: grid; gap: 18px; }
+.creator-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  padding: 22px 24px;
+  border: 1px solid var(--glass-line, rgba(255, 255, 255, .11));
+  border-radius: 18px;
+  background:
+    radial-gradient(90% 140% at 8% 0%, rgba(113, 230, 238, .10), transparent 58%),
+    linear-gradient(150deg, rgba(255, 255, 255, .055), transparent 52%),
+    rgba(6, 12, 21, .30);
+  box-shadow: var(--glass-shadow, 0 18px 48px rgba(1, 4, 9, .3));
+  backdrop-filter: blur(18px) saturate(150%) brightness(.74);
+  -webkit-backdrop-filter: blur(18px) saturate(150%) brightness(.74);
+}
+.creator-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.creator-avatar-lg {
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(113, 230, 238, .3);
+  background: linear-gradient(145deg, rgba(113, 230, 238, .16), rgba(6, 12, 21, .35));
+  box-shadow: 0 0 0 4px rgba(113, 230, 238, .06), inset 0 1px rgba(255, 255, 255, .16);
+  font-size: 22px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.creator-role {
+  font-family: var(--font-mono, "Roboto Mono", monospace);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #9be8eb;
+  text-shadow: 0 1px 12px rgba(1, 4, 9, .8);
+}
+.creator-identity h2 {
+  margin: 5px 0 4px;
+  font-size: 22px;
+  color: var(--text-primary);
+  text-shadow: 0 1px 16px rgba(1, 4, 9, .85), 0 1px 2px rgba(1, 4, 9, .65);
+}
+.creator-identity p {
+  color: rgba(208, 222, 234, .78);
+  font-size: 12px;
+  text-shadow: 0 1px 10px rgba(1, 4, 9, .6);
+}
+.creator-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.creator-stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 56px;
+}
+.creator-stats strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: #eef8f8;
+  text-shadow: 0 1px 16px rgba(1, 4, 9, .8), 0 1px 2px rgba(1, 4, 9, .6);
+}
+.creator-stats span {
+  color: rgba(198, 214, 228, .68);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+.creator-hero .follow-button { flex: 0 0 auto; }
+.admin-chip.admin-followers {
+  color: #9be8eb;
+  border-color: rgba(113, 230, 238, .28);
+  background: rgba(113, 230, 238, .07);
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.creator-field {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .045), transparent 60%), rgba(8, 15, 25, .28);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+.creator-field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.creator-field-heading strong { font-size: 13px; }
+.creator-field-heading span { color: var(--text-muted); font-size: 11px; }
+.creator-selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 24px;
+}
+.creator-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 9px;
+  border: 1px solid rgba(113, 230, 238, .3);
+  border-radius: 999px;
+  background: linear-gradient(150deg, rgba(113, 230, 238, .12), transparent 60%), rgba(8, 20, 28, .30);
+  color: #d2f8fa;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.creator-chip .creator-link { color: inherit; }
+.creator-chip button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.creator-chip button:hover { color: #ff9ec4; background: rgba(255, 158, 196, .1); }
+.creator-chip .ui-icon { width: 12px; height: 12px; }
+.creator-empty { color: rgba(202, 218, 230, .66); font-size: 12px; }
+.creator-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.creator-picker-controls select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 15, 25, .42);
+  color: var(--text-primary);
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.creator-picker-controls select:focus { border-color: rgba(113, 230, 238, .55); outline: 3px solid rgba(94, 234, 212, .14); }
+.creator-picker-controls .button {
+  border-color: rgba(126, 240, 221, .32);
+  background: linear-gradient(150deg, rgba(45, 212, 191, .18), transparent 60%), rgba(8, 20, 28, .36);
+  color: #dffcf7;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.creator-picker-controls .button:hover {
+  border-color: rgba(126, 240, 221, .55);
+  background: linear-gradient(150deg, rgba(45, 212, 191, .28), transparent 60%), rgba(10, 28, 36, .44);
+  color: #f4fffd;
+}
+#creator-hint { color: rgba(202, 218, 230, .62); font-size: 11px; }
+
+#follower-dialog input[name="count"] {
+  border-color: rgba(255, 255, 255, .14);
+  background: rgba(8, 15, 25, .42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#follower-dialog input[name="count"]:focus {
+  border-color: rgba(126, 240, 221, .6);
+  outline-color: rgba(94, 234, 212, .16);
+}
+
+#upload-dialog,
+#follower-dialog {
+  background:
+    radial-gradient(100% 80% at 88% -8%, rgba(45, 212, 191, .12), transparent 60%),
+    radial-gradient(120% 90% at 12% -10%, rgba(45, 212, 191, .08), transparent 56%),
+    linear-gradient(150deg, rgba(14, 24, 37, .46), rgba(5, 10, 18, .52));
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .34), inset 0 1px rgba(255, 255, 255, .16);
+  backdrop-filter: blur(34px) saturate(150%) brightness(.78);
+  -webkit-backdrop-filter: blur(34px) saturate(150%) brightness(.78);
+}
+#upload-dialog .file-drop {
+  border-color: rgba(126, 240, 221, .30);
+  background:
+    linear-gradient(150deg, rgba(45, 212, 191, .10), transparent 62%),
+    rgba(5, 13, 21, .34);
+}
+#upload-dialog .file-drop:hover,
+#upload-dialog .file-drop:focus-within {
+  border-color: rgba(153, 246, 228, .56);
+  background:
+    linear-gradient(150deg, rgba(45, 212, 191, .16), transparent 62%),
+    rgba(8, 20, 28, .42);
+}
+#upload-dialog .file-icon {
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: linear-gradient(135deg, rgba(13, 148, 136, .62), rgba(8, 145, 178, .5));
+  box-shadow: 0 0 24px rgba(45, 212, 191, .24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#upload-dialog .creator-field {
+  border-color: rgba(255, 255, 255, .14);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .05), transparent 60%), rgba(8, 16, 26, .34);
+}
+#upload-dialog .button.primary:not(:disabled):not([aria-disabled="true"]),
+#follower-dialog .button.primary:not(:disabled):not([aria-disabled="true"]) {
+  border-color: rgba(126, 240, 221, .42);
+  background: linear-gradient(120deg, rgba(17, 166, 152, .82), rgba(8, 132, 168, .64) 52%, rgba(17, 166, 152, .82));
+  color: #f2fffd;
+  box-shadow: 0 12px 30px rgba(2, 20, 24, .30), inset 0 1px rgba(255, 255, 255, .24);
+}
+#upload-dialog .button.primary:not(:disabled):not([aria-disabled="true"]):hover,
+#follower-dialog .button.primary:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: rgba(153, 246, 228, .72);
+  background: linear-gradient(120deg, rgba(24, 186, 170, .9), rgba(10, 148, 182, .74) 52%, rgba(24, 186, 170, .9));
+  box-shadow: 0 14px 34px rgba(2, 20, 24, .34), 0 0 26px rgba(45, 212, 191, .26), inset 0 1px rgba(255, 255, 255, .26);
+}
+#upload-dialog .button.primary:not(:disabled):not([aria-disabled="true"])::after,
+#follower-dialog .button.primary:not(:disabled):not([aria-disabled="true"])::after {
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .26) 50%, transparent 68%);
+}
+
+@media (max-width: 860px) {
+  body[data-page="user"] .scene-dock,
+  body[data-page="following"] .scene-dock { display: none; }
+}
+@media (max-width: 700px) {
+  .creator-hero { padding: 18px; }
+  .creator-identity { flex-basis: 100%; }
+  .creator-avatar-lg { width: 52px; height: 52px; font-size: 18px; }
+  .creator-stats { width: 100%; justify-content: space-between; gap: 10px; }
+  .creator-hero .follow-button { width: 100%; }
+  .watch-author { gap: 8px; }
+}

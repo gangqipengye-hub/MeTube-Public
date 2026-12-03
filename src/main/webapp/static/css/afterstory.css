@@ -1,0 +1,76 @@
+/* After Story 黄昏: existing layout with warm surfaces and a quiet blue hour. */
+body{isolation:isolate;background:linear-gradient(180deg,#032c27 0%,#06353f 23%,#09273a 44%,#0b1922 70%,#050607 92%,#050607 100%)}
+body::before,body::after{position:fixed;inset:0;content:"";pointer-events:none}
+body::before{
+  z-index:0;inset:-18%;
+  background:
+    radial-gradient(ellipse 31% 55% at 24% 31%,rgba(0,223,153,.8),transparent 76%),
+    radial-gradient(ellipse 34% 55% at 76% 31%,rgba(0,112,226,.82),transparent 74%),
+    radial-gradient(ellipse 20% 57% at 51% 37%,rgba(0,200,207,.58),transparent 76%),
+    radial-gradient(ellipse 26% 30% at 66% 62%,rgba(0,158,207,.32),transparent 78%);
+  filter:saturate(1.08);
+  animation:dusk-aurora 4.8s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+body::after{
+  z-index:1;inset:-8%;
+  background:
+    radial-gradient(ellipse 14% 19% at 62% 72%,rgba(32,245,231,.78),rgba(0,190,225,.38) 43%,transparent 80%),
+    radial-gradient(ellipse 14% 19% at 20% 42%,rgba(0,222,154,.56),transparent 78%),
+    linear-gradient(110deg,transparent 40%,rgba(130,255,249,.07) 50%,transparent 60%),
+    radial-gradient(2px 2px at 9% 42%,#f6fafb 48%,transparent 100%),
+    radial-gradient(2px 2px at 27% 23%,#4affda 48%,transparent 100%),
+    radial-gradient(2px 2px at 62% 14%,#72cfff 48%,transparent 100%),
+    radial-gradient(2px 2px at 78% 35%,#b3e6ff 48%,transparent 100%),
+    radial-gradient(18px 18px at 27% 23%,rgba(0,255,204,.32),transparent 100%),
+    radial-gradient(22px 22px at 78% 35%,rgba(0,174,255,.32),transparent 100%);
+  animation:dusk-sparkle 3s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+.app-shell,.auth-page{position:relative;z-index:2;background:transparent}
+.workspace{background:transparent}
+@keyframes dusk-aurora{
+  0%{transform:translate3d(-19%,1%,0) scale(1.04);opacity:.56}
+  50%{transform:translate3d(4%,-3%,0) scale(1.12);opacity:.84}
+  100%{transform:translate3d(19%,2%,0) scale(1.04);opacity:.66}
+}
+@keyframes dusk-sparkle{
+  0%{transform:translate3d(13%,-2%,0);opacity:.32}
+  50%{transform:translate3d(-3%,2%,0);opacity:.8}
+  100%{transform:translate3d(-13%,-1%,0);opacity:.46}
+}
+.topbar{background:color-mix(in srgb,var(--bg-surface) 78%,transparent);backdrop-filter:blur(20px);box-shadow:none}
+.sidebar{background:color-mix(in srgb,var(--bg-surface) 84%,transparent);backdrop-filter:blur(20px)}
+.workspace footer{background:color-mix(in srgb,var(--bg-surface) 84%,transparent)}
+.sidebar-bottom{border-top:1px solid var(--border-soft)}
+.sidebar-bottom small{color:var(--amber);line-height:1.8}
+.local-dot,.footer-dot{background:var(--amber)}
+.avatar,.account-avatar,.profile-badge{background:var(--dusk-blue);color:var(--bg-surface)}
+.avatar:hover{background:color-mix(in srgb,var(--dusk-blue) 88%,var(--text-primary))}
+.chip.active{background:var(--dusk-blue);color:var(--bg-surface)}
+body.theme-dark .chip.active{background:var(--dusk-blue);color:var(--bg-page)}
+.mini-label,.eyebrow,.artwork-total{color:var(--amber)}
+.creator-avatar{background:var(--dusk-soft);color:var(--dusk-blue)}
+.video-category{background:var(--amber-soft);color:var(--amber)}
+.stat-icon,.empty-icon{background:var(--dusk-soft);color:var(--dusk-blue)}
+.spotlight{background:#293646}
+.spotlight-image[src$="clannad-sakura-walk.jpg"]{object-position:50% 18%}
+.spotlight-shade{background:linear-gradient(90deg,rgba(27,39,55,.94),rgba(32,45,61,.7) 38%,rgba(43,49,60,.08) 76%),linear-gradient(0deg,rgba(38,31,27,.3),transparent 55%)}
+.spotlight-kicker{color:#f3d5a0;letter-spacing:.06em}
+.spotlight-kicker i,.feature-dots button[aria-pressed="true"] span{background:#e4bc7e}
+.spotlight-preview,.round-control{background:#24344880}
+.spotlight-preview:hover,.round-control:hover{background:#435a73;border-color:#ffffff66}
+.category-overlay{background:linear-gradient(0deg,rgba(27,39,55,.93),rgba(35,43,56,.06) 80%)}
+.artwork-dialog{background:#202c39}
+.artwork-stage{background:#18212c}
+.artwork-eyebrow{color:#e4bc7e}
+.auth-intro{background-image:linear-gradient(105deg,rgba(27,39,55,.87),rgba(67,90,115,.22)),url("../images/metube/clannad-sakura-walk.jpg");background-position:center}
+.auth-copy .eyebrow{color:#f3d5a0}
+.auth-tags span{border-radius:10px;background:#24344840}
+.auth-foot{color:#f3d5a0}
+.auth-form-wrap{background:color-mix(in srgb,var(--bg-surface) 54%,transparent);backdrop-filter:blur(16px)}
+.auth-privacy .ui-icon{color:var(--amber)}
+.auth-bgm{background:#243448cc;border-color:#e4bc7e55}
+@media(max-width:700px){.spotlight-copy{width:calc(100% - 42px);max-width:420px}.spotlight-copy h2{font-size:25px}.spotlight-copy p{font-size:11px}}
+@media(max-width:700px){body::after{opacity:.3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

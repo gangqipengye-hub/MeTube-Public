@@ -1,0 +1,132 @@
+/* BellToggle — tactile notification bell swing & follow pill pulse */
+
+.bell-toggle {
+  position: relative;
+}
+
+.bell-toggle > .ui-icon {
+  transform-origin: 50% 18%;
+}
+
+.bell-toggle.bell-toggle[data-bt-ringing="true"] > .ui-icon {
+  animation: bt-bell-ring 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bell-toggle__wave {
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 1.5px solid color-mix(in srgb, var(--primary, #cf7933) 58%, rgba(255, 255, 255, 0.65));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bell-toggle__wave--outer {
+  inset: -6px;
+}
+
+.bell-toggle[data-bt-ringing="true"] > .bell-toggle__wave--inner,
+.bell-toggle[data-bt-burst="true"] > .bell-toggle__wave--inner {
+  animation: bt-wave-out 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bell-toggle[data-bt-ringing="true"] > .bell-toggle__wave--outer,
+.bell-toggle[data-bt-burst="true"] > .bell-toggle__wave--outer {
+  animation: bt-wave-out 680ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.button.button.follow-button.bell-toggle[data-bt-burst="true"] {
+  animation: bt-pill-pop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.button.button.follow-button.bell-toggle[data-bt-burst="true"] > .ui-icon {
+  animation: bt-bell-ring 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.button.button.follow-button.bell-toggle[data-bt-unfollow="true"] {
+  animation: bt-pill-settle 280ms ease-out both;
+}
+
+body.theme-dark .bell-toggle__wave {
+  border-color: rgba(113, 230, 238, 0.68);
+}
+
+html[data-glass="off"] .bell-toggle__wave {
+  display: none;
+}
+
+@keyframes bt-bell-ring {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  14% {
+    transform: rotate(14deg) scale(1.06);
+  }
+  30% {
+    transform: rotate(-12deg) scale(1.04);
+  }
+  48% {
+    transform: rotate(8deg) scale(1.02);
+  }
+  66% {
+    transform: rotate(-5deg);
+  }
+  84% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes bt-wave-out {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.76);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes bt-pill-pop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.07);
+  }
+  72% {
+    transform: scale(0.975);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bt-pill-settle {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell-toggle.bell-toggle[data-bt-ringing="true"] > .ui-icon,
+  .bell-toggle[data-bt-ringing="true"] > .bell-toggle__wave--inner,
+  .bell-toggle[data-bt-burst="true"] > .bell-toggle__wave--inner,
+  .bell-toggle[data-bt-ringing="true"] > .bell-toggle__wave--outer,
+  .bell-toggle[data-bt-burst="true"] > .bell-toggle__wave--outer,
+  .button.button.follow-button.bell-toggle[data-bt-burst="true"],
+  .button.button.follow-button.bell-toggle[data-bt-burst="true"] > .ui-icon,
+  .button.button.follow-button.bell-toggle[data-bt-unfollow="true"] {
+    animation: none;
+  }
+
+  .bell-toggle__wave {
+    display: none;
+  }
+}

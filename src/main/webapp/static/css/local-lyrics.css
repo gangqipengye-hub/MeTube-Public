@@ -1,0 +1,11 @@
+.cloud-lyrics { margin-block-start: 16px; padding-block-start: 12px; border-block-start: 1px solid currentColor; }
+.cloud-lyrics summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.cloud-lyrics-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-block: 10px; }
+.cloud-lyrics-actions label { display: grid; gap: 4px; min-width: 0; font-size: 12px; }
+.cloud-lyrics-actions input { max-width: 100%; min-width: 0; font-size: 12px; }
+.cloud-lyrics-actions input[type="number"] { width: 100px; }
+.cloud-lyrics-status { font-size: 12px; overflow-wrap: anywhere; }
+.cloud-lyrics-lines { display: grid; gap: 6px; text-align: center; }
+.cloud-lyrics-lines p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; margin: 0; opacity: .7; }
+.cloud-lyrics-lines [data-lyrics-current] { font-size: 16px; font-weight: 600; opacity: 1; }
+.cloud-lyrics-lines p:empty { display: none; }

@@ -1,0 +1,34 @@
+/* Below-the-fold section entry. The class is only added by scroll-reveal.js,
+   after which an IntersectionObserver reveals the element once. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-target {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(5px);
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.62s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-target.is-revealed {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* The route entrance also animates every direct child; let the scroll
+     reveal own below-fold sections instead of racing it. */
+  .page-enter > .reveal-target {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-target {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

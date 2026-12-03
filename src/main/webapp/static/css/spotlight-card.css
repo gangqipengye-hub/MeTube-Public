@@ -1,0 +1,24 @@
+/* A light pool and a one-pixel sheen that follow the pointer across the real
+   profile statistic links. Focus centres the same glow for keyboard users. */
+.spotlight-card{
+ position:relative;isolation:isolate;
+}
+.spotlight-card__glow{
+ position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+ opacity:0;transition:opacity .26s ease;
+ background:radial-gradient(160px circle at var(--sp-x,50%) var(--sp-y,50%),color-mix(in srgb,var(--hud,#ff2b3d) 24%,transparent),transparent 68%);
+}
+.spotlight-card__glow::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+ background:radial-gradient(130px circle at var(--sp-x,50%) var(--sp-y,50%),color-mix(in srgb,var(--hud,#ff2b3d) 72%,transparent),transparent 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+}
+.spotlight-card.is-spotlight .spotlight-card__glow{opacity:1}
+.spotlight-card > strong,
+.spotlight-card > span:not(.spotlight-card__glow){position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){
+ .spotlight-card__glow{transition:none}
+}

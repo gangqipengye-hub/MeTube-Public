@@ -1,0 +1,43 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {Window} from 'happy-dom';
+const source=await readFile(new URL('../../src/main/webapp/static/js/demo-media.js',import.meta.url),'utf8');
+const create=()=>{const w=new Window({url:'https://fixture.invalid/',settings:{enableJavaScriptEvaluation:true,suppressInsecureJavaScriptEnvironmentWarning:true}});w.eval(source);return w;};
+test('original WAV and timed text are bounded, valid and deterministic',async t=>{
+ const w=create();t.after(()=>w.happyDOM.close());
+ const bytes=Buffer.from(w.meTubeDemoMedia.wavBytes());
+ assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WAVE');
+ assert.equal(bytes.readUInt32LE(24),22050);assert.equal(bytes.readUInt32LE(40),6*22050*2);
+ assert.equal(bytes.length,44+6*22050*2);
+ assert.deepEqual(bytes,Buffer.from(w.meTubeDemoMedia.wavBytes()));
+ const text=w.meTubeDemoMedia.timedText();
+ assert.match(text['metube-local-demo.srt'],/00:00:00,100 --> 00:00:01,800/);
+ assert.match(text['metube-local-demo.vtt'],/^WEBVTT/);
+ assert.match(text['metube-local-demo.lrc'],/\[00:04\.10\]/);
+ assert.doesNotMatch(source,/\bfetch\s*\(|getUserMedia|localStorage|XMLHttpRequest/);
+});
+test('only explicit click exposes downloads, URLs are revoked on route exit',async t=>{
+ const w=create();t.after(()=>w.happyDOM.close());
+ w.MediaRecorder=undefined;const urls=[],revoked=[];
+ w.URL.createObjectURL=blob=>{const url='blob:https://fixture.invalid/'+urls.length;urls.push({url,blob});return url;};
+ w.URL.revokeObjectURL=url=>revoked.push(url);
+ w.document.body.innerHTML='<section data-demo-media><button data-demo-generate>Generate</button><button data-demo-cancel hidden>Cancel</button><p data-demo-status></p><div data-demo-links></div></section>';
+ const root=w.document.body;w.meTubeDemoMedia.mount(root);
+ assert.equal(urls.length,0);root.querySelector('[data-demo-generate]').click();
+ assert.equal(urls.length,4);
+ assert.deepEqual([...root.querySelectorAll('a[download]')].map(a=>a.download),['metube-local-demo.wav','metube-local-demo.srt','metube-local-demo.vtt','metube-local-demo.lrc']);
+ w.meTubeDemoMedia.unmount();assert.equal(revoked.length,4);assert.equal(root.querySelectorAll('a').length,0);
+ root.querySelector('[data-demo-generate]').click();assert.equal(urls.length,4);
+});
+test('cancelling a recording releases canvas capture and recorder immediately',async t=>{
+ const w=create();t.after(()=>w.happyDOM.close());
+ Object.defineProperty(w.document,'hidden',{value:false,configurable:true});
+ let canvas,stops=0,recorder;
+ w.HTMLCanvasElement.prototype.getContext=()=>({fillRect(){},beginPath(){},arc(){},fill(){},fillText(){}});
+ w.HTMLCanvasElement.prototype.captureStream=function(){canvas=this;return {getTracks:()=>[{stop(){stops++;}}]};};
+ w.MediaRecorder=class{static isTypeSupported(){return true;}constructor(){recorder=this;this.state='inactive';}start(){this.state='recording';}stop(){this.state='inactive';}};
+ const controller=new w.AbortController(),result=w.meTubeDemoMedia.recordVideo(controller.signal);
+ assert.equal(recorder.state,'recording');controller.abort();
+ await assert.rejects(result,/取消/);assert.equal(stops,1);assert.equal(canvas.width,0);assert.equal(canvas.height,0);assert.equal(recorder.state,'inactive');
+});

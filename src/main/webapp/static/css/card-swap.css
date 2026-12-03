@@ -1,0 +1,293 @@
+/* Playlist spotlight card stack.
+   Concept adapted from React Bits Card Swap:
+   https://reactbits.dev/components/card-swap
+   The module owns the 3D transforms; this file only gives the deck its shape,
+   metal edges and readable captions. Every card is a real playlist link. */
+.playlist-swap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: center;
+  margin: 0 0 20px;
+  padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 34px);
+  border: 1px solid var(--glass-line, var(--border-soft));
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(143, 240, 216, .10), transparent 56%),
+    linear-gradient(150deg, rgba(255, 255, 255, .05), transparent 54%),
+    rgba(6, 12, 21, .34);
+  box-shadow: var(--glass-shadow, 0 20px 48px rgba(0, 0, 0, .24));
+  backdrop-filter: blur(16px) saturate(145%) brightness(.72);
+  -webkit-backdrop-filter: blur(16px) saturate(145%) brightness(.72);
+  overflow: hidden;
+}
+
+.playlist-swap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .07), transparent 36%);
+}
+
+.playlist-swap-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+}
+
+.playlist-swap-copy h2 {
+  margin: 10px 0 8px;
+  color: var(--text-primary);
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.playlist-swap-copy > p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.playlist-swap-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.playlist-swap-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.playlist-swap-dot {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.playlist-swap-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(238, 234, 226, .3);
+  transition: width .22s ease, background .22s ease;
+}
+
+.playlist-swap-dot[aria-current="true"]::before {
+  width: 20px;
+  background: #8ff0d8;
+}
+
+.playlist-swap-arrow {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .05);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+
+.playlist-swap-arrow:hover {
+  border-color: rgba(143, 240, 216, .5);
+  background: rgba(143, 240, 216, .08);
+  color: #effffb;
+}
+
+.playlist-swap-arrow .ui-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.playlist-swap-count {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.playlist-swap-count b {
+  color: #d9fff6;
+  font-weight: 600;
+}
+
+.playlist-swap-stage {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: 100%;
+  max-width: 470px;
+  height: clamp(210px, 23vw, 290px);
+  perspective: 1100px;
+  touch-action: pan-y;
+}
+
+.playlist-swap-deck {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.playlist-swap-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(76%, 330px);
+  aspect-ratio: 16 / 9;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 16px;
+  background: var(--bg-soft);
+  box-shadow: 0 28px 52px -24px rgba(0, 0, 0, .86), 0 8px 20px -12px rgba(0, 0, 0, .6);
+  color: #fff;
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.playlist-swap-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.playlist-swap-veil {
+  position: absolute;
+  inset: 0;
+  background: #050912;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.playlist-swap-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px 32px;
+  background: linear-gradient(180deg, rgba(4, 8, 14, .9), rgba(4, 8, 14, .42) 64%, transparent);
+  pointer-events: none;
+}
+
+.playlist-swap-meta small {
+  color: #9fe9dc;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.playlist-swap-meta strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-swap-meta span {
+  color: rgba(238, 234, 226, .74);
+  font-size: 11px;
+}
+
+.playlist-swap-card:not(.is-front) {
+  cursor: pointer;
+}
+
+.playlist-swap-card:focus-visible {
+  outline: 2px solid #8ff0d8;
+  outline-offset: 4px;
+}
+
+.playlist-swap-dot:focus-visible,
+.playlist-swap-arrow:focus-visible {
+  outline: 2px solid #8ff0d8;
+  outline-offset: 2px;
+}
+
+/* No script yet: fan the same cards statically so the section never collapses. */
+.playlist-swap:not(.is-live) .playlist-swap-card {
+  transform: translate(-50%, -50%) skewY(5deg);
+}
+
+.playlist-swap:not(.is-live) .playlist-swap-card:nth-child(2) {
+  transform: translate(calc(-50% + 26px), calc(-50% - 20px)) skewY(5deg);
+}
+
+.playlist-swap:not(.is-live) .playlist-swap-card:nth-child(3) {
+  transform: translate(calc(-50% + 52px), calc(-50% - 40px)) skewY(5deg);
+}
+
+.playlist-swap:not(.is-live) .playlist-swap-card:nth-child(4) {
+  transform: translate(calc(-50% + 78px), calc(-50% - 60px)) skewY(5deg);
+}
+
+@media (max-width: 860px) {
+  .playlist-swap {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .playlist-swap-copy {
+    max-width: none;
+  }
+
+  .playlist-swap-stage {
+    justify-self: center;
+    height: 240px;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 520px) {
+  .playlist-swap-stage {
+    height: 200px;
+  }
+
+  .playlist-swap-card {
+    width: min(82%, 300px);
+  }
+
+  .playlist-swap-copy > p {
+    margin-bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playlist-swap-card {
+    will-change: auto;
+  }
+
+  .playlist-swap-dot::before,
+  .playlist-swap-arrow {
+    transition: none;
+  }
+}

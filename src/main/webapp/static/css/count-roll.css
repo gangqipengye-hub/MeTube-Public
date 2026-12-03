@@ -1,0 +1,41 @@
+/* Rolling digits for [data-count]; the strong keeps the same tabular width. */
+.count-roll {
+  display: inline-flex;
+  align-items: flex-start;
+  height: 1em;
+  line-height: 1;
+  vertical-align: -0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-roll-digit {
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.count-roll-strip {
+  display: block;
+  line-height: 1;
+  will-change: transform;
+}
+
+.count-roll-strip > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+
+.count-roll-sep {
+  display: inline-block;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-roll-strip {
+    will-change: auto;
+  }
+}

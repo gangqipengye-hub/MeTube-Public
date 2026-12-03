@@ -1,0 +1,143 @@
+/* Forced reduction: CSS media queries are rewritten by motion-prefs.js, so the
+   remaining safety net is a global damping of every animation and transition. */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+.account-motion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.account-motion-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.account-motion-options {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.account-motion-options button {
+  flex: 1 1 0;
+  min-height: 30px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-motion-options button:hover {
+  color: var(--text-primary);
+}
+
+.account-motion-options button[aria-pressed="true"] {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.account-motion small {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.entry-motion-notice {
+  position: absolute;
+  z-index: 24;
+  left: 50%;
+  top: max(86px, calc(env(safe-area-inset-top) + 74px));
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px 12px 18px;
+  border: 1px solid rgb(255 246 235 / 26%);
+  border-radius: 16px;
+  background: #0f1522d9;
+  color: #f5f2f7;
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  box-shadow: 0 16px 40px #05091266;
+}
+
+.entry-motion-notice p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.entry-motion-notice strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #ffc98f;
+}
+
+.entry-motion-notice p span {
+  color: #f5f2f7bf;
+}
+
+.entry-motion-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.entry-motion-actions button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 246 235 / 26%);
+  border-radius: 999px;
+  background: #ffffff0f;
+  color: #f5f2f7;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.entry-motion-actions button[data-action="motion-full"] {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff4d5e, #ff7a45);
+  box-shadow: 0 8px 22px #ff4d5e45;
+}
+
+.entry-motion-actions button:hover {
+  border-color: #ffc98f99;
+}
+
+@media (max-width: 760px) {
+  .entry-motion-notice {
+    top: max(78px, calc(env(safe-area-inset-top) + 66px));
+    width: min(360px, calc(100vw - 28px));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}

@@ -1,0 +1,40 @@
+﻿MeTube — Windows 私有候选包使用说明
+======================================
+仅供经授权的私有工程审阅。不是正式发行版，禁止转发。
+
+第一次打开
+1. 向维护者取得同一候选版本的 Windows ZIP 和 SHA256SUMS.txt。
+   确认 ZIP 的 SHA-256 与清单相符；哈希不是数字签名。
+2. 将整个 ZIP 解压到本机新文件夹，不要只复制 MeTube.exe，也不要直接在 ZIP 内运行。
+3. 双击 MeTube.exe。桌面包自带 Java 和 MySQL，不需要另装 Java、Node.js、MySQL。
+4. 空库首次注册创建管理员。记好自己设置的账号密码；没有默认密码。
+5. 正常退出后再备份或移动文件，不要用任务管理器强制结束数据库。
+
+常见问题
+- 应用未打开：先看启动提示。系统会尝试 Edge、Chrome 或默认浏览器。
+  使用提示中实际的 http://127.0.0.1:端口/yingku/ 地址，不要猜测端口。
+- 首选端口被占：新库通常自动选择可用端口；已有数据库端口被占时会安全停止，
+  不会连接或关闭未知数据库。正常退出其他实例后再尝试。
+- 中文或空格路径：保留原目录及文件。若启动失败，记录提示并联系维护者，
+  不要将已存在的数据目录改名后直接重建。可在英文短路径的新目录测试空库，
+  但这不是已有库恢复方案。
+- 断电后：先正常重启。若仍提示身份、凭据或数据库异常，保留整个数据目录。
+  不要删除 desktop.properties、mysql/client.ini、.desktop.lock 或 InnoDB 日志，
+  不要手工创建正常退出标记。
+- 忘记应用账号密码：有旧密码时可在登录后修改。本候选没有独立忘记密码重置入口。
+  不要修改数据库密码或删除库；联系授权维护者并保留已验证的备份。
+- 浏览器或安全软件提示异常来源：停止运行并让维护者核对包来源和哈希，
+  不要关闭安全软件或无条件忽略警告。
+
+数据与许可证
+默认数据目录：%LOCALAPPDATA%\MeTube\data。若设置了 METUBE_DATA_DIR，
+以该独立路径为准；首次便携回退以实际启动日志为准。
+本地诊断日志：数据目录\mysql\log\desktop.log 和 mysqld.err。
+请勿公开日志中的个人路径、认证配置、数据库、源码或真实媒体。
+
+更详细的操作与恢复说明在 app\notices\quickstart-and-demo.md、
+app\notices\offline-backup.md 和 app\notices\setup-recovery.md。
+第三方说明在 app\notices\THIRD-PARTY-NOTICES.md；
+已有许可证原文及索引在 app\notices\collected\index.json，
+JDK 法律文件在 runtime\legal，MySQL 原始许可在 app\mysql\LICENSE。
+许可缺项仍待审核；本包的技术验证不等于分发授权。

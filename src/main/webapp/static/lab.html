@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeTube 注册登录实验</title>
+<link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script></head>
+<body><main><h1>MeTube 实验演示</h1><p>Spring MVC 用户注册与登录</p>
+<section id="auth"><h2 id="title">用户登录</h2><form id="form">
+<label>用户名<input name="username" required minlength="3" maxlength="32"
+ autocomplete="username"></label>
+<label>密码<input name="password" type="password" required minlength="8"
+ maxlength="128" autocomplete="current-password"></label>
+<button id="submit">登录</button></form>
+<button id="mode" type="button">没有账号？注册</button></section>
+<section id="welcome" hidden><h2>欢迎，<span id="name"></span>！</h2>
+<p>你已成功进入 MeTube。</p><button id="logout" type="button">退出登录</button></section>
+<p id="message" role="status" aria-live="polite"></p></main></body></html>

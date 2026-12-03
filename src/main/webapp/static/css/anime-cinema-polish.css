@@ -1,0 +1,870 @@
+/* 番剧频道专用视觉层。加载在站点主题样式之后。 */
+.anime-page {
+  --anime-radius: 14px;
+  --anime-surface: rgba(255, 253, 250, .86);
+  --anime-solid: #fffdfa;
+  --anime-inset: #f5f1f3;
+  --anime-edge: rgba(127, 90, 113, .23);
+  --anime-tint: #f2e5ea;
+  --anime-focus: #a53b62;
+  --anime-blur: 12px;
+  --anime-z: 0 12px 34px rgba(65, 37, 58, .09);
+  gap: clamp(14px, 2vw, 22px);
+  animation: none;
+}
+
+body.theme-dark .anime-page {
+  --anime-surface: rgba(23, 24, 38, .89);
+  --anime-solid: #171826;
+  --anime-inset: #202236;
+  --anime-edge: rgba(170, 164, 208, .25);
+  --anime-tint: #352642;
+  --anime-focus: #f4a0bb;
+  --anime-z: 0 14px 34px rgba(3, 4, 10, .27);
+}
+
+html[data-glass="soft"] .anime-page { --anime-blur: 6px; }
+html[data-glass="off"] .anime-page {
+  --anime-surface: var(--anime-solid);
+  --anime-blur: 0px;
+}
+
+.anime-page::before {
+  inset: 0;
+  background: radial-gradient(ellipse at 74% 5%, rgba(145, 110, 206, .15), transparent 56%);
+  filter: none;
+  animation: none;
+}
+.anime-page::after { content: none; }
+
+/* 番剧入口横幅。人物在右，标题和说明在暗部。 */
+body[data-page]:not([data-page="auth"]) .anime-page > .page-heading {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(172px, 16vw, 204px);
+  margin: 0;
+  padding: clamp(20px, 3.2vw, 44px);
+  border: 1px solid rgba(175, 153, 205, .48);
+  border-radius: 20px;
+  background: #191526;
+  box-shadow: 0 12px 34px rgba(30, 19, 43, .22), inset 0 1px rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  animation: none;
+}
+.anime-page > .page-heading::before,
+.anime-page > .page-heading::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.anime-page > .page-heading::before {
+  inset: 0 0 0 24%;
+  z-index: -2;
+  background: url("../images/metube/clannad-group.jpg") center 13% / cover no-repeat;
+  animation: anime-cinema-reveal 620ms cubic-bezier(.18, .7, .25, 1) backwards;
+}
+.anime-page > .page-heading::after {
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #191526 24%, rgba(25, 21, 38, .86) 33%, rgba(25, 21, 38, .39) 52%, transparent 74%),
+    linear-gradient(0deg, rgba(18, 13, 32, .61), transparent 52%);
+}
+.anime-page > .page-heading > div { max-width: min(390px, 52%); }
+body[data-page]:not([data-page="auth"]) .anime-page > .page-heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 4.3vw, 3.4rem);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(18, 7, 30, .38);
+}
+body[data-page]:not([data-page="auth"]) .anime-page > .page-heading h1 .decrypt-text {
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  filter: none;
+  animation: none;
+}
+body[data-page]:not([data-page="auth"]) .anime-page > .page-heading p {
+  margin: 0;
+  color: #f1eaf8;
+  line-height: 1.55;
+  font-size: .92rem;
+  text-shadow: 0 1px 6px #191526;
+}
+@keyframes anime-cinema-reveal {
+  from { opacity: .1; transform: scale(1.035); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 面板、搜索与片源筛选。 */
+.anime-page .anime-panel,
+.anime-page .anime-detail-hero,
+.anime-page .anime-play-side {
+  min-width: 0;
+  background: var(--anime-surface);
+  border: 1px solid var(--anime-edge);
+  border-radius: 18px;
+  box-shadow: var(--anime-z);
+  -webkit-backdrop-filter: blur(var(--anime-blur));
+  backdrop-filter: blur(var(--anime-blur));
+}
+.anime-page .anime-panel::before,
+.anime-page .anime-play-side::before { opacity: .42; }
+.anime-page .section-heading h2 {
+  color: var(--text-primary);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+.anime-page .anime-search-form { gap: 10px; }
+.anime-page .anime-search-panel { padding: clamp(14px, 1.7vw, 20px); }
+.anime-page .anime-search-form .anime-field { margin: 0; }
+.anime-page .anime-field,
+.anime-page .anime-field input,
+.anime-page .anime-field select { min-width: 0; max-width: 100%; }
+.anime-page .anime-field input,
+.anime-page .anime-field select {
+  height: 44px;
+  border-color: var(--anime-edge);
+  background: var(--anime-solid);
+}
+.anime-page .anime-search-form .button { height: 44px; }
+.anime-page .anime-results:empty { margin: 0; }
+.anime-page .anime-discover-tools,
+.anime-page .anime-line-switch {
+  background: var(--anime-inset);
+  border-color: var(--anime-edge);
+  border-radius: 12px;
+}
+.anime-page .anime-line-tabs,
+.anime-page .anime-filter-bar { flex-wrap: wrap; min-width: 0; }
+.anime-page .anime-filter-chip,
+.anime-page .anime-road-tab,
+.anime-page .anime-line-tab { min-height: 34px; max-width: 100%; overflow-wrap: anywhere; }
+.anime-page .anime-filter-chip.active,
+.anime-page .anime-road-tab.active,
+.anime-page .anime-line-tab.active {
+  border-color: var(--anime-focus);
+  background: var(--anime-tint);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .12);
+  font-weight: 700;
+}
+.anime-page .anime-filter-chip.active b {
+  color: var(--text-primary);
+  background: var(--anime-solid);
+}
+.anime-page .anime-source-chip { max-width: 100%; overflow-wrap: anywhere; }
+.anime-page .anime-source-chip::before { animation: none; }
+.anime-page :is(a, button, select, input, textarea):focus-visible {
+  outline: 2px solid var(--anime-focus);
+  outline-offset: 3px;
+}
+
+/* 海报留出独立的标题区，观看进度贴在图的下缘。 */
+.anime-page .anime-grid {
+  grid-template-columns: repeat(auto-fill, minmax(147px, 1fr));
+  gap: clamp(10px, 1.35vw, 17px);
+  perspective: none;
+}
+.anime-page .anime-grid > :is(.anime-empty, .anime-loading, .anime-source-report, .anime-filter-hint) { grid-column: 1 / -1; }
+.anime-page .anime-card {
+  min-width: 0;
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--anime-edge);
+  border-radius: var(--anime-radius);
+  overflow: hidden;
+  background: var(--anime-solid);
+  box-shadow: 0 2px 8px rgba(24, 18, 40, .06);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.anime-page .anime-card .anime-card-media {
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 0;
+  border-radius: 0;
+  background: var(--anime-inset);
+  box-shadow: none;
+  transform: none;
+  will-change: auto;
+}
+.anime-page .anime-card:hover .anime-card-media { transform: none; box-shadow: none; }
+.anime-page .anime-card .anime-card-media img {
+  object-position: 50% 34%;
+  transition: transform 200ms ease;
+  will-change: auto;
+}
+.anime-page .anime-card-copy {
+  width: 100%;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 10px 11px;
+  border-top: 1px solid var(--anime-edge);
+}
+.anime-page .anime-card-copy strong {
+  -webkit-line-clamp: 2;
+  min-height: 2.7em;
+  overflow-wrap: anywhere;
+}
+.anime-page .anime-card-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+.anime-page .anime-card .anime-card-scrim { height: 44%; opacity: .76; }
+.anime-page .anime-card .anime-poster-ep {
+  bottom: 9px;
+  background: rgba(19, 15, 29, .88);
+  box-shadow: none;
+  opacity: 1;
+}
+.anime-page .anime-card-play {
+  right: 8px;
+  bottom: 8px;
+  color: white;
+  background: rgba(35, 24, 49, .92);
+  border: 1px solid rgba(255, 255, 255, .52);
+  box-shadow: 0 2px 10px rgba(15, 8, 27, .26);
+}
+.anime-page .anime-card:focus-visible .anime-card-play { opacity: 1; }
+.anime-page .anime-card-progress { height: 4px; }
+.anime-page .anime-card-media.cover-missing::before,
+.anime-page .anime-detail-cover.cover-missing::before {
+  content: "暂无封面";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  z-index: 2;
+  background: var(--anime-inset);
+  color: var(--text-secondary);
+  mix-blend-mode: normal;
+}
+.anime-page .anime-skeleton { aspect-ratio: 4 / 5; border-radius: var(--anime-radius); }
+
+@media (hover: hover) and (pointer: fine) {
+  .anime-page .anime-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--anime-focus);
+    box-shadow: var(--anime-z);
+  }
+  .anime-page .anime-card:hover .anime-card-media img { transform: scale(1.028); }
+}
+
+/* 番剧详情及选集。 */
+.anime-page .anime-detail-hero {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(14px, 3vw, 34px);
+  padding: clamp(15px, 2.6vw, 34px);
+  overflow: hidden;
+}
+.anime-page .anime-detail-cover {
+  width: clamp(104px, 15vw, 184px);
+  display: block;
+  border-color: var(--anime-edge);
+  box-shadow: 0 8px 24px rgba(29, 18, 46, .21);
+  animation: none;
+}
+.anime-page .anime-detail-copy h1 {
+  font-size: clamp(1.3rem, 3.2vw, 2.4rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.anime-page .anime-episode,
+.anime-page .anime-side-episode { min-height: 43px; border-color: var(--anime-edge); }
+.anime-page .anime-episode.is-last,
+.anime-page .anime-side-episode.active {
+  border-color: var(--anime-focus);
+  background: var(--anime-tint);
+  color: var(--text-primary);
+  box-shadow: inset 3px 0 var(--anime-focus);
+  animation: none;
+}
+
+/* 播放画面周围留光，淡化盖在画面上的装饰。 */
+.anime-page .anime-player-wrap {
+  border-radius: 17px;
+  border-color: var(--anime-edge);
+  box-shadow: 0 17px 46px rgba(22, 14, 43, .26), 0 0 26px rgba(141, 95, 173, .15);
+}
+.anime-page .anime-player-wrap::before { opacity: .24; }
+.anime-page .anime-player-wrap::after {
+  background: radial-gradient(ellipse at 50% 46%, transparent 69%, rgba(12, 7, 26, .26));
+  opacity: .54;
+}
+.anime-page .anime-player-status {
+  padding: 14px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(52, 40, 75, .8), rgba(11, 9, 19, .92) 75%);
+}
+.anime-page .anime-player-status > :last-child {
+  padding: 6px 12px;
+  border: 1px solid rgba(231, 209, 248, .32);
+  border-radius: 999px;
+  background: rgba(20, 14, 37, .72);
+}
+.anime-page .anime-player-error { padding: clamp(10px, 2vw, 24px); overflow-y: auto; }
+.anime-page .anime-player-error-actions { gap: 8px; }
+.anime-page .anime-play-main > .player-toolbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  border-color: var(--anime-edge);
+}
+.anime-page .anime-play-main .player-toolbar-group { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.anime-page .anime-now-playing { overflow-wrap: anywhere; }
+.anime-page .anime-now-playing::after { animation: none; }
+.anime-page .anime-side-list {
+  padding: 3px;
+  mask-image: none;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.anime-page .anime-side-episode:focus-visible { outline-offset: -3px; }
+.anime-page .anime-danmaku-bar .danmaku-input { min-width: 0; }
+
+/* 下载状态采用任务返回的状态标记。 */
+.anime-page .anime-download-status {
+  --anime-job-accent: var(--anime-focus);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "message link" "meter meter";
+  gap: 9px 12px;
+  margin: 0;
+  padding: 11px 13px 12px;
+  background: var(--anime-solid);
+  border: 1px solid var(--anime-edge);
+  border-inline-start: 3px solid var(--anime-job-accent);
+  border-radius: 12px;
+}
+.anime-page .anime-download-status[hidden] { display: none; }
+.anime-page .anime-download-status[data-download-state="done"] { --anime-job-accent: #168057; }
+.anime-page .anime-download-status[data-download-state="error"] { --anime-job-accent: #cb4667; }
+body.theme-dark .anime-page .anime-download-status[data-download-state="done"] { --anime-job-accent: #67dca3; }
+body.theme-dark .anime-page .anime-download-status[data-download-state="error"] { --anime-job-accent: #ff8aa6; }
+.anime-page .anime-download-text {
+  grid-area: message;
+  min-width: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.anime-page .anime-download-meter {
+  grid-area: meter;
+  width: 100%;
+  min-width: 0;
+  height: 6px;
+  background: var(--anime-inset);
+}
+.anime-page .anime-download-meter::-webkit-progress-bar { background: var(--anime-inset); }
+.anime-page .anime-download-meter::-webkit-progress-value { background: var(--anime-job-accent); }
+.anime-page .anime-download-meter::-moz-progress-bar { background: var(--anime-job-accent); }
+.anime-page .anime-download-open {
+  grid-area: link;
+  padding: 3px 8px;
+  color: var(--text-primary);
+  border: 1px solid var(--anime-job-accent);
+}
+.anime-page .anime-download-open[hidden] { display: none; }
+
+@media (max-width: 1080px) {
+  .anime-page .anime-play-layout.has-side { grid-template-columns: minmax(0, 1fr); }
+  .anime-page .anime-play-side { max-height: min(46vh, 380px); }
+}
+
+@media (max-width: 640px) {
+  body[data-page]:not([data-page="auth"]) .anime-page > .page-heading {
+    min-height: 180px;
+    align-items: flex-end;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .anime-page > .page-heading::before { inset: 0; background-position: 72% 21%; }
+  .anime-page > .page-heading::after {
+    background: linear-gradient(0deg, #191526 1%, rgba(25, 21, 38, .82) 34%, transparent 68%);
+  }
+  .anime-page > .page-heading > div { max-width: 100%; }
+  body[data-page]:not([data-page="auth"]) .anime-page > .page-heading h1 { font-size: 2rem; margin-bottom: 5px; }
+  body[data-page]:not([data-page="auth"]) .anime-page > .page-heading p { font-size: .79rem; }
+  .anime-page .anime-panel,
+  .anime-page .anime-play-side { padding: 13px; border-radius: 16px; }
+  .anime-page .anime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .anime-page .anime-card-copy { padding: 8px 8px 10px; }
+  .anime-page .anime-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .anime-page .anime-search-form > .anime-field:first-child { grid-column: 1 / -1; }
+  .anime-page .anime-search-form .button { white-space: nowrap; padding-inline: 12px; }
+  .anime-page .anime-detail-hero { align-items: flex-start; }
+  .anime-page .anime-detail-actions { gap: 6px; }
+  .anime-page .anime-detail-copy { gap: 8px; }
+  .anime-page .anime-episode-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+  .anime-page .anime-danmaku-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 8px;
+  }
+  .anime-page .anime-danmaku-hint { grid-column: 2 / -1; }
+}
+
+@media (max-width: 370px) {
+  .anime-page .anime-detail-hero { flex-direction: column; }
+  .anime-page .anime-detail-cover { width: 118px; }
+  .anime-page .anime-download-status { grid-template-areas: "message" "meter" "link"; grid-template-columns: minmax(0, 1fr); }
+  .anime-page .anime-download-open { justify-self: start; }
+}
+
+/* 与站内和系统的减少动态设置同步。 */
+html[data-motion="reduced"] .anime-page *,
+html[data-motion="reduced"] .anime-page *::before,
+html[data-motion="reduced"] .anime-page *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="reduced"] .anime-page :is(.anime-card, .anime-card-media, .anime-card-media img, .anime-episode, .anime-filter-chip, .anime-detail-cover):hover {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anime-page *, .anime-page *::before, .anime-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .anime-page :is(.anime-card, .anime-card-media, .anime-card-media img, .anime-episode, .anime-filter-chip, .anime-detail-cover):hover {
+    transform: none !important;
+  }
+}
+
+/* 交互反馈：按钮忙碌态、骨架加载、卡片打开遮罩、线路计数与封面兜底。 */
+.anime-page .anime-spinner.sm {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+  flex: none;
+}
+.anime-page .anime-result-meta {
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.anime-page .anime-result-meta strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.anime-page .anime-empty.anime-error h3 { color: #b02a4b; }
+body.theme-dark .anime-page .anime-empty.anime-error h3 { color: #ff9db2; }
+.anime-page .anime-skeleton {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid var(--anime-edge);
+  background: linear-gradient(100deg, var(--anime-inset) 22%, var(--anime-tint) 46%, var(--anime-inset) 70%);
+  background-size: 220% 100%;
+  animation: anime-skeleton-sweep 1.25s linear infinite;
+}
+@keyframes anime-skeleton-sweep {
+  to { background-position: -220% 0; }
+}
+.anime-page .anime-card { position: relative; }
+.anime-page .anime-detail-cover { position: relative; }
+.anime-page .anime-card.is-busy { pointer-events: none; }
+.anime-page .anime-card-busy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: inherit;
+  background: rgba(22, 16, 35, .72);
+  color: #fff;
+  font-size: .82rem;
+  letter-spacing: .02em;
+  backdrop-filter: blur(2px);
+}
+.anime-page .anime-card-busy .anime-spinner {
+  border-color: rgba(255, 255, 255, .3);
+  border-top-color: #fff;
+}
+.anime-page .anime-grid.is-refreshing {
+  opacity: .55;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.anime-page .anime-road-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  margin-left: 6px;
+  padding: 0 .35em;
+  border-radius: 999px;
+  background: var(--anime-solid);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+.anime-page .anime-road-tab.active .anime-road-count {
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(20, 12, 34, .12);
+}
+.anime-page .anime-player-status { pointer-events: none; }
+
+/* 选集搜索与正倒序控制条（#animeDetail & #animePlay 侧栏共用） */
+.anime-page [hidden] { display: none !important; }
+.anime-page .anime-ep-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 14px;
+}
+.anime-page .anime-ep-tools.is-compact {
+  margin: 10px 0 8px;
+  gap: 6px;
+}
+.anime-page .anime-ep-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 180px;
+  min-width: 120px;
+  max-width: 340px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--anime-edge);
+  border-radius: 10px;
+  background: var(--anime-solid);
+  color: var(--text-secondary);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.anime-page .anime-ep-tools.is-compact .anime-ep-search {
+  flex: 1 1 120px;
+  min-width: 0;
+  max-width: none;
+  height: 34px;
+  padding: 0 9px;
+}
+.anime-page .anime-ep-search:focus-within {
+  border-color: var(--anime-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--anime-focus) 16%, transparent);
+}
+.anime-page .anime-ep-search .ui-icon {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--text-secondary);
+}
+.anime-page .anime-ep-search input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.anime-page .anime-ep-search input::placeholder {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.anime-page .anime-ep-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--anime-edge);
+  border-radius: 10px;
+  background: var(--anime-inset);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.anime-page .anime-ep-tools.is-compact .anime-ep-sort {
+  min-height: 34px;
+  padding: 0 9px;
+}
+.anime-page .anime-ep-sort:hover {
+  border-color: var(--anime-focus);
+  color: var(--anime-focus);
+}
+.anime-page .anime-ep-sort[aria-pressed="true"] {
+  border-color: var(--anime-focus);
+  background: var(--anime-tint);
+  color: var(--anime-focus);
+}
+.anime-page .anime-ep-count {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.anime-page .anime-ep-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 108px;
+  margin-top: 8px;
+  padding: 18px 14px;
+  border: 1px dashed var(--anime-edge);
+  border-radius: 14px;
+  background: var(--anime-inset);
+  text-align: center;
+}
+.anime-page .anime-ep-empty strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.anime-page .anime-ep-empty span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 番剧舞台：支持环境实时流光、毛玻璃 OSD 胶囊与快捷键速查 */
+.anime-page .anime-player-wrap {
+  overflow: visible;
+  isolation: isolate;
+}
+.anime-page .anime-player-wrap > video,
+.anime-page .anime-player-wrap > .anime-danmaku-layer,
+.anime-page .anime-player-wrap > .anime-player-status,
+.anime-page .anime-player-wrap > .anime-player-error {
+  border-radius: inherit;
+}
+.anime-page .anime-player-wrap[data-ambient-color="on"] {
+  --gemini-mesh:
+    radial-gradient(ellipse at 15% 30%, var(--ambient-a), transparent 68%),
+    radial-gradient(ellipse at 85% 70%, var(--ambient-b), transparent 68%);
+  transition: --ambient-a 1000ms ease, --ambient-b 1000ms ease;
+}
+.anime-page .anime-player-wrap[data-ambient-color="on"][data-gemini-glow]:not([data-gemini-glow="error"])::before {
+  inset: -16px;
+  filter: blur(27px);
+  background-image: var(--gemini-mesh);
+  background-size: 130% 130%;
+  animation: none;
+  will-change: opacity;
+  transition: opacity 500ms ease;
+}
+.anime-page .anime-player-wrap[data-ambient-color="on"][data-gemini-glow]:not([data-gemini-glow="error"])::after {
+  background-image: linear-gradient(110deg, var(--ambient-a), var(--ambient-b), var(--ambient-a));
+  animation: none;
+  opacity: .22;
+}
+.anime-page .anime-player-wrap[data-ambient-color="on"][data-gemini-glow="playing"] { --glow-opacity: .34; }
+.anime-page .anime-player-wrap[data-ambient-color="on"][data-gemini-glow="loading"] { --glow-opacity: .42; }
+.anime-page .anime-player-wrap:fullscreen,
+.anime-page .anime-player-wrap:has(> video:fullscreen) { border-radius: 0; }
+.anime-page .anime-player-wrap:has(> video:fullscreen)::before,
+.anime-page .anime-player-wrap:has(> video:fullscreen)::after { display: none; }
+
+.anime-page .anime-osd {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(84%, 340px);
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 999px;
+  background: rgba(18, 15, 28, .72);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(8, 6, 16, .34), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px) scale(.96);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(.2, .8, .2, 1);
+}
+.anime-page .anime-osd.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.anime-page .anime-osd.is-leaving {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px) scale(.98);
+}
+.anime-page .anime-osd-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9b4c8;
+}
+.anime-page .anime-osd-icon .ui-icon {
+  width: 17px;
+  height: 17px;
+}
+.anime-page .anime-osd-text {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 播放器操控栏增强 */
+.anime-page .anime-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.anime-page .anime-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  border-radius: 9px;
+  font-size: 12px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+.anime-page .anime-toolbar-btn:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.anime-page .anime-toolbar-btn[aria-pressed="true"] {
+  border-color: var(--anime-focus);
+  background: var(--anime-tint);
+  color: var(--anime-focus);
+  font-weight: 700;
+}
+
+/* 快捷键速查浮层 */
+.anime-page .anime-shortcuts-pop {
+  position: absolute;
+  right: 14px;
+  bottom: 58px;
+  z-index: 30;
+  width: min(336px, calc(100% - 28px));
+  padding: 14px 16px;
+  border: 1px solid var(--anime-edge);
+  border-radius: 16px;
+  background: var(--anime-surface);
+  color: var(--text-primary);
+  box-shadow: var(--anime-z);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  animation: anime-shortcuts-in 200ms cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes anime-shortcuts-in {
+  from { opacity: 0; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anime-page .anime-shortcuts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--anime-edge);
+}
+.anime-page .anime-shortcuts-header strong { font-size: 14px; }
+.anime-page .anime-shortcuts-close {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--anime-inset);
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.anime-page .anime-shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  max-height: min(50vh, 340px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.anime-page .anime-shortcuts-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.anime-page .anime-shortcuts-row kbd {
+  padding: 3px 7px;
+  border: 1px solid var(--anime-edge);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--anime-solid);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 影院模式全宽舞台 */
+body.anime-theater .anime-play-layout.has-side {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.anime-theater .anime-play-side {
+  max-height: 360px;
+}
+
+@media (max-width: 640px) {
+  .anime-page .anime-ep-search { flex: 1 1 100%; max-width: none; }
+  .anime-page .anime-toolbar-label { display: none; }
+  .anime-page .anime-shortcuts-pop { left: 10px; right: 10px; bottom: 52px; width: auto; }
+}
+
+/* Explicit, cancellable next-episode card. No inline styles or animation loop. */
+.anime-page .anime-next-card[hidden] { display: none; }
+.anime-page .anime-next-card {
+ position: absolute; z-index: 35; right: 16px; bottom: 64px;
+ display: grid; gap: 12px; width: min(300px, calc(100% - 32px));
+ padding: 16px; border: 1px solid var(--anime-edge); border-radius: 16px;
+ color: var(--text-primary); background: var(--anime-solid);
+ box-shadow: var(--anime-z); box-sizing: border-box;
+}
+.anime-page .anime-next-card > div:first-child { display: grid; gap: 5px; min-width: 0; }
+.anime-page .anime-next-card strong { font-size: 14px; }
+.anime-page .anime-next-card span { font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.anime-page .anime-next-card small { font-size: 12px; color: var(--text-secondary); }
+.anime-page .anime-next-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (max-width: 640px) {
+ .anime-page .anime-next-card { right: 8px; bottom: 45px; width: min(280px, calc(100% - 16px)); padding: 10px; gap: 6px; }
+}
+
+.anime-page .anime-side-episode[hidden] { display: none; }
+.anime-page .anime-side-roads { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.anime-page .anime-side-roads .anime-road-tab { min-height: 32px; font-size: 12px; }
+.anime-page .anime-side-episode { position: relative; overflow: hidden; }
+.anime-page .anime-side-episode .anime-episode-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; pointer-events: none; }
+.anime-page .anime-side-episode small, .anime-page .anime-episode-state { font-size: 11px; white-space: nowrap; }
+.anime-page .anime-resume-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.anime-page .anime-resume-row > button[hidden] { display: none; }

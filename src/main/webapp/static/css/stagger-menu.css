@@ -1,0 +1,37 @@
+/* React Bits "Staggered Menu" adaptation: menu items arrive one after another
+ * instead of all at once. Pure CSS, so the native <details> menus, their
+ * keyboard focus and their click targets are untouched. */
+@keyframes rb-menu-open {
+  from { transform: translateY(-4px) scale(.985); }
+  to { transform: none; }
+}
+@keyframes rb-item-in {
+  from { opacity: 0; transform: translateY(-5px) scale(.965); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > .video-menu-content,
+.account-menu:not([hidden]) { transform-origin: top center; }
+details[open] > .video-menu-content { animation: rb-menu-open .17s cubic-bezier(.22, 1, .36, 1) both; }
+details[open] > .video-menu-content > *,
+.account-menu:not([hidden]) > * { animation: rb-item-in .23s cubic-bezier(.22, 1, .36, 1) both; }
+details[open] > .video-menu-content > :nth-child(1),
+.account-menu:not([hidden]) > :nth-child(1) { animation-delay: 18ms; }
+details[open] > .video-menu-content > :nth-child(2),
+.account-menu:not([hidden]) > :nth-child(2) { animation-delay: 50ms; }
+details[open] > .video-menu-content > :nth-child(3),
+.account-menu:not([hidden]) > :nth-child(3) { animation-delay: 82ms; }
+details[open] > .video-menu-content > :nth-child(4),
+.account-menu:not([hidden]) > :nth-child(4) { animation-delay: 114ms; }
+details[open] > .video-menu-content > :nth-child(5),
+.account-menu:not([hidden]) > :nth-child(5) { animation-delay: 146ms; }
+details[open] > .video-menu-content > :nth-child(6),
+.account-menu:not([hidden]) > :nth-child(6) { animation-delay: 178ms; }
+details[open] > .video-menu-content > :nth-child(7),
+.account-menu:not([hidden]) > :nth-child(7) { animation-delay: 210ms; }
+details[open] > .video-menu-content > :nth-child(n+8),
+.account-menu:not([hidden]) > :nth-child(n+8) { animation-delay: 242ms; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  details[open] > .video-menu-content,
+  details[open] > .video-menu-content > *,
+  .account-menu:not([hidden]) > * { animation: none; }
+}

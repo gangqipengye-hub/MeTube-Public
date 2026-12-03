@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="referrer" content="no-referrer"><title>在线音乐 · MeTube</title>
+ <link rel="stylesheet" href="css/tokens.css">
+ <link rel="stylesheet" href="css/motion-prefs.css">
+ <link rel="stylesheet" href="css/animated-list.css">
+ <link rel="stylesheet" href="css/gradual-blur.css">
+ <link rel="stylesheet" href="css/magnet.css">
+ <link rel="stylesheet" href="css/online-music.css">
+ <script src="js/motion-prefs.js" defer></script>
+ <script src="js/animated-list.js" defer></script>
+ <script src="js/gradual-blur.js" defer></script>
+ <script src="js/magnet.js" defer></script>
+ <script src="js/audius.js" defer></script>
+ <script src="js/online-music.js" defer></script>
+</head>
+<body class="om-page">
+ <header class="om-top">
+  <a href="../#home" class="om-brand"><img src="images/logo.svg" alt=""><span>MeTube</span></a>
+  <nav aria-label="媒体导航">
+   <a href="../#library">视频库</a>
+   <a href="../#music">流体云音乐</a>
+   <a href="online-music.html" aria-current="page">在线音乐</a>
+  </nav>
+  <button id="om-theme" type="button" class="om-theme-btn" aria-pressed="false" title="切换浅色/深色主题">浅色主题</button>
+ </header>
+ <main class="om-main">
+  <section class="om-panel om-hero" aria-labelledby="om-heading">
+   <div class="om-hero-copy">
+    <p class="om-kicker">AUDIUS / ONLINE MUSIC · OPT-IN STUDIO</p>
+    <h1 id="om-heading">在线音乐</h1>
+    <p class="om-lead">探索创作者公开授权的免费完整音乐。默认关闭；不写本地曲库、不跨页续播、不提供下载或缓存。</p>
+    <p class="om-disclosure">启用后，搜索关键词、网络地址及播放请求将直接发送至 Audius 官方只读接口及其公开内容节点。<a href="https://audius.co" target="_blank" rel="noopener noreferrer">Audius 官网 ↗</a> · <a href="https://openaudiofoundation.org/open-music-license.pdf" target="_blank" rel="noopener noreferrer">Open Music License ↗</a></p>
+   </div>
+   <div class="om-hero-cta">
+    <button id="om-enable" type="button" data-magnet="subtle" disabled>启用在线音乐</button>
+    <a id="om-login" href="../" hidden>返回 MeTube 登录</a>
+    <p id="om-access" role="status">正在检查 MeTube 登录状态…</p>
+   </div>
+  </section>
+  <section id="om-workspace" hidden aria-label="在线音乐搜索与播放器">
+   <section class="om-panel om-catalog" aria-label="曲目目录">
+    <form id="om-search" class="om-search">
+     <label for="om-query" class="om-label">搜索曲名或歌手</label>
+     <div class="om-search-row">
+      <input id="om-query" type="search" maxlength="120" placeholder="输入曲名、氛围或歌手，如 lofi / ambient / omgkirby" autocomplete="off">
+      <button type="submit" data-magnet="subtle">搜索</button>
+     </div>
+    </form>
+    <div id="om-presets" class="om-presets" aria-label="推荐关键词">
+     <button type="button" class="om-chip" data-preset="lofi">Lofi</button>
+     <button type="button" class="om-chip" data-preset="ambient">Ambient</button>
+     <button type="button" class="om-chip" data-preset="piano">Piano</button>
+     <button type="button" class="om-chip" data-preset="synthwave">Synthwave</button>
+    </div>
+    <p id="om-search-status" role="status" aria-live="polite">输入关键词开始搜索。</p>
+    <div class="om-results-frame" data-gradual-blur="bottom" data-gb-height="36" data-gb-strength="1.4" data-gb-divs="4">
+     <ul id="om-results" class="animated-list" data-animated-list aria-label="搜索结果"></ul>
+    </div>
+    <div class="om-catalog-foot">
+     <button type="button" id="om-more" hidden>加载更多</button>
+     <button type="button" id="om-retry" hidden>重试</button>
+    </div>
+   </section>
+   <aside id="om-player" class="om-panel om-player" aria-label="在线播放器">
+    <div class="om-player-head">
+     <p class="om-kicker">NOW PLAYING</p>
+     <span class="om-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="om-stage-art">
+     <div id="om-now-cover" class="om-now-cover" aria-hidden="true">♫</div>
+    </div>
+    <div class="om-now-meta">
+     <h2 id="om-title">尚未选择曲目</h2>
+     <p id="om-artist" class="om-artist"></p>
+     <p id="om-license" class="om-license" hidden></p>
+     <p id="om-play-status" role="status" aria-live="polite">选择搜索结果开始播放。</p>
+    </div>
+    <div id="om-audio" class="om-audio-slot"></div>
+    <div class="om-scrubber">
+     <input id="om-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度" disabled>
+     <div class="om-time">
+      <span id="om-current">0:00</span>
+      <label for="om-seek">播放进度</label>
+      <span id="om-total">0:00</span>
+     </div>
+    </div>
+    <div class="om-volume-row">
+     <button type="button" id="om-mute" class="om-mute-btn" aria-pressed="false" aria-label="静音或取消静音">音量</button>
+     <input id="om-volume" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="音量调节">
+    </div>
+    <div class="om-actions om-player-actions">
+     <button type="button" id="om-toggle" data-magnet="subtle" disabled>播放</button>
+     <button type="button" id="om-queue-next" disabled>播放下一首</button>
+     <button type="button" id="om-play-retry" hidden>重新获取音源</button>
+     <a id="om-source" target="_blank" rel="noopener noreferrer" hidden>原曲页面 ↗</a>
+    </div>
+    <section class="om-queue" aria-labelledby="om-queue-heading">
+     <div class="om-queue-head">
+      <h3 id="om-queue-heading" tabindex="-1">待播队列 <span id="om-queue-count" role="status" aria-label="待播曲目数量">0 首</span></h3>
+      <button type="button" id="om-queue-clear" disabled>清空队列</button>
+     </div>
+     <p id="om-queue-empty">从搜索结果中加入想接着听的曲目。</p>
+     <ol id="om-queue" aria-labelledby="om-queue-heading"></ol>
+    </section>
+   </aside>
+  </section>
+ </main>
+</body>
+</html>

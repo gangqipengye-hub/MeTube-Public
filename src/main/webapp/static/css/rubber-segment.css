@@ -1,0 +1,94 @@
+/* Rubber Segment. Concept adapted from React Bits Rubber Segment:
+ * https://www.reactbits.dev/micro/rubber-segment */
+.rubber-segment {
+  --rs-inset: 3px;
+  --rs-radius: 9px;
+  --rs-thumb-radius: 6px;
+  --rs-track: rgba(151, 187, 212, .12);
+  --rs-pill: linear-gradient(180deg, #2ec8da, #0d5f6d);
+  --rs-ink: var(--text-secondary, #c0c5cc);
+  --rs-ink-active: #eafeff;
+  --rs-ease: cubic-bezier(.23, 1, .32, 1);
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  vertical-align: middle;
+  padding: var(--rs-inset);
+  border-radius: var(--rs-radius);
+  background: var(--rs-track);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rubber-segment__pill {
+  position: absolute;
+  top: var(--rs-inset);
+  bottom: var(--rs-inset);
+  left: var(--rs-inset);
+  width: calc(50% - var(--rs-inset));
+  border-radius: var(--rs-thumb-radius);
+  background: var(--rs-pill);
+  box-shadow: inset 0 0 0 1px rgba(46, 200, 218, .4), 0 5px 14px -8px rgba(0, 0, 0, .7);
+  transition: left 320ms var(--rs-ease), width 320ms var(--rs-ease);
+  pointer-events: none;
+}
+
+.rubber-segment[data-active="1"] .rubber-segment__pill,
+.rubber-segment[data-peek="1"] .rubber-segment__pill {
+  left: 50%;
+  width: calc(50% - var(--rs-inset));
+}
+
+.rubber-segment__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 22px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--rs-thumb-radius);
+  background: none;
+  color: var(--rs-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: .7;
+  cursor: pointer;
+  transition: opacity 160ms ease, color 200ms ease, transform 160ms var(--rs-ease);
+}
+
+.rubber-segment__item[data-lit="true"] {
+  color: var(--rs-ink-active);
+  opacity: 1;
+}
+
+.rubber-segment__item:not([data-lit]):hover {
+  opacity: .92;
+}
+
+.rubber-segment__item:focus-visible {
+  outline: 2px solid var(--rs-pill);
+  outline-offset: 2px;
+}
+
+.rubber-segment[aria-disabled="true"] {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.admin-chip + .rubber-segment {
+  margin-left: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rubber-segment,
+  .rubber-segment__pill,
+  .rubber-segment__item {
+    transition: none;
+  }
+}

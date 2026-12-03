@@ -1,0 +1,125 @@
+/* Elastic BGM slider. The real control is the native range at full size;
+   the visual track and fill only add feedback and never change the value. */
+.bgm-volume { position: relative; display: flex; align-items: center; flex: 0 0 auto; }
+.bgm-volume__toggle { position: relative; }
+.bgm-volume__badge {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  color: #8debf0;
+  font: 11px/1 var(--font-mono, monospace);
+  letter-spacing: 0;
+  opacity: .8;
+  pointer-events: none;
+}
+.bgm-volume__panel {
+  position: fixed;
+  z-index: 10040;
+  width: min(236px, calc(100vw - 24px));
+  padding: 12px 14px 10px;
+  border: 1px solid #71e6ee42;
+  border-radius: 9px;
+  background: #0b121bf5;
+  color: #dce9f2;
+  box-shadow: 0 14px 40px #0009, inset 0 1px 0 #ffffff0a;
+  backdrop-filter: blur(12px);
+  clip-path: none;
+}
+.bgm-volume__panel[hidden] { display: none !important; }
+.bgm-volume__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  color: #93a6ba;
+  font: 10px/1 var(--font-mono, monospace);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.bgm-volume__output { color: #b9f7f6; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.bgm-volume__slider { position: relative; height: 34px; touch-action: none; }
+.bgm-volume__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 6px;
+  transform: translateY(-50%);
+  overflow: hidden;
+  border: 1px solid #263748;
+  border-radius: 4px;
+  background: #131c28;
+  pointer-events: none;
+}
+.bgm-volume__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--value, 22) * 1%);
+  transform: scaleX(var(--elastic, 1));
+  transform-origin: left center;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b31838, #ff4b6b 55%, #8debf0);
+  box-shadow: 0 0 12px #ff4b6b38;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), width 80ms linear;
+}
+.bgm-volume__glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--value, 22) * 1%);
+  transform: scaleX(var(--elastic, 1));
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, #ffffff4d 82%, #ffffffb0 94%, transparent);
+  mix-blend-mode: screen;
+  transition: transform 420ms cubic-bezier(.34, 1.56, .64, 1), width 80ms linear;
+}
+.bgm-volume__track.is-dragging .bgm-volume__fill,
+.bgm-volume__track.is-dragging .bgm-volume__glow { transition: none; }
+.bgm-volume__thumb {
+  position: absolute;
+  top: 50%;
+  left: clamp(7px, calc(var(--value, 22) * 1%), calc(100% - 7px));
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #c8fdff;
+  border-radius: 2px;
+  background: #0b121b;
+  box-shadow: 0 0 0 2px #0b121b, 0 0 10px #71e6ee66;
+}
+.bgm-volume__slider input[type="range"] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bgm-volume__slider:has(input:focus-visible) .bgm-volume__track {
+  outline: 2px solid #8debf0;
+  outline-offset: 4px;
+}
+.bgm-volume__hint {
+  margin: 8px 0 0;
+  color: #71849a;
+  font: 9px/1.4 var(--font-mono, monospace);
+  letter-spacing: .02em;
+}
+@media (max-width: 600px) {
+  .bgm-volume__panel { padding: 11px 12px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm-volume__fill, .bgm-volume__glow, .bgm-volume__thumb { transition: none; }
+}

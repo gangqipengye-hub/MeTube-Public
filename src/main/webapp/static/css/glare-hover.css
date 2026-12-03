@@ -1,0 +1,48 @@
+/* Glare Hover: one decorative child layer on dark, real surfaces. The host
+   keeps its own hover, focus, link and form behaviour. */
+.glare-host > .glare-hover__layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  transform: none;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(220px circle at var(--gh-x, 50%) var(--gh-y, 50%),
+      rgba(255, 255, 255, var(--glare-alpha, .24)),
+      rgba(255, 255, 255, .05) 40%,
+      transparent 70%);
+  transition: opacity 220ms ease;
+}
+
+.glare-host.is-glaring > .glare-hover__layer { opacity: 1; }
+
+.auth-form-wrap[data-glare] > .glare-hover__layer {
+  --glare-alpha: .13;
+  z-index: 1;
+}
+
+.playlist-folder-stage[data-glare] > .glare-hover__layer {
+  --glare-alpha: .24;
+  z-index: 4;
+}
+
+.resume-cover[data-glare] > .glare-hover__layer {
+  --glare-alpha: .3;
+  z-index: 2;
+}
+
+.resume-cover[data-glare] > span:not(.glare-hover__layer) { z-index: 3; }
+
+@media (hover: none), (pointer: coarse) {
+  .glare-host > .glare-hover__layer { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glare-host > .glare-hover__layer { display: none; }
+}

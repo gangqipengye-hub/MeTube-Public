@@ -1,0 +1,111 @@
+/* React Bits "HalftoneReveal" adaptation — a still that comes up like a photograph being
+ * printed: dots grow out of the paper, the pointer wipes more of the picture into existence,
+ * and when the plate has finished developing it dissolves into the photograph underneath it.
+ * The plate is a canvas laid over the room's own <img>; the image is never hidden, resized or
+ * restyled, so when the canvas comes off there is exactly the picture that was always there. */
+
+/* The tunables live here and nowhere else. They are declared on the three kinds of still the
+ * room actually shows, and only once the module has taken one on — the mark is put on before the
+ * sheet is read back, so a plate is built from these numbers and not from the script's own
+ * defaults. A frame on any other page inherits nothing, and a frame at rest is simply a frame. */
+.screening-hero-frame[data-hr-armed],
+.screening-poster-media[data-hr-armed],
+.screening-frame[data-hr-armed] {
+  --hr-cell: 5px;
+  --hr-angle: 45deg;
+  --hr-shape: dot;
+  --hr-mode: color;
+  --hr-radius: 120px;
+  --hr-soft: .62;
+  --hr-linger: 1.1;
+  --hr-intro: 900;
+  --hr-develop: 2600;
+  --hr-delay: 120;
+  --hr-settle: 420;
+  --hr-rough: .16;
+  --hr-shift: .2;
+  --hr-ink: #f6e3cf;
+  --hr-accent: #4bb9a1;
+  --hr-paper: #16101b;
+}
+
+/* The room is a projected picture, so its stills print as light: three dot lattices at three
+ * angles, added on a dark paper. The strip frames are small and there are six of them at once,
+ * so theirs is a finer screen and a shorter develop — otherwise the filmstrip reads as six
+ * competing machines instead of one roll of film. */
+.screening-frame[data-hr-armed] {
+  --hr-cell: 3.6px;
+  --hr-radius: 92px;
+  --hr-develop: 1900;
+  --hr-delay: 60;
+  --hr-settle: 380;
+  --hr-soft: .55;
+}
+
+/* The hero carries the room's face and is looked at longest: coarser screen, slower wave. */
+.screening-hero-frame[data-hr-armed] {
+  --hr-cell: 5.6px;
+  --hr-develop: 3000;
+  --hr-linger: 1.4;
+}
+
+/* Home is not plated. Its category gallery is an accordion whose panels widen and narrow under
+ * the pointer, and a dot lattice is a fixed screen: printed on a box that changes width, the
+ * cells stretch with it and stop being the screen the sheet asked for. */
+
+/* The plate sits between the photograph and the room's own veils: above the <img>, below the
+ * gradient and the captions that were already floating over it. Nothing about those veils
+ * changes when there is no plate to be between — which is most of the time. */
+.screening-hero-frame::after,
+.screening-poster-media::after,
+.screening-frame::after {
+  z-index: 2;
+}
+
+.hr-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The room scales its own images on hover and the plate has to scale with them, or the
+ * photograph it hands over at the end lands in a different place than the one underneath.
+ * Same curve, same duration, same factor — the three hosts and nothing else. */
+.screening-hero-frame > .hr-canvas,
+.screening-poster-media > .hr-canvas {
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+
+.screening-frame > .hr-canvas {
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .6s;
+  filter: saturate(.95);
+}
+
+.screening-hero-frame:hover > .hr-canvas {
+  transform: scale(1.04);
+}
+
+.screening-poster-media:hover > .hr-canvas {
+  transform: scale(1.045);
+}
+
+.screening-frame:hover > .hr-canvas {
+  transform: scale(1.06);
+  filter: saturate(1.08);
+}
+
+/* The module never mounts here, so this is the same statement made from the other side: a plate
+ * that could be left behind by a media change while the page was open is not shown, and the
+ * photograph underneath was never covered in the first place. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .hr-canvas {
+    display: none;
+  }
+}

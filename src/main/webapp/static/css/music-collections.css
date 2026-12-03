@@ -1,0 +1,23 @@
+/* No inline styling, external fonts or independent render loops. */
+.metube-music-collections{margin:24px 0;padding:clamp(12px,2vw,24px);border:1px solid rgba(130,170,180,.35);border-radius:16px;background:rgba(119,148,159,.08);min-width:0}
+.metube-music-collections [hidden]{display:none!important}
+.mc-header,.mc-actions,.mc-track{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-header{justify-content:space-between}
+.mc-header h2{margin:0;font-size:20px;line-height:1.3}
+.mc-subtitle,.mc-status{font-size:13px;line-height:1.5;opacity:.85;margin:6px 0;overflow-wrap:anywhere}
+.mc-body,.mc-editor{display:grid;gap:14px;min-width:0;margin-top:16px}
+.mc-list{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.mc-list-button{font:inherit;font-size:14px;color:inherit;border:1px solid rgba(130,170,180,.45);background:rgba(119,148,159,.12);border-radius:9px;padding:8px 12px;cursor:pointer;overflow-wrap:anywhere;max-width:100%;text-align:left}
+.mc-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.mc-field{display:grid;gap:6px;font-size:14px;min-width:0}
+.mc-field input,.mc-field textarea{font:inherit;color:inherit;background:rgba(119,148,159,.12);border:1px solid rgba(130,170,180,.45);border-radius:8px;padding:10px;width:100%;box-sizing:border-box;min-width:0}
+.mc-field textarea{resize:vertical}
+.mc-editor h3{font-size:16px;margin:0}
+.mc-ordered,.mc-available{padding:0;display:grid;gap:6px;min-width:0;margin:0;list-style:none}
+.mc-track{justify-content:space-between;border:1px solid rgba(130,170,180,.23);border-radius:9px;padding:8px 10px;font-size:14px;min-width:0}
+.mc-track>span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
+.mc-actions>span{font-size:12px}
+.mc-actions button{min-height:36px;font-size:13px}
+.metube-music-collections button:focus-visible,.metube-music-collections input:focus-visible,.metube-music-collections textarea:focus-visible{outline:2px solid #459f96;outline-offset:2px}
+.metube-music-collections button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:640px){.mc-fields{grid-template-columns:minmax(0,1fr)}.mc-track>.mc-actions{flex:1 1 100%}.mc-header>div{min-width:0;overflow-wrap:anywhere}}

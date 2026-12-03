@@ -1,0 +1,1009 @@
+/* MeTube cinematic entry — all rules scoped to .metube-entry (contract s.1). */
+
+.metube-entry #entry-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0b0d14;
+}
+
+.metube-entry .entry-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  color: #f5f2f7;
+}
+
+/* ---- Scene plate: stacked layers, 800ms crossfade ----------------------- */
+
+.metube-entry .entry-stage__scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.metube-entry .entry-parallax {
+  position: absolute;
+  inset: -4%;
+  will-change: transform;
+  transition: transform 220ms ease-out;
+}
+
+.metube-entry .entry-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+
+.metube-entry .entry-bg.is-on {
+  opacity: 1;
+}
+
+.metube-entry .entry-bg__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--scene-position, 50% 30%);
+  opacity: 0;
+  transition: opacity 700ms ease;
+  user-select: none;
+}
+
+.metube-entry .entry-bg__img.is-loaded {
+  opacity: 1;
+}
+
+/* The first plate is never gated on JS: a cached decode that lands before the
+   load handler attaches would otherwise leave the cover blank behind the
+   cream scrim. Without pixels the image paints nothing, so this is safe. */
+.metube-entry .entry-bg:first-child .entry-bg__img {
+  opacity: 1;
+}
+
+.metube-entry .entry-bg__img.is-broken {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .metube-entry .entry-bg__img {
+    object-position: var(--scene-mobile-position, 50% 30%);
+  }
+}
+
+/* Extremely slow Ken Burns: 1.03 -> 1.00 over 9s, restarted per scene. */
+.metube-entry .entry-bg.is-on .entry-bg__img {
+  animation: entry-kenburns 9s ease-out both;
+}
+
+@keyframes entry-kenburns {
+  from { transform: scale(1.03); }
+  to { transform: scale(1); }
+}
+
+/* ---- LightRays + reading-area treatment --------------------------------- */
+
+.metube-entry .entry-rays-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.metube-entry .entry-read-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 18, 0.5) 0%, rgba(8, 10, 18, 0.12) 45%, transparent 70%),
+    linear-gradient(to top, rgba(8, 10, 16, 0.66) 0%, rgba(8, 10, 16, 0.18) 34%, transparent 60%);
+}
+
+.metube-entry .entry-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 38%, transparent 60%, rgba(5, 6, 10, 0.22) 100%);
+}
+
+/* Big, quiet poster lettering leaves the characters as the main visual. */
+.metube-entry .entry-poster {
+  position: absolute;
+  top: clamp(112px, 17vh, 200px);
+  left: clamp(28px, 6vw, 92px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #fff9ef;
+  text-shadow: 0 3px 28px rgb(3 8 18 / 48%);
+}
+.metube-entry .entry-poster strong {
+  font-family: var(--font-display);
+  font-size: clamp(88px, 11vw, 198px);
+  line-height: .9;
+  letter-spacing: -.015em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.metube-entry .entry-poster__label,
+.metube-entry .entry-poster__caption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+.metube-entry .entry-poster__label { margin-bottom: 12px; }
+.metube-entry .entry-poster__caption { margin-top: 14px; letter-spacing: .08em; }
+
+/* A handful of pure-CSS drifting light motes (decorative, aria-hidden). */
+.metube-entry .entry-motes span {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 214, 170, 0.55);
+  filter: blur(0.5px);
+  animation: entry-mote var(--md, 10s) ease-in-out infinite alternate;
+}
+
+.metube-entry .entry-motes span:nth-child(1) { --mx: 14%; --my: 68%; --md: 11s; }
+.metube-entry .entry-motes span:nth-child(2) { --mx: 24%; --my: 80%; --md: 9s; }
+.metube-entry .entry-motes span:nth-child(3) { --mx: 72%; --my: 64%; --md: 12s; }
+.metube-entry .entry-motes span:nth-child(4) { --mx: 84%; --my: 76%; --md: 10s; }
+.metube-entry .entry-motes span:nth-child(5) { --mx: 40%; --my: 86%; --md: 13s; }
+
+@keyframes entry-mote {
+  from { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  to { transform: translate3d(12px, -28px, 0); opacity: 0.8; }
+}
+
+/* ---- Headline + CTA ------------------------------------------------------ */
+
+.metube-entry .entry-headline {
+  position: absolute;
+  left: clamp(20px, 6vw, 88px);
+  right: clamp(20px, 4vw, 64px);
+  bottom: clamp(96px, 11vh, 130px);
+  max-width: min(640px, calc(100% - 48px));
+  z-index: 3;
+  padding: clamp(24px, 3vw, 44px);
+  background: rgb(15 21 34 / 30%);
+  border: 1px solid rgb(255 246 235 / 22%);
+  border-radius: 26px;
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
+  box-shadow: 0 16px 52px rgb(5 9 18 / 18%), inset 0 1px rgb(255 255 255 / 12%);
+}
+
+.metube-entry .entry-headline__title {
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 58px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.5);
+}
+
+.metube-entry .entry-headline__sub {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: rgba(245, 242, 247, 0.78);
+}
+
+.metube-entry .entry-headline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.metube-entry .entry-cta {
+  appearance: none;
+  border: 1px solid rgba(245, 242, 247, 0.28);
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5f2f7;
+  background: rgba(12, 14, 22, 0.42);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  min-height: 46px;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.metube-entry .entry-cta--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff4d5e, #ff7a45);
+  box-shadow: 0 10px 30px rgba(255, 77, 94, 0.35);
+}
+
+.metube-entry .entry-cta:hover {
+  border-color: rgba(245, 242, 247, 0.55);
+}
+
+.metube-entry .entry-cta--primary:hover {
+  border-color: transparent;
+}
+
+/* ---- Scene controls ------------------------------------------------------ */
+
+.metube-entry .entry-controls {
+  position: absolute;
+  right: clamp(20px, 4vw, 64px);
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.metube-entry .entry-controls__btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 242, 247, 0.25);
+  background: rgba(12, 14, 22, 0.42);
+  backdrop-filter: blur(8px);
+  color: #f5f2f7;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.metube-entry .entry-controls__count {
+  width: auto;
+  min-width: 64px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: rgba(245, 242, 247, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Degradation states -------------------------------------------------- */
+
+/* Error-boundary fallback: static dark gradient behind headline + CTA. */
+.metube-entry .entry-scene--fallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 0%, #1a2030 0%, #0b0d14 72%);
+}
+
+.metube-entry .entry-root.is-reduced .entry-bg.is-on .entry-bg__img {
+  animation: none;
+  transform: scale(1);
+}
+
+.metube-entry .entry-root.is-reduced .entry-motes {
+  display: none;
+}
+
+.metube-entry .entry-root.is-paused .entry-bg__img,
+.metube-entry .entry-root.is-paused .entry-motes span {
+  animation-play-state: paused;
+}
+
+.metube-entry .entry-root.is-reduced .entry-bg,
+.metube-entry .entry-root.is-reduced .entry-parallax {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-bg.is-on .entry-bg__img,
+  .metube-entry .entry-motes span {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   容器重置 · 顶部栏 · 登录抽屉 · 降级入口
+   ============================================================ */
+
+/* Reset the legacy two-column auth grid from app.css. The ID-qualified
+   selector is required because overdrive.css sets position via the ID
+   selector `#auth-page{position:relative}` (specificity 1,0,0); a class
+   selector (0,3,0) cannot override it. The :not([hidden]) guard keeps the
+   HTML `hidden` attribute working (an explicit display rule would
+   otherwise override the UA [hidden]{display:none}). */
+#auth-page.metube-entry:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: #0b0d14;
+  overflow: hidden;
+}
+
+/* ---- Top bar ----------------------------------------------------------- */
+
+.metube-entry .entry-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px);
+  animation: entry-fade-down 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes entry-fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.metube-entry .entry-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f2f7;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.metube-entry .entry-logo img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.metube-entry .entry-top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metube-entry .entry-icon-btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 242, 247, 0.25);
+  background: rgba(12, 14, 22, 0.42);
+  color: #f5f2f7;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.metube-entry .entry-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.metube-entry .entry-icon-btn[aria-pressed="true"] {
+  border-color: rgba(255, 201, 143, 0.6);
+  color: #ffc98f;
+}
+
+/* Login BGM pill */
+.metube-entry .entry-bgm {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 242, 247, 0.25);
+  background: rgba(12, 14, 22, 0.42);
+  color: #f5f2f7;
+  cursor: pointer;
+  text-align: left;
+}
+
+.metube-entry .entry-bgm .bgm-icon {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 201, 143, 0.32), rgba(255, 122, 69, 0.2));
+}
+
+.metube-entry .entry-bgm .bgm-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.metube-entry .entry-bgm .bgm-icon i {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 201, 143, 0.5);
+  opacity: 0;
+}
+
+.metube-entry .entry-bgm[aria-pressed="true"] .bgm-icon i {
+  animation: entry-bgm-pulse 2.2s ease-out infinite;
+}
+
+@keyframes entry-bgm-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.metube-entry .entry-bgm strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.metube-entry .entry-bgm small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(245, 242, 247, 0.6);
+}
+
+@media (max-width: 560px) {
+  .metube-entry .entry-bgm strong,
+  .metube-entry .entry-bgm small {
+    display: none;
+  }
+  .metube-entry .entry-bgm {
+    padding: 6px;
+  }
+}
+
+/* ---- Login drawer scrim ------------------------------------------------- */
+
+.metube-entry .entry-panel-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  padding: 0;
+  background: rgba(6, 8, 13, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  cursor: pointer;
+}
+
+.metube-entry .entry-panel-scrim.is-open {
+  opacity: 1;
+}
+
+/* ---- Login drawer ------------------------------------------------------- */
+
+.metube-entry .entry-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  width: min(420px, 100%);
+  background: linear-gradient(180deg, rgb(24 30 45 / 68%), rgb(12 18 30 / 80%));
+  backdrop-filter: blur(32px) saturate(135%);
+  -webkit-backdrop-filter: blur(32px) saturate(135%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.5);
+  transform: translateX(100%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.metube-entry .entry-panel.is-open {
+  transform: translateX(0);
+}
+
+.metube-entry .entry-panel-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 242, 247, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f5f2f7;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.metube-entry .entry-panel-body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(64px, env(safe-area-inset-top)) clamp(24px, 4vw, 36px) max(32px, env(safe-area-inset-bottom));
+}
+
+/* Broad frosted surfaces retain the illustration and keep controls readable. */
+body:has(.metube-entry:not([hidden])) > .light-field,
+body:has(.metube-entry:not([hidden])) > .light-field i {
+  visibility: hidden;
+  animation-play-state: paused;
+}
+.metube-entry .entry-top-controls {
+  padding: 8px;
+  border-radius: 22px;
+  background: rgb(15 21 34 / 38%);
+  border: 1px solid rgb(255 246 235 / 16%);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+}
+.metube-entry .entry-panel-scrim { backdrop-filter: none; }
+.metube-entry .entry-root.is-form-open .entry-headline { opacity: .45; }
+.metube-entry .entry-headline { transition: opacity 180ms ease; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .metube-entry .entry-headline,
+  .metube-entry .entry-top-controls { background: rgb(15 21 34 / 94%); }
+  .metube-entry .entry-panel { background: #141c2a; }
+}
+@media (max-width: 760px) {
+  .metube-entry .entry-headline { padding: 24px; border-radius: 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .metube-entry .entry-panel { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  .metube-entry .entry-headline__title { display: block !important; max-width: 100%; text-wrap: balance; }
+  /* SplitText marks the character wrapper nowrap; Chinese headlines must wrap on phones. */
+  .metube-entry .entry-headline__title > span { white-space: normal !important; }
+}
+
+/* ---- Fallback (React failed to mount) ----------------------------------- */
+
+.metube-entry .entry-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(24px, 6vw, 88px);
+  background: radial-gradient(120% 100% at 30% 20%, #1c2333, #0b0d14 70%);
+}
+
+.metube-entry .entry-fallback h1 {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(28px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.metube-entry .entry-fallback button {
+  appearance: none;
+  border: 1px solid rgba(245, 242, 247, 0.28);
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5f2f7;
+  background: rgba(12, 14, 22, 0.42);
+  cursor: pointer;
+}
+
+.metube-entry .entry-fallback button[data-entry-open="login"] {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff4d5e, #ff7a45);
+  box-shadow: 0 10px 30px rgba(255, 77, 94, 0.35);
+}
+
+/* ---- Reduced motion: drawer appears instantly -------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-top {
+    animation: none;
+  }
+  .metube-entry .entry-panel,
+  .metube-entry .entry-panel-scrim {
+    transition: none;
+  }
+}
+
+.metube-entry [hidden] { display: none !important; }
+.metube-entry .entry-panel-scrim { transition-duration: 200ms; }
+.metube-entry :is(button, a, input):focus-visible {
+  outline: 2px solid #e8b775;
+  outline-offset: 4px;
+}
+.metube-entry .entry-panel input {
+  min-height: 46px;
+  background: #0c111b;
+  color: #fff6eb;
+  border: 1px solid rgb(255 246 235 / 20%);
+}
+.metube-entry .entry-panel input:focus { border-color: #e8b775; }
+.metube-entry .entry-panel .eyebrow { display: none; }
+.metube-entry .entry-panel h2 { color: #fff6eb; }
+.metube-entry .entry-panel .muted,
+.metube-entry .entry-panel label { color: #d4cfcc; }
+.metube-entry .entry-panel .button.primary {
+  background: #ef233c;
+  color: #fff;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.metube-entry .entry-panel .button.primary::after { display: none; }
+.metube-entry .entry-panel .form-error { color: #ffadad; }
+.metube-entry[data-reduced-motion="true"] .entry-top,
+.metube-entry[data-reduced-motion="true"] .bgm-icon i { animation: none; }
+.metube-entry[data-reduced-motion="true"] .entry-panel,
+.metube-entry[data-reduced-motion="true"] .entry-panel-scrim { transition: none; }
+@media (max-width: 760px) {
+  .metube-entry .entry-poster { top: 17%; left: 26px; }
+  .metube-entry .entry-poster strong { font-size: clamp(68px, 17vw, 110px); }
+  .metube-entry .entry-poster__label, .metube-entry .entry-poster__caption { font-size: 10px; }
+  .metube-entry .entry-headline { bottom: max(106px, calc(env(safe-area-inset-bottom) + 94px)); max-width: 520px; }
+  .metube-entry .entry-headline__title { font-size: clamp(32px, 7.8vw, 48px); }
+  .metube-entry .entry-controls { left: clamp(20px, 6vw, 48px); right: auto; }
+}
+@media (max-height: 550px) {
+  .metube-entry .entry-poster { display: none; }
+  .metube-entry .entry-headline { bottom: 76px; max-width: 560px; }
+  .metube-entry .entry-headline__title { font-size: clamp(26px, 4vw, 42px); }
+  .metube-entry .entry-headline__actions { margin-top: 14px; }
+  .metube-entry .entry-headline__sub { margin-top: 8px; }
+  .metube-entry .entry-panel-body { justify-content: flex-start; }
+}
+
+/* ---- headline entrance (CSS only, always settles at opacity 1) ---------- */
+.metube-entry .entry-headline__title { animation: entry-headline-in .6s cubic-bezier(.22, 1, .36, 1) .06s both; }
+.metube-entry .entry-headline__sub { animation: entry-headline-in .6s cubic-bezier(.22, 1, .36, 1) .18s both; }
+.metube-entry .entry-headline__actions { animation: entry-headline-in .6s cubic-bezier(.22, 1, .36, 1) .3s both; }
+.metube-entry .entry-headline.is-static :is(.entry-headline__title, .entry-headline__sub, .entry-headline__actions) { animation: none; }
+@keyframes entry-headline-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-headline__title,
+  .metube-entry .entry-headline__sub,
+  .metube-entry .entry-headline__actions { animation: none; }
+}
+/* ---- manual scene wipe (22x22 grid canvas) ------------------------------ */
+.metube-entry .entry-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.metube-entry .entry-wipe__plate {
+  position: absolute;
+  inset: 0;
+}
+
+.metube-entry .entry-wipe__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.metube-entry .entry-wipe__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--scene-position, 50% 30%);
+}
+
+@media (max-width: 760px) {
+  .metube-entry .entry-wipe__img {
+    object-position: var(--scene-mobile-position, 50% 30%);
+  }
+}
+
+/* ---- ColorOS-style fluid motion ------------------------------------------ */
+/* Press compresses fast (90ms), release springs back (260ms); hover lifts by a
+   hair. Same curve the entry stage and panel use. */
+.metube-entry .entry-cta,
+.metube-entry .entry-controls__btn,
+.metube-entry .entry-bgm {
+  transition:
+    transform 260ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 260ms cubic-bezier(.22, 1, .36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+  transform-origin: 50% 60%;
+}
+
+.metube-entry .entry-cta:hover,
+.metube-entry .entry-controls__btn:hover,
+.metube-entry .entry-bgm:hover {
+  transform: translateY(-1px) scale(1.015);
+}
+
+.metube-entry .entry-cta:active,
+.metube-entry .entry-controls__btn:active,
+.metube-entry .entry-bgm:active {
+  transform: scale(.955);
+  transition-duration: 90ms, 90ms, 200ms, 200ms;
+}
+
+.metube-entry .entry-root:not(.is-reduced) .entry-bg.is-on {
+  animation: entry-scene-settle 900ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes entry-scene-settle {
+  from { transform: scale(1.012); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-cta,
+  .metube-entry .entry-controls__btn,
+  .metube-entry .entry-bgm {
+    transition: none;
+  }
+  .metube-entry .entry-bg.is-on {
+    animation: none;
+  }
+}
+/* ---- film-strip scene picker -------------------------------------------- */
+.metube-entry .entry-strip {
+  position: absolute;
+  left: 50%;
+  bottom: 82px;
+  transform: translateX(-50%);
+  width: min(880px, calc(100% - 48px));
+  padding: 10px 12px 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(160, 120, 80, .26);
+  background: rgba(253, 246, 231, .88);
+  box-shadow: 0 18px 44px rgba(72, 50, 34, .22);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  z-index: 4;
+  animation: entry-strip-in 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.metube-entry .entry-strip__rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+}
+
+.metube-entry .entry-strip__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 104px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(120, 90, 60, .22);
+  background: #fff;
+  cursor: pointer;
+  transition:
+    transform 220ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 220ms cubic-bezier(.22, 1, .36, 1),
+    border-color 200ms ease;
+}
+
+.metube-entry .entry-strip__item img {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+}
+
+.metube-entry .entry-strip__num {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: #fdf6e7;
+  text-shadow: 0 1px 3px rgba(20, 14, 8, .65);
+  font-variant-numeric: tabular-nums;
+}
+
+.metube-entry .entry-strip__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(72, 50, 34, .18);
+}
+
+.metube-entry .entry-strip__item.is-active {
+  border-color: #08724f;
+  box-shadow: 0 0 0 2px rgba(8, 114, 79, .34), 0 8px 18px rgba(8, 60, 40, .18);
+}
+
+.metube-entry .entry-strip__item:focus-visible,
+.metube-entry .entry-controls__film:focus-visible {
+  outline: 2px solid #08724f;
+  outline-offset: 2px;
+}
+
+.metube-entry .entry-controls__film {
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+
+body.theme-dark .metube-entry .entry-strip {
+  border-color: rgba(245, 242, 247, .18);
+  background: rgba(12, 16, 24, .78);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+}
+
+body.theme-dark .metube-entry .entry-strip__item {
+  border-color: rgba(245, 242, 247, .22);
+  background: rgba(20, 26, 36, .9);
+}
+
+@media (max-width: 760px) {
+  .metube-entry .entry-strip {
+    bottom: 84px;
+    width: calc(100% - 24px);
+    padding: 8px 10px 4px;
+  }
+  .metube-entry .entry-strip__item {
+    width: 84px;
+  }
+  .metube-entry .entry-strip__item img {
+    height: 47px;
+  }
+}
+
+@keyframes entry-strip-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-strip {
+    animation: none;
+  }
+  .metube-entry .entry-strip__rail {
+    scroll-behavior: auto;
+  }
+  .metube-entry .entry-strip__item {
+    transition: none;
+  }
+}
+/* The strip is a gallery drawer: while it is open the headline and CTA step
+   back instead of showing through the thumbnails. */
+.metube-entry .entry-root.is-strip-open .entry-headline {
+  opacity: .3;
+  filter: blur(2px);
+  pointer-events: none;
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.metube-entry .entry-root .entry-headline {
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-root .entry-headline,
+  .metube-entry .entry-root.is-strip-open .entry-headline {
+    transition: none;
+  }
+}
+/* ---- scene caption (lower third, top-left) ------------------------------ */
+.metube-entry .entry-caption {
+  position: absolute;
+  top: clamp(72px, 9vh, 98px);
+  left: clamp(20px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
+  font-family: var(--font-serif, "Noto Serif SC", "Songti SC", serif);
+  color: var(--text-primary, #17211c);
+  opacity: .82;
+  text-shadow: 0 1px 10px rgba(253, 246, 231, .55);
+}
+
+.metube-entry .entry-caption__num {
+  font-size: 12px;
+  letter-spacing: .14em;
+  font-variant-numeric: tabular-nums;
+  opacity: .72;
+}
+
+.metube-entry .entry-caption__line {
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: .38;
+}
+
+.metube-entry .entry-caption__text {
+  font-size: 15px;
+  letter-spacing: .06em;
+  animation: entry-caption-in 560ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes entry-caption-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- auto-advance hairline ---------------------------------------------- */
+.metube-entry .entry-cadence {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #a94b08, #08724f);
+  opacity: .5;
+  animation-name: entry-cadence;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes entry-cadence {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 760px) {
+  .metube-entry .entry-caption {
+    top: 64px;
+    gap: 8px;
+  }
+  .metube-entry .entry-caption__text {
+    font-size: 13px;
+  }
+  .metube-entry .entry-caption__line {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metube-entry .entry-caption__text {
+    animation: none;
+  }
+  .metube-entry .entry-cadence {
+    display: none;
+  }
+}
+/* ---- film grain: one static feTurbulence pass, no per-frame cost --------- */
+.metube-entry .entry-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .1;
+  mix-blend-mode: soft-light;
+}
+
+body.theme-dark .metube-entry .entry-grain {
+  opacity: .07;
+}
+
+body.theme-dark .metube-entry .entry-caption {
+  color: #f5f2f7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .55);
+}

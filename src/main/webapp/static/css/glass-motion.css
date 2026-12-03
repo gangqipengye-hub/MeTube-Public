@@ -1,0 +1,521 @@
+/* ============================================================
+   GlassMotion (gm2) — Dynamic Liquid Frosted Glass Engine
+   Additive layer over liquid-glass.css / warm-glass.css / entry.css.
+   - Global viewport light choreography (--gm-gx / --gm-gy / --gm-gangle)
+   - Prismatic rotating chromatic bevel rim (.gm-lens::before)
+   - Inertial velocity-sensitive dual-lobe specular glare (.gm-lens::after)
+   - Ambient staggered crystalline light sweep (.gm-caustic) on focal panels
+   - Scroll-adaptive backdrop refraction depth (--gm-scroll) on topbar/sidebar/footer
+   - Search-pill focus refraction & active sidebar frosted glow
+   - Tactile caustic pointerdown ripples (.gm-ripple) & tier switch pulse
+   Zero host ::before/::after collisions; honors data-glass, data-motion & prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --gm-rim-alpha: .68;
+  --gm-sheen-alpha: .28;
+  --gm-caustic-alpha: .22;
+  --gm-ripple-alpha: .46;
+  --gm-scroll-blur: 10px;
+  --gm-scroll-sat: .26;
+  --gm-scroll: 0;
+  --gm-gx: 50%;
+  --gm-gy: 18%;
+  --gm-gangle: 135deg;
+  --gm-gactive: 0;
+}
+
+html[data-glass="soft"] {
+  --gm-rim-alpha: .32;
+  --gm-sheen-alpha: .12;
+  --gm-caustic-alpha: 0;
+  --gm-ripple-alpha: .22;
+  --gm-scroll-blur: 4px;
+  --gm-scroll-sat: .08;
+}
+
+html[data-glass="off"] {
+  --gm-rim-alpha: 0;
+  --gm-sheen-alpha: 0;
+  --gm-caustic-alpha: 0;
+  --gm-ripple-alpha: 0;
+  --gm-scroll-blur: 0px;
+  --gm-scroll-sat: 0;
+}
+
+/* ---------- Host containment & lens overlay ---------- */
+.gm-rel {
+  position: relative;
+}
+
+.gm-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  contain: paint;
+}
+
+/* Dynamic Prismatic Chromatic Bevel Rim (border-only via mask-composite)
+   Falls back to the global viewport light coordinates so every visible glass
+   panel catches moving ambient light together, then sharpens under local hover. */
+.gm-lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--gm-angle, var(--gm-gangle, 135deg)) at var(--gm-px, var(--gm-gx, 50%)) var(--gm-py, var(--gm-gy, 18%)),
+    rgba(255, 255, 255, .96) 0deg,
+    rgba(255, 198, 140, .68) 58deg,
+    rgba(255, 255, 255, .14) 118deg,
+    rgba(0, 201, 138, .46) 196deg,
+    rgba(76, 125, 255, .44) 274deg,
+    rgba(255, 255, 255, .96) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: calc(var(--gm-rim-alpha, .68) * (0.18 + var(--gm-gactive, 0) * 0.14 + var(--gm-active, 0) * 0.68));
+  transition: opacity .22s ease;
+}
+
+body.theme-dark .gm-lens::before,
+.metube-entry .gm-lens::before {
+  background: conic-gradient(
+    from var(--gm-angle, var(--gm-gangle, 135deg)) at var(--gm-px, var(--gm-gx, 50%)) var(--gm-py, var(--gm-gy, 18%)),
+    rgba(255, 224, 186, .78) 0deg,
+    rgba(120, 220, 255, .50) 66deg,
+    rgba(255, 255, 255, .08) 128deg,
+    rgba(255, 118, 146, .36) 210deg,
+    rgba(160, 224, 255, .44) 288deg,
+    rgba(255, 224, 186, .78) 360deg
+  );
+}
+
+[data-gm-ambient="true"] > .gm-lens::before {
+  opacity: calc(var(--gm-rim-alpha, .68) * (0.30 + var(--gm-gactive, 0) * 0.14 + var(--gm-active, 0) * 0.56));
+}
+
+/* Light-theme entry lockup keeps borderless artwork freedom: clip prism bevel to its 2px left hairline. */
+body:not(.theme-dark) .metube-entry .entry-headline > .gm-lens::before {
+  right: auto;
+  width: 2px;
+  padding: 0;
+  border-radius: 0;
+  -webkit-mask: none;
+  mask: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, .86) 0%,
+    rgba(169, 75, 8, .58) 50%,
+    rgba(8, 114, 79, .54) 100%
+  );
+  opacity: calc(var(--gm-rim-alpha, .68) * (0.30 + var(--gm-active, 0) * 0.70));
+}
+
+body:not(.theme-dark) .metube-entry .entry-headline > .gm-lens > .gm-caustic {
+  opacity: calc(var(--gm-caustic-alpha, .22) * .45);
+}
+
+/* Inertial Dual-Lobe Specular Glare */
+.gm-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      240px circle at var(--gm-px, var(--gm-gx, 50%)) var(--gm-py, var(--gm-gy, 18%)),
+      rgba(255, 255, 255, .52),
+      rgba(255, 240, 220, .18) 38%,
+      transparent 72%
+    ),
+    radial-gradient(
+      140px circle at calc(100% - var(--gm-px, var(--gm-gx, 50%))) calc(100% - var(--gm-py, var(--gm-gy, 18%))),
+      rgba(166, 228, 255, .22),
+      transparent 68%
+    );
+  opacity: clamp(0, calc(var(--gm-sheen-alpha, .28) * var(--gm-active, 0) * (1 + var(--gm-vel, 0) * 0.45)), .58);
+}
+
+body.theme-dark .gm-lens::after,
+.metube-entry .gm-lens::after {
+  background:
+    radial-gradient(
+      260px circle at var(--gm-px, var(--gm-gx, 50%)) var(--gm-py, var(--gm-gy, 18%)),
+      rgba(255, 232, 200, .46),
+      rgba(130, 224, 255, .18) 40%,
+      transparent 72%
+    ),
+    radial-gradient(
+      150px circle at calc(100% - var(--gm-px, var(--gm-gx, 50%))) calc(100% - var(--gm-py, var(--gm-gy, 18%))),
+      rgba(255, 130, 165, .18),
+      transparent 68%
+    );
+}
+
+/* ---------- Ambient Living Glass Caustic Sweep ---------- */
+.gm-caustic {
+  position: absolute;
+  inset: -45% -60%;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(255, 255, 255, .28) 46%,
+    rgba(190, 235, 255, .18) 54%,
+    transparent 72%
+  );
+  opacity: var(--gm-caustic-alpha, .22);
+  transform: translate3d(-42%, -8%, 0) rotate(-6deg);
+  will-change: transform;
+  animation: gm-caustic-sweep 16s ease-in-out infinite;
+}
+
+[data-gm-ambient="true"]:nth-of-type(even) > .gm-lens > .gm-caustic {
+  animation-delay: -5.5s;
+}
+
+body.theme-dark .gm-caustic,
+.metube-entry .gm-caustic {
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgba(255, 232, 204, .26) 46%,
+    rgba(148, 220, 255, .16) 54%,
+    transparent 72%
+  );
+}
+
+@keyframes gm-caustic-sweep {
+  0%, 100% {
+    transform: translate3d(-42%, -8%, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(42%, 8%, 0) rotate(-6deg);
+  }
+}
+
+html.lg-page-hidden .gm-caustic {
+  animation-play-state: paused;
+}
+
+/* Tier activation prism shimmer when switching to full glass */
+@keyframes gm-tier-sweep {
+  0% {
+    opacity: .12;
+  }
+  40% {
+    opacity: .42;
+  }
+  100% {
+    opacity: var(--gm-caustic-alpha, .22);
+  }
+}
+
+html.gm-tier-pulse[data-glass="full"] .gm-lens::before {
+  opacity: .92;
+}
+
+html.gm-tier-pulse[data-glass="full"] .gm-caustic {
+  animation: gm-caustic-sweep 16s ease-in-out infinite, gm-tier-sweep 640ms ease both;
+}
+
+/* ---------- Tactile Liquid Caustic Ripple ---------- */
+.gm-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  margin-left: calc(var(--gm-r-size, 180px) * -0.5);
+  margin-top: calc(var(--gm-r-size, 180px) * -0.5);
+  width: var(--gm-r-size, 180px);
+  height: var(--gm-r-size, 180px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, .58) 0%,
+    rgba(198, 238, 255, .30) 36%,
+    rgba(255, 212, 168, .18) 58%,
+    transparent 72%
+  );
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, .42);
+  transform: scale(.12);
+  opacity: var(--gm-ripple-alpha, .46);
+  will-change: transform, opacity;
+  animation: gm-ripple-wave 520ms cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+body.theme-dark .gm-ripple,
+.metube-entry .gm-ripple {
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 200, .54) 0%,
+    rgba(120, 220, 255, .28) 38%,
+    rgba(255, 118, 146, .16) 58%,
+    transparent 72%
+  );
+}
+
+@keyframes gm-ripple-wave {
+  0% {
+    transform: scale(.12);
+    opacity: var(--gm-ripple-alpha, .46);
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ---------- Entry frosted counter pill ---------- */
+html[data-glass="full"] body:not(.theme-dark) .metube-entry .entry-controls__count {
+  border: 1px solid rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .56);
+  backdrop-filter: blur(14px) saturate(1.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+}
+
+html[data-glass="full"] body.theme-dark .metube-entry .entry-controls__count,
+html[data-glass="full"] .metube-entry .entry-controls__count {
+  border: 1px solid rgba(245, 242, 247, .20);
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+}
+
+/* ---------- Topbar Search Pill & Interactive Chrome Frost ---------- */
+html[data-glass="full"] body:not(.theme-dark) .search {
+  transition: box-shadow .24s ease, border-color .24s ease, backdrop-filter .24s ease, background-color .24s ease;
+}
+
+html[data-glass="full"] body:not(.theme-dark) .search:focus-within {
+  background: rgba(255, 255, 255, .86);
+  border-color: rgba(8, 114, 79, .34);
+  box-shadow:
+    0 12px 28px rgba(6, 70, 54, .14),
+    0 0 0 3px rgba(0, 201, 138, .14),
+    inset 0 1px rgba(255, 255, 255, 1);
+  backdrop-filter: blur(20px) saturate(1.65);
+  -webkit-backdrop-filter: blur(20px) saturate(1.65);
+}
+
+html[data-glass="full"] body.theme-dark .search {
+  transition: box-shadow .24s ease, border-color .24s ease, backdrop-filter .24s ease, background-color .24s ease;
+}
+
+html[data-glass="full"] body.theme-dark .search:focus-within {
+  background: rgba(255, 255, 255, .10);
+  border-color: rgba(113, 230, 238, .38);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .36),
+    0 0 0 3px rgba(113, 230, 238, .12),
+    inset 0 1px rgba(255, 255, 255, .18);
+  backdrop-filter: blur(20px) saturate(1.60);
+  -webkit-backdrop-filter: blur(20px) saturate(1.60);
+}
+
+html[data-glass="full"] .search:focus-within > .gm-lens::before {
+  opacity: .88;
+}
+
+html[data-glass="full"] .sidebar nav > a.active {
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+html[data-glass="full"] .anime-rule-item,
+html[data-glass="full"] .anime-source-chip,
+html[data-glass="full"] .anime-road-tab {
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+html[data-glass="full"] .anime-rule-item:hover,
+html[data-glass="full"] .anime-source-chip:hover {
+  box-shadow: 0 10px 26px rgba(16, 28, 24, .09), inset 0 1px rgba(255, 255, 255, .64);
+}
+
+/* ---------- Scroll-Adaptive Frosted Depth ---------- */
+html[data-glass="full"] body:not(.theme-dark) .topbar {
+  backdrop-filter:
+    blur(calc(var(--lg-blur-chrome, 26px) + var(--gm-scroll, 0) * var(--gm-scroll-blur, 10px)))
+    saturate(calc(var(--lg-panel-sat, 1.5) + var(--gm-scroll, 0) * var(--gm-scroll-sat, .26)))
+    brightness(var(--lg-chrome-bright, 1.03));
+  -webkit-backdrop-filter:
+    blur(calc(var(--lg-blur-chrome, 26px) + var(--gm-scroll, 0) * var(--gm-scroll-blur, 10px)))
+    saturate(calc(var(--lg-panel-sat, 1.5) + var(--gm-scroll, 0) * var(--gm-scroll-sat, .26)))
+    brightness(var(--lg-chrome-bright, 1.03));
+  transition: box-shadow .26s ease, border-color .26s ease;
+}
+
+html[data-glass="full"] body.theme-dark .topbar {
+  backdrop-filter:
+    blur(calc(var(--lg-blur-chrome, 26px) + var(--gm-scroll, 0) * var(--gm-scroll-blur, 10px)))
+    saturate(calc(var(--lg-panel-sat, 1.5) * .96 + var(--gm-scroll, 0) * var(--gm-scroll-sat, .26)))
+    brightness(.86);
+  -webkit-backdrop-filter:
+    blur(calc(var(--lg-blur-chrome, 26px) + var(--gm-scroll, 0) * var(--gm-scroll-blur, 10px)))
+    saturate(calc(var(--lg-panel-sat, 1.5) * .96 + var(--gm-scroll, 0) * var(--gm-scroll-sat, .26)))
+    brightness(.86);
+  transition: box-shadow .26s ease, border-color .26s ease;
+}
+
+html[data-glass="full"] body:not(.theme-dark) .sidebar {
+  backdrop-filter:
+    blur(var(--lg-blur-chrome, 26px))
+    saturate(calc(var(--lg-panel-sat, 1.5) + var(--gm-scroll, 0) * .16));
+  -webkit-backdrop-filter:
+    blur(var(--lg-blur-chrome, 26px))
+    saturate(calc(var(--lg-panel-sat, 1.5) + var(--gm-scroll, 0) * .16));
+}
+
+html[data-glass="full"] body.theme-dark .sidebar {
+  backdrop-filter:
+    blur(var(--lg-blur-chrome, 26px))
+    saturate(calc(var(--lg-panel-sat, 1.5) * .95 + var(--gm-scroll, 0) * .16))
+    brightness(.84);
+  -webkit-backdrop-filter:
+    blur(var(--lg-blur-chrome, 26px))
+    saturate(calc(var(--lg-panel-sat, 1.5) * .95 + var(--gm-scroll, 0) * .16))
+    brightness(.84);
+}
+
+html[data-glass="full"].gm-scrolled body:not(.theme-dark) .topbar {
+  box-shadow:
+    0 18px 46px rgba(56, 42, 34, .16),
+    inset 0 1px rgba(255, 255, 255, 1),
+    inset 0 -1px rgba(8, 114, 79, .18);
+}
+
+html[data-glass="full"].gm-scrolled body.theme-dark .topbar {
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, .42),
+    inset 0 1px rgba(255, 255, 255, .14),
+    inset 0 -1px rgba(120, 220, 255, .14);
+}
+
+html[data-glass="full"].gm-scrolled .scene-dock {
+  box-shadow:
+    0 16px 38px rgba(30, 26, 24, .24),
+    0 0 0 1px rgba(255, 255, 255, .44) inset;
+}
+
+html[data-glass="full"].gm-scrolled .workspace footer {
+  box-shadow: 0 -12px 30px rgba(34, 28, 24, .08);
+}
+
+/* ---------- Var-Only Floating / Scrolling Containers ---------- */
+html[data-glass="full"] .gm-var-host {
+  --lg-px: var(--gm-px, var(--gm-gx, 50%));
+  --lg-py: var(--gm-py, var(--gm-gy, 18%));
+}
+
+html[data-glass="full"] body:not(.theme-dark) .gm-var-host[data-gm-active="true"] {
+  border-color: rgba(255, 255, 255, .94);
+}
+
+html[data-glass="full"] body.theme-dark .gm-var-host[data-gm-active="true"],
+html[data-glass="full"] .metube-entry .gm-var-host[data-gm-active="true"] {
+  border-color: rgba(255, 224, 186, .26);
+}
+
+/* Frosted-focus reveal for floating popovers & non-artwork dialogs
+   (deliberately leaves .entry-panel drawer & .visual-panel untouched) */
+@keyframes gm-frost-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+html[data-glass="full"] .popover:not([hidden]),
+html[data-glass="full"] dialog[open]:not(.artwork-dialog) {
+  animation: gm-frost-in 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* ---------- Glass Off & Reduced Motion Guards ---------- */
+html[data-glass="soft"] .gm-caustic {
+  display: none !important;
+  animation: none !important;
+}
+
+html[data-glass="off"] .gm-lens,
+html[data-glass="off"] .gm-lens::before,
+html[data-glass="off"] .gm-lens::after,
+html[data-glass="off"] .gm-caustic,
+html[data-glass="off"] .gm-ripple {
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+html[data-glass="off"] .topbar,
+html[data-glass="off"] body:not(.theme-dark) .topbar,
+html[data-glass="off"] body.theme-dark .topbar,
+html[data-glass="off"] .sidebar,
+html[data-glass="off"] body:not(.theme-dark) .sidebar,
+html[data-glass="off"] body.theme-dark .sidebar,
+html[data-glass="off"] .search,
+html[data-glass="off"] body:not(.theme-dark) .search,
+html[data-glass="off"] body.theme-dark .search,
+html[data-glass="off"] .metube-entry .entry-controls__count {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-glass="off"] .popover:not([hidden]),
+html[data-glass="off"] dialog[open]:not(.artwork-dialog) {
+  animation: none !important;
+}
+
+html[data-motion="reduced"] .gm-caustic,
+html[data-motion="reduced"] .gm-ripple,
+html[data-motion="reduced"] .gm-lens::after,
+html[data-motion="reduced"] .popover:not([hidden]),
+html[data-motion="reduced"] dialog[open]:not(.artwork-dialog) {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-motion="reduced"] .gm-lens::after,
+html[data-motion="reduced"] .gm-caustic {
+  opacity: 0 !important;
+}
+
+html[data-motion="reduced"] .gm-lens::before {
+  opacity: calc(var(--gm-rim-alpha, .68) * .18);
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-caustic,
+  .gm-ripple,
+  .gm-lens::after,
+  .popover:not([hidden]),
+  dialog[open]:not(.artwork-dialog) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .gm-lens::after,
+  .gm-caustic {
+    opacity: 0 !important;
+  }
+  .gm-lens::before {
+    opacity: calc(var(--gm-rim-alpha, .68) * .18);
+    transition: none !important;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gm-caustic {
+    display: none;
+  }
+}

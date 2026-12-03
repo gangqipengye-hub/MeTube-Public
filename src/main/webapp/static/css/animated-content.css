@@ -1,0 +1,39 @@
+/* AnimatedContent — staggered viewport entrance for dynamic grids and sections */
+
+.ac-item[data-ac-state="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.975);
+  filter: blur(4px);
+}
+
+.ac-item[data-ac-state="entering"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--ac-delay, 0ms),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--ac-delay, 0ms),
+    filter 340ms cubic-bezier(0.22, 1, 0.36, 1) var(--ac-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html[data-glass="off"] .ac-item[data-ac-state="pending"] {
+  filter: none;
+}
+
+html[data-glass="off"] .ac-item[data-ac-state="entering"] {
+  filter: none;
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1) var(--ac-delay, 0ms),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--ac-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-item[data-ac-state="pending"],
+  .ac-item[data-ac-state="entering"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

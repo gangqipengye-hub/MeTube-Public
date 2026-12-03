@@ -1,0 +1,24 @@
+/* React Bits "Curved Input" adaptation: an SVG band arches behind the live field. */
+.ci-host { position: relative; isolation: isolate; }
+.ci-shell { position: absolute; z-index: -1; overflow: visible; pointer-events: none; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .3)); }
+.ci-band { fill: rgba(6, 12, 21, .62); stroke: rgba(226, 244, 250, .24); stroke-width: 1.4; transition: stroke .22s ease, fill .22s ease; }
+.ci-ring { fill: none; stroke: var(--select, #6fe7ff); stroke-width: 7.4; opacity: 0; transition: opacity .24s ease; }
+.ci-hair { fill: none; stroke: rgba(240, 250, 253, .13); stroke-width: 1; }
+.ci-host:focus-within .ci-band { fill: rgba(7, 15, 26, .78); stroke: rgba(113, 230, 238, .78); }
+.ci-host:focus-within .ci-ring { opacity: .3; }
+/* The shell owns the paint, so the theme's own field box must step aside. Entry
+ * styles such as `.metube-entry .entry-panel input { background: #0c111b }` are
+ * class-level and would otherwise cover the arc with a straight opaque box. */
+.ci-host > input[data-ci-live] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.ci-host > input[data-ci-live]:focus { outline: none; }
+input[data-ci-live]::placeholder { color: var(--text-muted, #8b93a7); opacity: .82; }
+@media (prefers-reduced-motion: reduce) {
+  .ci-band, .ci-ring { transition: none; }
+  .ci-shell { filter: none; }
+}

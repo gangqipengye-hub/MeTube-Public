@@ -1,0 +1,35 @@
+/* Image trail overlay for the home hero. It sits above the artwork and shade
+   but below the real copy, controls and pagination. */
+.image-trail-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.image-trail-item {
+  position: absolute;
+  width: clamp(84px, 8vw, 128px);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .image-trail-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-trail-layer {
+    display: none;
+  }
+}

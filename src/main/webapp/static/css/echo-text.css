@@ -1,0 +1,63 @@
+/* React Bits "EchoText" adaptation. The look lives here, not in echo-text.js: the script
+ * reads these custom properties back through getComputedStyle and only ever writes the
+ * transform of a copy. Tones follow the room — rose on the dark glass headings, plum on
+ * the cream call to action. */
+
+.screening-section .section-heading h2[data-et-live],
+.screening-cta h2[data-et-live] {
+  --et-echoes: 5;
+  --et-opacity: 0.42;
+  --et-fade: 0.62;
+  --et-offset: 26px;
+  /* The resting stack reads to the right, not downward: a stack that sits 2.5px lower per
+   * copy turns into a comb over the paragraph line under the title. */
+  --et-rest-x: 2.4px;
+  --et-rest-y: 1.4px;
+  --et-lag: 0.2;
+  --et-radius: 240px;
+  --et-scale: 0.985;
+  --et-blur: 1.2px;
+  --et-kick: 42px;
+  --et-tint: #ffb3c8;
+
+  /* The copies are absolutely positioned inside the heading, so this is the only thing
+   * the host itself gains: a containing block and a stacking context that keeps the
+   * negative-depth copies behind its own glyphs instead of behind the page. */
+  position: relative;
+  isolation: isolate;
+}
+
+.screening-cta h2[data-et-live] {
+  /* Cream takes far more ink than dark glass does at the same alpha, so the warm heading
+   * gets a deeper, quieter colour and a lower ceiling. */
+  --et-echoes: 4;
+  --et-opacity: 0.3;
+  --et-blur: 1px;
+  --et-tint: #b9536f;
+}
+
+.et-echo {
+  /* --et-i (which copy) and --et-count (how many) are structural and come from the
+   * script; everything below turns those two numbers into a picture. */
+  --et-depth: calc(var(--et-i) / var(--et-count));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  color: color-mix(in srgb, var(--et-tint) calc(30% + var(--et-depth) * 45%), currentColor);
+  opacity: calc(var(--et-opacity) * (1 - var(--et-depth) * var(--et-fade)));
+  filter: blur(calc(var(--et-depth) * var(--et-blur)));
+  pointer-events: none;
+  user-select: none;
+  white-space: inherit;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* A heading that is not painted cannot host copies; the watch page and the admin tables
+ * keep their own rules, so stay out of their way. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .et-echo {
+    display: none;
+  }
+}

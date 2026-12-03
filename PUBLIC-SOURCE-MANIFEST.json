@@ -1,0 +1,5375 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "contentEncoding": "utf8-lf",
+      "bytes": 227,
+      "sha256": "fcd63f7d8c456489f91819211e32fc14288cad69ca49fb8cb219267b50a2ba4e"
+    },
+    {
+      "path": ".gitignore",
+      "contentEncoding": "utf8-lf",
+      "bytes": 395,
+      "sha256": "76144616032058ab4fbb7cf792494dcb2cd380b504c92e520990798ae1882d88"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1190,
+      "sha256": "d960e3c6bdf86778b44f1648a83e44ca143afcf0dbffa0b3788828bbd711b7a9"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1499,
+      "sha256": "a396edbcb6774debd409a7dcb4e193fcb63f369b47dd4410e359424cf4d4b61e"
+    },
+    {
+      "path": "Diagnose-MeTube.cmd",
+      "contentEncoding": "utf8-lf",
+      "bytes": 479,
+      "sha256": "8581e901652c123526ffefaa6f06ecd344cc35e186b5905a9275dbd39cfe89f9"
+    },
+    {
+      "path": "LICENSE",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1076,
+      "sha256": "d6278bd55e9e4fd853bcfb79c4a622490faaf4894f6836a757deaf5f47d45ff9"
+    },
+    {
+      "path": "README.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4069,
+      "sha256": "26eb2e83aa633879951d0b13f65d4b7728a5f89925571606a9a9e9a0029aee16"
+    },
+    {
+      "path": "SECURITY.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1285,
+      "sha256": "e16487d9d582b877b77686d0e65a6f34095dbc931c2cb1571df77bf243b54a67"
+    },
+    {
+      "path": "Start-MeTube-Clean.cmd",
+      "contentEncoding": "utf8-lf",
+      "bytes": 361,
+      "sha256": "edba334be17370c6df21ccc21a4ca1578ed29e3e5e313636a76e753616e82972"
+    },
+    {
+      "path": "Start-MeTube.cmd",
+      "contentEncoding": "utf8-lf",
+      "bytes": 359,
+      "sha256": "7a97d4f2afc88d814f1a615df5707a0d2f550f501a973ffa6eb27ee588f91807"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5923,
+      "sha256": "8dd612431753bd63fb25dca05247efd38f5c8f95c9a6beba5b6082b61995e142"
+    },
+    {
+      "path": "database.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9349,
+      "sha256": "6965322609499cbd358a6ffdd60b602c1ebd97e8ca990db7e2da839e60108798"
+    },
+    {
+      "path": "database/migrations/001_watch_later.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 524,
+      "sha256": "c954005de15e48f1cc7ca8d2eb1e04cde743064daaf1989cbc15d656aa61d1a5"
+    },
+    {
+      "path": "database/migrations/002_playlists.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1109,
+      "sha256": "412278d38ab9762e8c0a60107cae9107442ff8afb85d9145d7c9bae2c8f9587f"
+    },
+    {
+      "path": "database/migrations/003_danmaku_comments_coins.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1634,
+      "sha256": "812f95d32578aea9ef276a16f0ee02be8a5e1e19c386d80825e0a778a83221b8"
+    },
+    {
+      "path": "database/migrations/004_cloud_music.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 607,
+      "sha256": "25d2fb80fcddda1eebd26fc021cffc76ef1255326b32ee67fd2d4645ea94e913"
+    },
+    {
+      "path": "database/migrations/005_follow_creators.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1391,
+      "sha256": "85755c0d7dcf214d0fe23266621f0f926a2eef6c39225fea64feded96bdf6c86"
+    },
+    {
+      "path": "database/migrations/006_anime.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3390,
+      "sha256": "4e2d8e85f95f4ff7b31f65d293f4d33d466010c0366dc9f349e8f7a4ae72925c"
+    },
+    {
+      "path": "database/migrations/007_anime_defaults_flag.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 551,
+      "sha256": "7a48711fc2777a5a106dcde34db21ff49eea74edfae5b0869b237606a849558d"
+    },
+    {
+      "path": "database/migrations/008_registration_guard.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 247,
+      "sha256": "dcf3ae0ee00b56bba53c39519d836c2af6a2a8c096206c6b5f76290756418b70"
+    },
+    {
+      "path": "database/migrations/009_video_content_sha256.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 798,
+      "sha256": "6943d22d5d1ef5240d0b2e54d3b6a66ab29841466f887517c2a1d91deae78101"
+    },
+    {
+      "path": "database/migrations/010_video_shared_storage.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1327,
+      "sha256": "4c0892bba34bf14665cbbc208d2e4deb77cfb39d2aae7696413d671f6ca898d6"
+    },
+    {
+      "path": "database/migrations/011_music_collections.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1031,
+      "sha256": "045af14787d0c2f1a5a19d2c06fbf044f31cc023987d8e12919bd72bf2c56b42"
+    },
+    {
+      "path": "database/migrations/012_personal_anime_tracker.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 889,
+      "sha256": "b33f2f56b13c110258cc51bfdf65a4db377f3b56312044da88eb7bd461d6b931"
+    },
+    {
+      "path": "database/migrations/013_personal_checkpoints.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 604,
+      "sha256": "1458476fced7f3e6070b1a1f1e398db33ab8557ca16d879d14c2e1d7f75ade36"
+    },
+    {
+      "path": "database/migrations/014_music_recent_playback.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 937,
+      "sha256": "b353a21f165003b5bbdd9dcc1b8b12dc279243008233281527b95f715144007d"
+    },
+    {
+      "path": "database/migrations/015_video_workspace.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2170,
+      "sha256": "5f84c402035a9def7d10c782ad88bc3d16843b8f32a77091f10dc8e090ed18ff"
+    },
+    {
+      "path": "database/migrations/016_video_clip_collections.sql",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1149,
+      "sha256": "1bcce03044a4f7c4c7be2cb9c1bcba5044274648ff2ae18bd891314cad0b24a1"
+    },
+    {
+      "path": "docs/release/asset-inventory.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3475,
+      "sha256": "5f0c3a25561f1d7615a2de04a3f6bb38ab0c95f53b83890e688b6da745c90624"
+    },
+    {
+      "path": "docs/release/clean-preview.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6164,
+      "sha256": "0ddb76cea270a4177b1665ab899479bae8bfaaa20c3c165208a92c8bb575a063"
+    },
+    {
+      "path": "docs/release/component-provenance.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 23796,
+      "sha256": "c8bcbf73e69d18657f514c1665d0f9bb2405211791c4ec6e354332e6bfc2f3fb"
+    },
+    {
+      "path": "docs/release/dependency-licenses.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12214,
+      "sha256": "0e2f646607fe0a50d4cd41e5e13b13412f4a5ff422c2ad0572394c3f9852474f"
+    },
+    {
+      "path": "docs/release/desktop-diagnostics.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1457,
+      "sha256": "4c057f99ebbf16e30c45f54d377f56bdfc5fde70a626c76446a5ed1c2b148deb"
+    },
+    {
+      "path": "docs/release/desktop-first-start.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2750,
+      "sha256": "aaeed32270d7b41e5cbd254312efc8fd59920b8ec0b10a6c223a9b1ff8887028"
+    },
+    {
+      "path": "docs/release/offline-backup.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4078,
+      "sha256": "6ddd76d3514fa1074a7ee0b9f90307ab966c4eef0387981eb1a06ff9aea28e11"
+    },
+    {
+      "path": "docs/release/publication-gates.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9327,
+      "sha256": "1f27f6f1e0a8cac080b6186f3839312af7f2b45a73cafe6a9c1c65a024dd1d8e"
+    },
+    {
+      "path": "docs/release/quickstart-and-demo.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11064,
+      "sha256": "6413d80933ea90c0f3bd505809c9e7223e162dbacb2f3f77efa904a7f38a7698"
+    },
+    {
+      "path": "docs/release/setup-recovery.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4842,
+      "sha256": "ce266c9003ec451b7666266bc6ac9b0e04b864071598997e946d0fb27914bc92"
+    },
+    {
+      "path": "docs/release/shared-video-storage.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1260,
+      "sha256": "e195323784e40ea47d6f529df5d3676a769b36817b9969b60e23acba95d5099f"
+    },
+    {
+      "path": "docs/release/source-only-build.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5003,
+      "sha256": "f094f89bdd9d7558cabed4385e339dbed612468a8db64b981c7c3fd8698f0557"
+    },
+    {
+      "path": "docs/source-distribution.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3194,
+      "sha256": "17ac9b7fb94572ece1ecdb7d290c8aeea906bfebff2d58aa1f1f701ab1fc86f4"
+    },
+    {
+      "path": "docs/ui/font-sources/manifest.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 74027,
+      "sha256": "bdeddbd69fb92e9cb2ef14d84a7cae45fb0e406ce498a6671faa1441e62ab299"
+    },
+    {
+      "path": "docs/verification.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4030,
+      "sha256": "f9ecb2935773576e38b1e15f70299803a27fc69965ab39fe08fdb7161720018e"
+    },
+    {
+      "path": "media/covers/.gitkeep",
+      "contentEncoding": "utf8-lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "media/music/.gitkeep",
+      "contentEncoding": "utf8-lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "media/videos/.gitkeep",
+      "contentEncoding": "utf8-lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "pom.xml",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3860,
+      "sha256": "80b81e335ce408ad3670d2cf14e04083db4b9c3f443bf960ee59be4fd96368b3"
+    },
+    {
+      "path": "scripts/audit-privacy-history.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5626,
+      "sha256": "51b7e898cae0c8bc1de36123b7aa81f60bef0b4f8936d123de723e99c94f8dba"
+    },
+    {
+      "path": "scripts/check-public-source.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20493,
+      "sha256": "1fcad90a7d16bbf730d269096ca029cbb67758a979ff8c342dd9fdc425bccfa6"
+    },
+    {
+      "path": "scripts/check-release-assets.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10357,
+      "sha256": "438d0a9097c0d805659f981a9b500532c4edaa7ab385da8fb3ac2e7df0f22cb3"
+    },
+    {
+      "path": "scripts/collect-maven-review.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11463,
+      "sha256": "5c24ac66111da72d793a22fb98330d5f232cab5888e18811836301ce95ce227d"
+    },
+    {
+      "path": "scripts/export-clean-source.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12645,
+      "sha256": "dae84ea1c6e58b697652afe0731f3e96fc98b6577420432feb218d6ff54d59d5"
+    },
+    {
+      "path": "scripts/generate-demo-media.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3614,
+      "sha256": "bf6d0a543f0db87ec833bb3365576f25b05f7409bead34875191ba77bc90cf2a"
+    },
+    {
+      "path": "scripts/lib/cdp.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11966,
+      "sha256": "e8432287e7dbe2d635da556107aeae7353e687f82f06b8dd2ebfae05907745e1"
+    },
+    {
+      "path": "scripts/lib/test-credentials.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 486,
+      "sha256": "d159c08b38ded1f64407a5796c0803cc55a7d507f81b786b3b4f389d96ee7f2d"
+    },
+    {
+      "path": "scripts/local-db-probe.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3218,
+      "sha256": "8e9cd74956be5fba33c105e1b50bb2ac2bbddb8fa9cf49ae246735cb58306219"
+    },
+    {
+      "path": "scripts/maven.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1042,
+      "sha256": "e7229afa84ecadadc2ff5e520ac665cc497033c6a191f8c4f3adb692d55b70e1"
+    },
+    {
+      "path": "scripts/migrate.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1001,
+      "sha256": "fed39afb022f40ec13711532440f65843f034b0f104e975abb783617028f1bd7"
+    },
+    {
+      "path": "scripts/package-windows.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16447,
+      "sha256": "00c193f5d04e3878bcc40256834f4653d2adc07ce998f55e97f2b4a379e3be99"
+    },
+    {
+      "path": "scripts/prepare-tools.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3099,
+      "sha256": "0ade0acf8d9e36ab41f7391603bbee5a14c52810fe4561fff19a8b92cf3ae7f6"
+    },
+    {
+      "path": "scripts/probe-audius-api.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1071,
+      "sha256": "fb5478ace0a0f7804dc9a0d5606bda54ba9068880c38ffabc6f713f6edba82bf"
+    },
+    {
+      "path": "scripts/probe-online-music.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9531,
+      "sha256": "12c097ed92562112fc885368801e7089b7ec452ede5bd76b2783cd1ba3a84a2f"
+    },
+    {
+      "path": "scripts/protect-build-data.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2342,
+      "sha256": "f5adfa34c2506b9a7d815cec5bd573cab66bb81a9715211c62fecb6eb1dc0bd3"
+    },
+    {
+      "path": "scripts/runtime-license-evidence.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12146,
+      "sha256": "8c04545c0c2fe95fb348baa39b7503192a3195152a3221855c69b8b5617e11be"
+    },
+    {
+      "path": "scripts/setup-state.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3257,
+      "sha256": "4bef447bc77f2d89922718bed5d32ff75e970d79d1ce5ee020bb3618867c5465"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3820,
+      "sha256": "4cf07ae97cfba494114f5e26c688eacd8259034fc2685bd9f2cd32aa6e06e1cb"
+    },
+    {
+      "path": "scripts/source-server-identity.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5134,
+      "sha256": "41f52502306b17170ddbe1417033035c9bbc919d2cccb36cbbdd681c79ae2027"
+    },
+    {
+      "path": "scripts/stage8-cleanup.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 318,
+      "sha256": "29af1591d05a72e7b2c0d79878bbf1c6c2192ce4719580ea66e6ba49538614eb"
+    },
+    {
+      "path": "scripts/start-clean.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1471,
+      "sha256": "0a2d9caf7af64159b4b9e00059a0df39bcac1c9a3a59f613fafbf30a22837b41"
+    },
+    {
+      "path": "scripts/start-db.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2206,
+      "sha256": "b4823eeb8e8c4791f1203e50e99d1682def734dc669b41ab867cad09761e22c7"
+    },
+    {
+      "path": "scripts/start.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3364,
+      "sha256": "72e00eb665c397b7bd918550e6dc18e1bc3af3ef377f5e706c0b69b7058a5a83"
+    },
+    {
+      "path": "scripts/stop.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3529,
+      "sha256": "1d18a5f72f9575aa4c6bae50e288112ae370b91ec8ad7dfa81ab447837dfc68f"
+    },
+    {
+      "path": "scripts/test-build-data-guard.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1939,
+      "sha256": "880ef6c03b0923b8a73f86e0e0ae95d41ef63ee71ff4a7a449fa7bc1a33a4b5f"
+    },
+    {
+      "path": "scripts/test-candidate-output.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4756,
+      "sha256": "6265c78af3629884f3399a40d2aac3b5d93d1a90901f490cfaed4d5723a7fd8a"
+    },
+    {
+      "path": "scripts/test-cdp-reload.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1523,
+      "sha256": "99abac40e103346feabdb1f9af432cbd8bc4133df5752dba382138c78df0458a"
+    },
+    {
+      "path": "scripts/test-cloud-music.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9446,
+      "sha256": "593af9ab4422adc97396ef3209b5dd0932fc2fdc4e79fb79ce66224f1146e9d0"
+    },
+    {
+      "path": "scripts/test-demo-media.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2092,
+      "sha256": "cd08f38a4ec28e07923bd4356a86f72cbf2882dd92c59d872dd04817bcb9677e"
+    },
+    {
+      "path": "scripts/test-desktop-package.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7633,
+      "sha256": "cc3ae42200bdbe0ba92a7b095e2596f19db982413983364c96dba94bac1d946c"
+    },
+    {
+      "path": "scripts/test-dom-contract.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15862,
+      "sha256": "e95382c1ea6ff63a9d91aa0ddcc9da9e87e4352e00cb7ead50136614e95f31d9"
+    },
+    {
+      "path": "scripts/test-first-start.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1480,
+      "sha256": "877c0451bbfdfc941e2a852a86e740d425ccc1b2bfb7204b1cdd0bdf844e7346"
+    },
+    {
+      "path": "scripts/test-font-assets.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3577,
+      "sha256": "21e32abe0e8df307c087eccc5895461ce4ff9d37bcbed2bb0c82c6af0de92af4"
+    },
+    {
+      "path": "scripts/test-maven-review.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8515,
+      "sha256": "4596a4915777d7df6a0214f760c021a39fb2962a720a80403b16637a741dbe13"
+    },
+    {
+      "path": "scripts/test-offline-tools.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2012,
+      "sha256": "9acb966d85074a822529c0c98dc2248ceb4af6f201ee627927178f8d919cbea4"
+    },
+    {
+      "path": "scripts/test-package-notices.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9824,
+      "sha256": "6588c32912fdd3859a3dc8fb0456d1485f98d7a1f05a48f4184d223ff7103934"
+    },
+    {
+      "path": "scripts/test-packaged-browser.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15435,
+      "sha256": "136ed20a6e97757fd0d5b265f74065dcd218d05c9c5f1dc147c0d0310b2e7f01"
+    },
+    {
+      "path": "scripts/test-packaged-upgrade.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13002,
+      "sha256": "fecec40b88776acb11d6953213a25f60ae1f548edce644a21fa296ccc79b848a"
+    },
+    {
+      "path": "scripts/test-player-tools.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15437,
+      "sha256": "47b40bc13026fef6ba23abca652832eaeae99f9f80091ffa2bb52abb4155c7c6"
+    },
+    {
+      "path": "scripts/test-powershell-syntax.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1923,
+      "sha256": "01b89d6f8083faa8821ea36c44fc1a2c84f428c0ab924a28c5cc332ec16a8bdd"
+    },
+    {
+      "path": "scripts/test-private-full-output.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3457,
+      "sha256": "fb27ff8dcfe5acbf142bb540d02118baf2861e7d597b853e6d2496e069525738"
+    },
+    {
+      "path": "scripts/test-private-full-package.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6658,
+      "sha256": "2c32b2ec35a0aa7e6e6bfe4e6422bedf42620edb25618f473b0ad42da6529ec6"
+    },
+    {
+      "path": "scripts/test-release-gates.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4692,
+      "sha256": "70b1233e11bab594f970301763511cac77ea01de8ff329a1e793a714a27f67e8"
+    },
+    {
+      "path": "scripts/test-release-viewport.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 119852,
+      "sha256": "5ca70d0ef494fcb9de5bf69d33d2e69c71644257d44a67dbe3e8a4ea2ff8a26d"
+    },
+    {
+      "path": "scripts/test-runtime-inventory.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16962,
+      "sha256": "55b067244c35f06de61ed8ed5d50ddc1111da76867b5aab863e4acb5cd477aeb"
+    },
+    {
+      "path": "scripts/test-runtime-license-evidence.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13170,
+      "sha256": "5ebbcffa041c3ed3b99afba81b01fad8442b46b5cbc390109412af77fecadf02"
+    },
+    {
+      "path": "scripts/test-setup-state.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4949,
+      "sha256": "0d9f83bfec16e98fbe1c949be16834e4d261714d2ebcd3a489783301ffbdf1b8"
+    },
+    {
+      "path": "scripts/test-source-server-identity.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3622,
+      "sha256": "98f14440b079b78f95be27904001a6ae30c21a577c1e48db03df75fe499d7f7c"
+    },
+    {
+      "path": "scripts/test-spa-render.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 31590,
+      "sha256": "2f14b4c40185e92630b4a592a8e76fc9a5dc9940498d228ec11b6a57e1500d33"
+    },
+    {
+      "path": "scripts/test-stage8-cleanup.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1369,
+      "sha256": "1fb33a71d6c366742619cf18205d7cbeeeed1c6e76f9aa924cd4618fecc3ea47"
+    },
+    {
+      "path": "scripts/test-vendor-provenance.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4020,
+      "sha256": "e2e7823226f0f25e60e480719b0d6d94da11db969429293ef98aa149bf481d3c"
+    },
+    {
+      "path": "scripts/test-windows-encoding.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2186,
+      "sha256": "30f882785ed22d921d8d6ac2fccc0c50fbcd550743661c396019affe8c7db9b7"
+    },
+    {
+      "path": "scripts/vendor-fonts.ps1",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4664,
+      "sha256": "d783a813482a59465894935edfbfa4df0af74f833e5c6e932955865742db7446"
+    },
+    {
+      "path": "scripts/verify-anime-regressions.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18893,
+      "sha256": "ae60335e48559854a9878c5c0b1158df7f4771e073741cde3216feb872447637"
+    },
+    {
+      "path": "scripts/verify-candidate-output.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5137,
+      "sha256": "699d37fe0eb0bc5cbc95cead4df25c0461a1b3d5b8f2d8bd29ba05e88a83ecd3"
+    },
+    {
+      "path": "scripts/verify-private-full-output.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3800,
+      "sha256": "33cf0d8dbf230e81f87fbe19948788fc317caafcdba10e2a1dd4d70698052c47"
+    },
+    {
+      "path": "scripts/verify-private-full-package.cjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12303,
+      "sha256": "8086e8c1f335e9ff23b35d3dec806ec8d4e8bb288886a6a4d9828c3c737b488c"
+    },
+    {
+      "path": "src/main/java/cn/yingku/DesktopDataLock.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1230,
+      "sha256": "1ac21037170e1488e4ca19bff4f9ffe4bd1fc87d954ef0ed7951ecbf18ada23d"
+    },
+    {
+      "path": "src/main/java/cn/yingku/DesktopDiagnostics.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10548,
+      "sha256": "83270898a21eb2753b163e0eb942836c4c831a81a173f732a12d2a577dadbfe8"
+    },
+    {
+      "path": "src/main/java/cn/yingku/DesktopLauncher.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 54578,
+      "sha256": "2e303a68ce3f776283ae58e37c988b30fe87342a9d2029a0b4a3bc29530f2bf5"
+    },
+    {
+      "path": "src/main/java/cn/yingku/LocalServer.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4900,
+      "sha256": "90745485b1d153692daa71c900f0df2e5b15a21d920bca35295979570a13f2f9"
+    },
+    {
+      "path": "src/main/java/cn/yingku/NativeCommand.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3186,
+      "sha256": "66e64aa131920a317dadbdcc677972f6218d70bd94752510f6f1ff09591342e0"
+    },
+    {
+      "path": "src/main/java/cn/yingku/OfflineBackup.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8927,
+      "sha256": "6278dc0c70e3ca74a5f3fbab084164e88db12428fd45eb6f30e73a03e6fadb60"
+    },
+    {
+      "path": "src/main/java/cn/yingku/SourceStopRequest.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1025,
+      "sha256": "d8ee734f18e94bb8983aec39dbf35f8a20d14fc037ad5a2f4953343c12049647"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeChapter.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 455,
+      "sha256": "76e2aa6c731958b2c28935de2762fa1071a0724cf7dc6a726cbf2016e9cbb2c3"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6557,
+      "sha256": "30485de19ea2556e3b61ab63f4ce0274d65ba609aa7d7be44fb732ec685979e5"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeResolver.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11318,
+      "sha256": "977dc54494a8d471c43e3165749449a6421b417e731d076fe2dd32b08fbb01fb"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeRuleEngine.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 55713,
+      "sha256": "066a545f734f808ece117ba28e075921022d6d1c0aa7907640bf36c6f299da52"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeSearchItem.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 443,
+      "sha256": "eed126db64dcd33d1cc1ebe4816ca5eb2102bede63dfe466993dd640d0b3dc1c"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeService.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 35116,
+      "sha256": "1e6d85e8d17b2b8177c8b5f5b8ce259e5ae7a16f7e17db070090c6377da5892a"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeSourceReport.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1283,
+      "sha256": "f76afd8d46d29fb2bbdff3e68732c6579777de1e939dcd8a9403b71a369d7894"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeStreamService.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 21479,
+      "sha256": "66a0639e034d56c18c2519a07f6288114d9079d8d5e873055b7621727735c65d"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeTls.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3634,
+      "sha256": "7eb1a9f07898057b698ef2f86bfaa5f6d7a854708629beed407687ee02eda9e2"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeWatchPlan.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5779,
+      "sha256": "1da6939726f5a662fd86db3e6e393a7f65bfcff8f45a77466949c32321c7894f"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/AnimeWatchStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8687,
+      "sha256": "5ab25246d8d32d7bf9630baedef883f66caada64480aa89f2498a245dac76177"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/EdgeSniffer.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 23946,
+      "sha256": "f1fd689d40a39d17282a9123ca31ab4feb28f0671c5bb09ee03d104d18aa2960"
+    },
+    {
+      "path": "src/main/java/cn/yingku/anime/ResolvedStream.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 594,
+      "sha256": "fc016729c24f64d19814a9509c3802ca867fe565926ef5290657bf66d1b51c2b"
+    },
+    {
+      "path": "src/main/java/cn/yingku/clips/ClipCollectionStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7084,
+      "sha256": "5d6d575531fd9dc30763d3a5865bb4c5c7faa416c3ff4a0a53fb7442aa4b5526"
+    },
+    {
+      "path": "src/main/java/cn/yingku/clips/ClipCollections.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4118,
+      "sha256": "c572b5ef599f72a73c43d15fe122bd5ff770b7e0d5494ae55eb4e1a7750d3105"
+    },
+    {
+      "path": "src/main/java/cn/yingku/config/AppConfig.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2269,
+      "sha256": "daf5e622264d49c9654a59bd35ff829261f0684e1cdacc19e48e853ba5f0c5e5"
+    },
+    {
+      "path": "src/main/java/cn/yingku/config/CleanPreview.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3170,
+      "sha256": "3c0d3c38f9845d7c8d01a3fe8109056da3b64c3b6aff39e01cdc266e5a6a247b"
+    },
+    {
+      "path": "src/main/java/cn/yingku/config/SessionGuard.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1481,
+      "sha256": "2d49e6b6ec7f2b53fefd8fe5e08e4a8fa805df5e2b66310a6ca63ad5badab619"
+    },
+    {
+      "path": "src/main/java/cn/yingku/config/WebConfig.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1088,
+      "sha256": "3fe44a30d88248a14d43845062d91dff2a15f488ef273fc589389a92845ef622"
+    },
+    {
+      "path": "src/main/java/cn/yingku/config/WebInitializer.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3048,
+      "sha256": "3d8203454f01a565e38f862c8830166309625af51ed65379494bca9987a96c92"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/AnimeWatchPlanController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2152,
+      "sha256": "b6787d7090d1ebecd72b9f25f45d22212796e167661fed5005aceb077b6c80f0"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/ApiController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14039,
+      "sha256": "4f5780ef07a638501617f41833aec7021b1451bc1854073437d5e4f3a92f9649"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/BoundedJsonBodyAdvice.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4156,
+      "sha256": "9d2323485ff894d4f8b210d0d3356ade9ce3cfd42450d7d7e68a2f5328e02239"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/ClipCollectionsController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2349,
+      "sha256": "73d0c2190f575703f09d50017a399c0845f6b8039da14b4c7feedfee5f5b3c89"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/DiagnosticsController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1247,
+      "sha256": "2a4865fdf3ca85df3ddc5c3cd542f0da1b8fd2c4e0b49fcffdbc82766020b0e9"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/MediaIntegrityController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2023,
+      "sha256": "e943c5ca17cf0c0981927721bfe8373f65f75591b870eb3a4b7c32fe8355fb81"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/MusicCollectionsController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2701,
+      "sha256": "320d284a6f509dc866e72d37727945daa7cd130ad6b25d0a1d674e43095a4370"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/MusicController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3103,
+      "sha256": "22678deff06a1780f814ca1e1a4bf5a38a0782e56f816e3006e50ba137438559"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/MusicHistoryController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2263,
+      "sha256": "1f85c1ccc76b1ebd6f4188f5d409d55bb931afce05d262fcf5c86ccbf8999690"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/PersonalCheckpointsController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3134,
+      "sha256": "e74ae9fdf75931c35e2ed93dfd92044bd14bb1f0d3af96225fd01ad399647a2c"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/PersonalSearchController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1416,
+      "sha256": "b880020b9a5ae9c2070280a9f822fac414a46bbce833258e6089f67f1cd76635"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/StreamController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3707,
+      "sha256": "c5fb0cd2dfeed072b36a78258b6cdd34651743073227560ca052ebd72ccc9e44"
+    },
+    {
+      "path": "src/main/java/cn/yingku/controller/VideoWorkspaceController.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3424,
+      "sha256": "1dd7f6099f759f79e7293225c6b941933abe244879dfd77f83d53ae00ba73f0c"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/AnimeEpisode.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 315,
+      "sha256": "0363adde98d3acd01e7c5c751a58f852defff5ca661e02a8935bc3a013cb9229"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/AnimeProgress.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 224,
+      "sha256": "717e01858c9c50237a28edf6a929d55054e84f0ab1e354ce12589086e3e28f28"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/AnimeRule.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 536,
+      "sha256": "55f5e8332f2ccf39e9a61dad01709594c7bf96a87732d3a773b74d895f79142a"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/AnimeSeries.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 350,
+      "sha256": "4d34fcaf47db7287b01372bb28dd451b22a0f27cc2684a814fe418601f1bc525"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Category.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 184,
+      "sha256": "0e4eeb07a99c19a401758860d6ad2c33d8e4b62300830d7926f4414f55a0a582"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Comment.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 338,
+      "sha256": "89cdb0f1cce18d373049d04a41c47f7f7aa2cc464c8c03d8cd75bce8a8818543"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Danmaku.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 320,
+      "sha256": "e7a99634905c45c3f86a9f6b3256dc0b119051f9519146d74ebb71914122aa3d"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/MediaSearchHit.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 187,
+      "sha256": "539a7f8f957c6dcb90b3359e26c0c34be8cc1b95166fc8e9decce4527d1afd31"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Music.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 332,
+      "sha256": "807bb93f2d05b0277363bda565ddbcdc511ad96e3cc86ff89dc176e02ea6b19a"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Playlist.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 372,
+      "sha256": "af89ee9dd681f13626423224d8a9ffc988d49429fb24e294938491a561b520a0"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/RetiredVideoFile.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 202,
+      "sha256": "fae7892ae9114028a7279c768041fee568d989f2eb37d195e75bede873e7eb28"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/User.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 389,
+      "sha256": "a297dd6dec87a68f1b525d63f5b4a05cf7fc0f9bd14c7924604ac137531e86a6"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/UserProfile.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 285,
+      "sha256": "81481fcbadb0ca82de680a0cc03becdc6d059ee1ae1667ed733ad5ba23ae3cb1"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/Video.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 630,
+      "sha256": "304cda8912790e34da97bc5ee4e716b485e8ef338bc01a193a331501ce5a4be5"
+    },
+    {
+      "path": "src/main/java/cn/yingku/entity/VideoFingerprintRow.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 255,
+      "sha256": "f4558fdb7a947c6623c87e2a8b3867b3f9c1cceb5434675b4308a7e5020c961c"
+    },
+    {
+      "path": "src/main/java/cn/yingku/exception/AppException.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 200,
+      "sha256": "6b07da337d6c07a3c30717d2a93a096b33123071cdd7e8c70dc77e48ea5d3080"
+    },
+    {
+      "path": "src/main/java/cn/yingku/exception/DuplicateVideoException.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 272,
+      "sha256": "3cd7322a37039cb5cfaa1583a45de23ebaf09df635c1fbe3e2890768fab19f7a"
+    },
+    {
+      "path": "src/main/java/cn/yingku/exception/ErrorHandler.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3703,
+      "sha256": "a75d7416d8dafcb61971f788f6dc16301d27c49f86b9ddbfdea6e7f91571338e"
+    },
+    {
+      "path": "src/main/java/cn/yingku/mapper/AnimeMapper.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2013,
+      "sha256": "b5b56677834a8d93d9b5e8485d5af392b1aecc9663bc4d81efc5bb8282765fa0"
+    },
+    {
+      "path": "src/main/java/cn/yingku/mapper/LibraryMapper.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4634,
+      "sha256": "13c296b8130c3c2453bf414ad840f2217dea37f765597bdaa14f9581135b62e9"
+    },
+    {
+      "path": "src/main/java/cn/yingku/music/MusicCollectionStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9589,
+      "sha256": "ee17dd867ebb18349de91096bf3a24a0c2257a1af0c545eb33429be0acde0457"
+    },
+    {
+      "path": "src/main/java/cn/yingku/music/MusicCollections.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4065,
+      "sha256": "6bf8a8d2b77a49c86c504e4bb17f0dc68a404eb40414873570b78d7e1a267265"
+    },
+    {
+      "path": "src/main/java/cn/yingku/music/MusicHistory.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3349,
+      "sha256": "ff12ff214830d074bf1c40fa41075ae94fb15463cc41b481e47b477e7685a9aa"
+    },
+    {
+      "path": "src/main/java/cn/yingku/music/MusicHistoryStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6747,
+      "sha256": "dac796f2f5af566e70a013dfb5c000fe22969b96c6de95be8bdf2848efdb0c92"
+    },
+    {
+      "path": "src/main/java/cn/yingku/personal/PersonalCheckpoint.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5087,
+      "sha256": "b0bb2e71454e339488546372cc29b5070842d15ec9c1ec15c217d755380f615a"
+    },
+    {
+      "path": "src/main/java/cn/yingku/personal/PersonalCheckpointStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4697,
+      "sha256": "642755a4b127ce575c721c3fe8e125a115e1744b0c8598f077fb91a92d1a94db"
+    },
+    {
+      "path": "src/main/java/cn/yingku/personal/PersonalJdbc.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3718,
+      "sha256": "191abfc745beeb5ea1b9bbfcc1cbb78c456a7d4762487b2503cb49082638a348"
+    },
+    {
+      "path": "src/main/java/cn/yingku/service/LibraryService.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3657,
+      "sha256": "ba359a778b445f63c0e1660d47191e9559021abdd5435cdbdf60a4a0fbe7fa07"
+    },
+    {
+      "path": "src/main/java/cn/yingku/service/impl/LibraryServiceImpl.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 27970,
+      "sha256": "eb291b225a6d9ff0f7fd14bc6437661f597861752c4ed31da069a80e6c379b9e"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/BoundedJsonBody.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2707,
+      "sha256": "75e3386109c7305154286ea9075d30e24174f24f2913e61139bddcefd43ea5a1"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/ByteRange.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 791,
+      "sha256": "6954dc50ee87163f53e343f32c6c23f678364d740a9ccc6e3d51b1f1872c166f"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/IntegrityReferences.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3508,
+      "sha256": "6bc76e7da787a4cb655f986ed5f9669dd092aaef45f4b8b1693a285e8f4cd1f6"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/LibraryIntegrity.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14261,
+      "sha256": "c49b098268c1fc561adb5b593c6575cd17aca1e906ae659054fdd83dfb1f3ffa"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/MediaStorage.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8999,
+      "sha256": "653b3346e41edda0e3163b7fbddff58fbfe1e97a3fc86de210bcd76200f83184"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/Passwords.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1121,
+      "sha256": "54c149a68f98e5b90b908f29f52371ace7557c7ded046f22914d42feaf947ab7"
+    },
+    {
+      "path": "src/main/java/cn/yingku/utils/RuntimeDiagnostics.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3277,
+      "sha256": "27c6cd279ff663a95e80cece68fd5f02c9615025bfb21c93f4b26cf8de480cfe"
+    },
+    {
+      "path": "src/main/java/cn/yingku/workspace/PersonalSearch.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2837,
+      "sha256": "9c3e4e3f1d5c18452989153229f674d0623f49ff62a9ef5045f22c2287ebc334"
+    },
+    {
+      "path": "src/main/java/cn/yingku/workspace/PersonalSearchStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5416,
+      "sha256": "414dd4118a99b09fcea760dc202bf4f8c4fe41a21da7b858aa7464299afe0216"
+    },
+    {
+      "path": "src/main/java/cn/yingku/workspace/VideoWorkspace.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7152,
+      "sha256": "da5122d0d3ab54afad4d651be7d5178027965c871fc90b0e8bab9f2e43c0035d"
+    },
+    {
+      "path": "src/main/java/cn/yingku/workspace/VideoWorkspaceStore.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15264,
+      "sha256": "2dfd56ea41e415d4cbe3898f6e3c06e1b7b5ed8772eef18d3ba418754783c176"
+    },
+    {
+      "path": "src/main/java/cn/yingku/workspace/WorkspaceTransfer.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4735,
+      "sha256": "bb00f07844954dfe5839a0cb2b1d3c083c5ef251fd3b54e44fa27744796f3065"
+    },
+    {
+      "path": "src/main/resources/application.properties",
+      "contentEncoding": "utf8-lf",
+      "bytes": 210,
+      "sha256": "82f03faea33b2651dae8b633077c5a949837c5ea54ee56ab88b92e5551d0d9ad"
+    },
+    {
+      "path": "src/main/resources/mapper/AnimeMapper.xml",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7005,
+      "sha256": "9d5dbb531395dfb22186c92b97f5ad3c7895f1d79bd256959d612aba38e38263"
+    },
+    {
+      "path": "src/main/resources/mapper/LibraryMapper.xml",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19583,
+      "sha256": "9c3bc7092c45facc03061be3b047ff7422f706028f2846ec7c28af06481317ef"
+    },
+    {
+      "path": "src/main/resources/metube-clean-template.flag",
+      "contentEncoding": "utf8-lf",
+      "bytes": 55,
+      "sha256": "d6abe2ec2fa08a3e699740ccaddcc5636c46ebc0b6dc0e841e82fdfc3b490400"
+    },
+    {
+      "path": "src/main/webapp/WEB-INF/.gitkeep",
+      "contentEncoding": "utf8-lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/main/webapp/static/css/afterstory.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4818,
+      "sha256": "6a5b6c314ddec883e9de9c0ca4892e84c9ded0ad264577f3bcde46bf49d30bb8"
+    },
+    {
+      "path": "src/main/webapp/static/css/animated-content.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1153,
+      "sha256": "0c881cc0f87900d80c3f481c8b88005d9fda4f783eed7d9b0e915bac13b11312"
+    },
+    {
+      "path": "src/main/webapp/static/css/animated-list.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1507,
+      "sha256": "b9a08734fbab941f7453a068dc249c5c59539fad9ec426555dd59780e79bda80"
+    },
+    {
+      "path": "src/main/webapp/static/css/anime-cinema-polish.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 28005,
+      "sha256": "7b29f21326c14bcdcaf0261637ea63918c3c9d3df4a28e4b850f5dbc203239af"
+    },
+    {
+      "path": "src/main/webapp/static/css/anime-watch-plan.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3779,
+      "sha256": "d10b53634986959e95d9463241541319b261c6a3319a1a85538976c62fb3df7b"
+    },
+    {
+      "path": "src/main/webapp/static/css/anime.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15820,
+      "sha256": "0406c8e2a6db8bd5b426e18e34be6282c6630bce6ac3129c31cab23ebb66c7e4"
+    },
+    {
+      "path": "src/main/webapp/static/css/app.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 22676,
+      "sha256": "9b95b6855d114e47e6c0a8e40594153e3573a6f285de83780578554abd7a4142"
+    },
+    {
+      "path": "src/main/webapp/static/css/artwork-pixels.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 969,
+      "sha256": "d30c7988b01719498a2680d3d5a520932eb355676e92d23d059b84047f2dbfc1"
+    },
+    {
+      "path": "src/main/webapp/static/css/ascii-text.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1394,
+      "sha256": "11eec8e6888fe7b355cd9d6c2b6e96634529e3d2fbff72dc27428f2301ee4419"
+    },
+    {
+      "path": "src/main/webapp/static/css/batch-import.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1702,
+      "sha256": "3eb565ab308414dda8f16db1f6ec56eecb311aa01dcfd52c06c3a35adec2fffd"
+    },
+    {
+      "path": "src/main/webapp/static/css/bell-toggle.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2995,
+      "sha256": "0a7c98e2f32565d8eff28c83f9354e55596f5841a36b2fc10ab315e71c8d9514"
+    },
+    {
+      "path": "src/main/webapp/static/css/bgm-volume.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3511,
+      "sha256": "f17e73ed2d54d24b8bbc581db8df4f2adfcd2a0c2ed07ca2b100086b7ddb0538"
+    },
+    {
+      "path": "src/main/webapp/static/css/boot.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4937,
+      "sha256": "10e9d34de75897f426a91024b12b3e144f97861cc977bf5f48c1947df5418b22"
+    },
+    {
+      "path": "src/main/webapp/static/css/bounce-cards.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3323,
+      "sha256": "5fe3ca715419ba47dddc034b633fc0a1d2161e09375e109a70957be07c59daf8"
+    },
+    {
+      "path": "src/main/webapp/static/css/browse-interactions.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2586,
+      "sha256": "bdf723b32d740cb58bae45dfd1b17644339f97090ac0a1d9a3bd51ca5d967825"
+    },
+    {
+      "path": "src/main/webapp/static/css/card-swap.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6227,
+      "sha256": "e6759ee53bf8e5b7b90afef367d9cc67b28c4b6adc2fe28cbc8a2f0f7fcb580d"
+    },
+    {
+      "path": "src/main/webapp/static/css/category-gallery.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4450,
+      "sha256": "9d8c65f76eb2e1d9f6e52cdfa654bead29e02f8aa805ad0374ba42b3beaa5cbc"
+    },
+    {
+      "path": "src/main/webapp/static/css/chroma-grid.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4071,
+      "sha256": "cda6bb3c4eb3ed92a1fb4977687bb92a84056b3625c5cc70c51a4bc15cc2016a"
+    },
+    {
+      "path": "src/main/webapp/static/css/circular-seal.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1295,
+      "sha256": "9d0b662ecb63689cc57c4ecca6f4cddb5e5cb09bd889ac7278ef995a8d06b880"
+    },
+    {
+      "path": "src/main/webapp/static/css/click-spark.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 365,
+      "sha256": "921b26879e5afd7a2bb7b2a6c5929c42cfeb04eda8098ce5449043f0d1107fd8"
+    },
+    {
+      "path": "src/main/webapp/static/css/cloud-music.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19895,
+      "sha256": "d66fac650ab2eb308a6a408d711a43a4b08cd3df515fa6d39cdc741b8989d007"
+    },
+    {
+      "path": "src/main/webapp/static/css/collection-tools.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9653,
+      "sha256": "b54f7bf7e2c694b40c03a9046bf78d590af9994f28ec7b1da15e98264ac2df6b"
+    },
+    {
+      "path": "src/main/webapp/static/css/controls.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8763,
+      "sha256": "468cd856e00deb758810c9f42e37cda6215fbaaf45ca42cc25e8f74353d06dc5"
+    },
+    {
+      "path": "src/main/webapp/static/css/count-roll.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 706,
+      "sha256": "157d9f0da8f4a5ba4a247fc6dc5f8c92e6bc479843e1e38e9841aec2a78fb771"
+    },
+    {
+      "path": "src/main/webapp/static/css/curved-input.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1483,
+      "sha256": "ed0d9fd4a91bd7e7a441be83d2f40dec1225ff26592048e7ad346d03cb2423fb"
+    },
+    {
+      "path": "src/main/webapp/static/css/cyber-ui.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20232,
+      "sha256": "52c6bfdb8488eff5bcc0d603c01b250c644f670069e09ae6fa2217016e1e92ea"
+    },
+    {
+      "path": "src/main/webapp/static/css/danmaku.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3886,
+      "sha256": "c7fd0a0372725242a3092381b6db91ca1705e323f3d4b37bf5167893566d82d1"
+    },
+    {
+      "path": "src/main/webapp/static/css/decrypt-text.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 712,
+      "sha256": "6947343fad5f81f3b2724d407a2d8390b4fa207ffda285ec52bf9651b3a619d0"
+    },
+    {
+      "path": "src/main/webapp/static/css/deepdive.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7946,
+      "sha256": "51c8cb4c5894942185e62ab4e99d8ba8c01c27359f1d2496a02ec20a08372f01"
+    },
+    {
+      "path": "src/main/webapp/static/css/depth-carousel.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16344,
+      "sha256": "e5fb41fff24fb6295e9af3c1d5e0a87bcf53c3f50f494b2f65e8773f796a7066"
+    },
+    {
+      "path": "src/main/webapp/static/css/echo-text.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2262,
+      "sha256": "770e339cd5bae4c4b9357a6456a2e11afcb2cf853ee9ec8b8dfa2d803c624e6e"
+    },
+    {
+      "path": "src/main/webapp/static/css/electric-border.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 667,
+      "sha256": "689bd44e46d5ef08b6d4298882ab64bba5895659700e54f4b461b6e186599d68"
+    },
+    {
+      "path": "src/main/webapp/static/css/ember.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1635,
+      "sha256": "0a88f55307c2936c7be0558f2d743ef93331b5b2f5853a03eb4d7e4dbca5f6d1"
+    },
+    {
+      "path": "src/main/webapp/static/css/entry-artwork.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1383,
+      "sha256": "22f1f6c4a2033880aff3cc9a49d940460c05ce5db73003b6095f9844fbc24c62"
+    },
+    {
+      "path": "src/main/webapp/static/css/entry-cinematic.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20011,
+      "sha256": "6f8f5285bdd68e8dedd0bb47187b6f377eaf4d376fc1a60df8b55752c4cf4d61"
+    },
+    {
+      "path": "src/main/webapp/static/css/experience.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 28529,
+      "sha256": "85d2fe3d7bebbb112caaf01f5f70466726b680b80e46876e247f53b3035242a9"
+    },
+    {
+      "path": "src/main/webapp/static/css/feedback.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3036,
+      "sha256": "9286716ea4eb331f8fac4d5b80bd2886e880b16cac527512330af60f56b2f062"
+    },
+    {
+      "path": "src/main/webapp/static/css/focus-rack.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2963,
+      "sha256": "2f1ece28f724b0f4447243b744f13af33a8686843f04209e6dcd3b44d31be202"
+    },
+    {
+      "path": "src/main/webapp/static/css/follow.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11309,
+      "sha256": "871e04d82c6455b3618457b0f45eb63ca24753eb1829eeb2941db76204fb6089"
+    },
+    {
+      "path": "src/main/webapp/static/css/fx-surfaces.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5378,
+      "sha256": "d159e48362ff564a6f6845e56f01ced844587dd1a36a66863b77f38a553a9527"
+    },
+    {
+      "path": "src/main/webapp/static/css/gemini.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6597,
+      "sha256": "78ad7c08f7c69a21d046c70eb317582f92ad4902024ce3f89f7d02accdeb2f4a"
+    },
+    {
+      "path": "src/main/webapp/static/css/geo.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3261,
+      "sha256": "5430bd66f09914240c2d794359a3c40846c5ba4b156c2289b46b89fe09e9ebb3"
+    },
+    {
+      "path": "src/main/webapp/static/css/glare-hover.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1224,
+      "sha256": "9e00d81cdf5a362a837e46e167755b5edaaab97ccd4efe08d228508535aab210"
+    },
+    {
+      "path": "src/main/webapp/static/css/glass-icons.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4922,
+      "sha256": "4aec16df8f316950607a6afd217d69f9e3530bc399f2df58a86cfc841ffba70a"
+    },
+    {
+      "path": "src/main/webapp/static/css/glass-motion.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16185,
+      "sha256": "89e9fea8423619f6c614298fce40a43ce0faed3dd9bd416f019fab5c8124f9a1"
+    },
+    {
+      "path": "src/main/webapp/static/css/glass-shell.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 43112,
+      "sha256": "56b3b5b381f290fa04b9aec3a9937c6c3b337a1ab2eac8e4cf16a99cd8273981"
+    },
+    {
+      "path": "src/main/webapp/static/css/glide-select.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7438,
+      "sha256": "838477e0770c66f2665218dd6b6516c58611addb47a27de86912b3fe59cf52df"
+    },
+    {
+      "path": "src/main/webapp/static/css/gradual-blur.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1672,
+      "sha256": "cbbafff323f8c747dd3ab3da43e493795b6b8917a015b824e06444a02c11f9df"
+    },
+    {
+      "path": "src/main/webapp/static/css/halftone-reveal.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3964,
+      "sha256": "31f5bbe581a658abe9090dfa99fb8f48c9e8fdc5790d653e4c184c1b443a9aa6"
+    },
+    {
+      "path": "src/main/webapp/static/css/hero-pixels.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 896,
+      "sha256": "770cac1d03398a634fbe0862bb616ad27d9cc2f42973c79030c1b41a3d4793dc"
+    },
+    {
+      "path": "src/main/webapp/static/css/hold-confirm.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1930,
+      "sha256": "52d5a574ec2ac37f3edd96531d0dbc62a2a608dcd758eac49e9c140274359f1a"
+    },
+    {
+      "path": "src/main/webapp/static/css/holo-card.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5158,
+      "sha256": "179a8f1472589bc79da4d900711b743c472e15e977629c5623092fa9fd0e7d69"
+    },
+    {
+      "path": "src/main/webapp/static/css/home-cinematic.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14113,
+      "sha256": "be32653f6ad57630a05c248e6bf2c7bc04d39280ce42cb5d32ee7b6dd5120f3d"
+    },
+    {
+      "path": "src/main/webapp/static/css/home-interaction.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3269,
+      "sha256": "1b1a8d2c1ffeaac4c4636706a71512dd02c66dda62684fb96b537cf61d86e026"
+    },
+    {
+      "path": "src/main/webapp/static/css/home-poster.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11393,
+      "sha256": "5d6c178d19d41abbfcc2589484a9afd9d1dcd835871df02ce2c8e167d1329571"
+    },
+    {
+      "path": "src/main/webapp/static/css/home-rays.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2632,
+      "sha256": "e8df9406924992b69f2b0346903d612bdeb141b294079a22ea61bbce5edaa00a"
+    },
+    {
+      "path": "src/main/webapp/static/css/hover-preview.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1247,
+      "sha256": "276d1faf882a45f7581d85cfd910e618c6b20c525c4daa225ecc49e5cc3f1791"
+    },
+    {
+      "path": "src/main/webapp/static/css/image-trail.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 769,
+      "sha256": "d1be3332e0c934fbffc83a32e45693c4b1d9effd3613f79aefa8907edc0cf1eb"
+    },
+    {
+      "path": "src/main/webapp/static/css/jelly-radio.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2643,
+      "sha256": "c53dbb1efbd069d5093fd9e7a3804bc3d68489e1736fa30757d4e6cc33ff897a"
+    },
+    {
+      "path": "src/main/webapp/static/css/lanyard.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 462,
+      "sha256": "005cc2256c6c7d8288b44a4aac3ef0bf3efd2e17ee20a4facf515d50088caf9a"
+    },
+    {
+      "path": "src/main/webapp/static/css/lattice-loader.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2694,
+      "sha256": "cae82b19c3f92e9917b91f3ef4275d957bd27b0a143436397a7f4d7ba9f74f7e"
+    },
+    {
+      "path": "src/main/webapp/static/css/library-maintenance.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1396,
+      "sha256": "74fa8cb6073504fdeba3b56c568b80ba4afa11c6bab47395d7d9eafa0a7b0b13"
+    },
+    {
+      "path": "src/main/webapp/static/css/line-sidebar.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1884,
+      "sha256": "9d46d51db76e661920c46eef48eb49e0046ad79638e986055ce279aa72d0ebf3"
+    },
+    {
+      "path": "src/main/webapp/static/css/liquid-glass.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 24428,
+      "sha256": "d07c99fa5c4ddd02f29e5f2a9bd27739d2331bf7e018615c824cb2b64f63b52d"
+    },
+    {
+      "path": "src/main/webapp/static/css/local-lyrics.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 924,
+      "sha256": "67e522f42190ef0dafad7fb96c877636f6c127e55190107f7685a3caeb47d4fb"
+    },
+    {
+      "path": "src/main/webapp/static/css/logo-loop.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1926,
+      "sha256": "79b2aab6cc4b0622ecc7033afc6a7a274ea2476ef1918fc34c06d5d442da2954"
+    },
+    {
+      "path": "src/main/webapp/static/css/magic-bento.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1907,
+      "sha256": "f15ba4bad51672dd2a59c118b8b86a7b4c3136a7fd851ce31150db03fce3558f"
+    },
+    {
+      "path": "src/main/webapp/static/css/magnet.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 586,
+      "sha256": "37a494e57a47909650ac4370d34a6c68c15a4a8b5ed3c824ebc2cccdcc438ae7"
+    },
+    {
+      "path": "src/main/webapp/static/css/masked-heading.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1875,
+      "sha256": "11758620daf8324bbeb1289b1f5c24f1dfa47f282b2d4e6e98ca43d6cea08191"
+    },
+    {
+      "path": "src/main/webapp/static/css/media-catalog.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5461,
+      "sha256": "934d3521bf0c98b46ebc6a698f677f678fb62cd711cd713ec227b0db4a5d7d14"
+    },
+    {
+      "path": "src/main/webapp/static/css/media-search.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3235,
+      "sha256": "61746c54ed29e8883d7588a50975b4fa01c6492e86ca0b5289894b8a2256864e"
+    },
+    {
+      "path": "src/main/webapp/static/css/motion-prefs.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3126,
+      "sha256": "39c826622b842632cee421aaeee9ed99056d173b18127902b6cb485022159484"
+    },
+    {
+      "path": "src/main/webapp/static/css/motion.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14183,
+      "sha256": "a2c2b407c87c108a9a1a261be4bd6e4341f0dac2b7365b6699954b3aa8d16293"
+    },
+    {
+      "path": "src/main/webapp/static/css/music-collections.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2192,
+      "sha256": "0e50cddc0d1df04be305dde96be7425a0eb7376d8101f373beb02f8bc9c9ce57"
+    },
+    {
+      "path": "src/main/webapp/static/css/music-history.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1600,
+      "sha256": "0546b9bdbb807ce1469afd75399a64147c7cb88802ccd6535defa018c83c1a11"
+    },
+    {
+      "path": "src/main/webapp/static/css/official-glass-bar.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2098,
+      "sha256": "eb0af63e8d58d275703f284e8a509502a4581d68b9bf6195baf4a18d41256a42"
+    },
+    {
+      "path": "src/main/webapp/static/css/online-music.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14452,
+      "sha256": "89a4800f6d93b90a80cabf6fdea33eba36aa99f7f134d96424d8dd114758a497"
+    },
+    {
+      "path": "src/main/webapp/static/css/orb.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 535,
+      "sha256": "20edc54025812acfb56a3becb2396d6e563acf68710df628b126b9affbe0ee6a"
+    },
+    {
+      "path": "src/main/webapp/static/css/overdrive.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5665,
+      "sha256": "c86318d6e619d2ec61472b82db6c6f4a668a59ba496dccc4142684d78807a8c5"
+    },
+    {
+      "path": "src/main/webapp/static/css/personal-checkpoints.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2367,
+      "sha256": "430e68c114149f23de7903664eea9969dd7ab7ff7f09f58ee4cdcc4adefd5fce"
+    },
+    {
+      "path": "src/main/webapp/static/css/pill-nav.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2320,
+      "sha256": "8349b2815915fe75f04311048a433332dcc460aea4c63b8140ecd454e44044d3"
+    },
+    {
+      "path": "src/main/webapp/static/css/pixel-card.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2337,
+      "sha256": "adaca1092b89998b85556c40de27072e440faf19292737a80a85b444542a32e9"
+    },
+    {
+      "path": "src/main/webapp/static/css/player-ambient.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1668,
+      "sha256": "97488b6854233fb06be1427b11fceb044865db1dc22ab7feb348aeee45c3553f"
+    },
+    {
+      "path": "src/main/webapp/static/css/playlist-drag.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2154,
+      "sha256": "34e73da2a17c1f78fde3282a304c116b2bc4841f17e4af07c2956ce3c71d5450"
+    },
+    {
+      "path": "src/main/webapp/static/css/playlist-folders.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3036,
+      "sha256": "bc645546240dd816535a54611325fb1c0d99149ef15ea91b026acf43ef70ea19"
+    },
+    {
+      "path": "src/main/webapp/static/css/playlists.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6949,
+      "sha256": "725496f09ca2077866c05afe3004c309ccfeefdc4765d70778cedfad5e1cb144"
+    },
+    {
+      "path": "src/main/webapp/static/css/profile-lanyard.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7809,
+      "sha256": "10e7744cc553b991ada7d7d4be5ad7377b09ff2c11d6b6b09a0dbfa37e3c12e6"
+    },
+    {
+      "path": "src/main/webapp/static/css/pulse-heart.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1476,
+      "sha256": "39a2e9b72af4125c6b26f74d611e6eb9cbbf6ae84583173697e129e0c00bcf94"
+    },
+    {
+      "path": "src/main/webapp/static/css/radar.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3578,
+      "sha256": "b644fba81f5aaba1b7ca51377373cb87ab8e86ab3e1dd0bbec0ff4404168c67f"
+    },
+    {
+      "path": "src/main/webapp/static/css/release-layout.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3282,
+      "sha256": "e7d8edff4f77497a8535fac37eb0b0779ab26128e579d98d5432fa0878ac2248"
+    },
+    {
+      "path": "src/main/webapp/static/css/rolling-gallery.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5995,
+      "sha256": "c9507bcaf9207fa42e0d361dcadb8fcd980060c393a76d375ac372fdcb778010"
+    },
+    {
+      "path": "src/main/webapp/static/css/rotating-text.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 415,
+      "sha256": "7dd28ea43252508bac2a964d7d2c68de2ba20710a58f8991378de46708394759"
+    },
+    {
+      "path": "src/main/webapp/static/css/rubber-segment.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2312,
+      "sha256": "ba75aea2810802b02594d66c4a5fc6e8c0ace99eb3497c235b1280be841cf21c"
+    },
+    {
+      "path": "src/main/webapp/static/css/scifi.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16933,
+      "sha256": "937869fcf5d39500949b0a5227a3a4c111ece7e4813d477c0c9afac5e5241928"
+    },
+    {
+      "path": "src/main/webapp/static/css/screening-reel.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4229,
+      "sha256": "e1915cf9a91b45a23d376a79b76a7449d2c477c049ea25522706f00979b1d026"
+    },
+    {
+      "path": "src/main/webapp/static/css/screening-room.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 25373,
+      "sha256": "383e2c6cc6d0596c89510056e4c67b0f00a7f01e1efb97565156d170b1bbe1e8"
+    },
+    {
+      "path": "src/main/webapp/static/css/screening-stars.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 420,
+      "sha256": "bce1f8663d0f43c90aa7f3464a98b606d2f8dd8bd7e10a6d0d3579542ef394a5"
+    },
+    {
+      "path": "src/main/webapp/static/css/screening-theater.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6749,
+      "sha256": "d929b2938084916a98c2994164bc33fc247ecf1a29d54097b8098cb6b5c3c55b"
+    },
+    {
+      "path": "src/main/webapp/static/css/scroll-reveal.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 901,
+      "sha256": "13ab05f8582d5912d472b05d48e737396b96bb0e5c504849f80a45ec524c9ebc"
+    },
+    {
+      "path": "src/main/webapp/static/css/scroll-velocity.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2406,
+      "sha256": "58e92b4341dc1fa75fc8a82e7b84e6f06a3cd2285b783b2cf2205251a434c831"
+    },
+    {
+      "path": "src/main/webapp/static/css/segment-player.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3210,
+      "sha256": "64546b0700d2be9bd830d033ef73ccf42299ca11def885cf0f163741fa289d92"
+    },
+    {
+      "path": "src/main/webapp/static/css/shell.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6844,
+      "sha256": "b1782026912ab4ffb573322732aca5a159d5fdbd4b374986ccdc70abe1766c77"
+    },
+    {
+      "path": "src/main/webapp/static/css/shiny-title.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1892,
+      "sha256": "b89979df7b29078fe643d48651f92aff207641b69343a324a5bd3c46ac5b0c83"
+    },
+    {
+      "path": "src/main/webapp/static/css/shredder.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2970,
+      "sha256": "8811c6a8947c64ec09fcb55e4c8860a586acf1b55369891cc2da7b8e91f66e2e"
+    },
+    {
+      "path": "src/main/webapp/static/css/social.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3215,
+      "sha256": "3d5dfe79a6fffe5f7ca88d0da25a504449f2265ea084813080519d8d6a89df44"
+    },
+    {
+      "path": "src/main/webapp/static/css/specular-button.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 597,
+      "sha256": "7fc20695d45392fed33aba1ee09f2616de2fa0440d1fe40e2fed6a403177fd88"
+    },
+    {
+      "path": "src/main/webapp/static/css/split-flap.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4662,
+      "sha256": "b52232d88a3aaf2c07abf6b0126bb572bc3f4eeb2f5c2759a6b33961952a5932"
+    },
+    {
+      "path": "src/main/webapp/static/css/spotlight-card.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1213,
+      "sha256": "dc392adcd096fd4d60f1053474ccede1d0fcdea8bafdc24a8b1f597c291c2135"
+    },
+    {
+      "path": "src/main/webapp/static/css/squish-switch.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2402,
+      "sha256": "c7be00d69a3ce9da6cbf70f712a26521bf096f03a000548b68e6cbfdec8b670c"
+    },
+    {
+      "path": "src/main/webapp/static/css/stagger-menu.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2005,
+      "sha256": "dd7863b8eaf94db164e33bbf15cd70be73038163e099148d850fd54668dcaa1e"
+    },
+    {
+      "path": "src/main/webapp/static/css/stepper.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6131,
+      "sha256": "b82a1f07cdb756d947ca1f9fe8d249a115ebd1cb174ebc19cac4435fb5af6cb7"
+    },
+    {
+      "path": "src/main/webapp/static/css/subtitle-workbench.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3163,
+      "sha256": "70e47e7812adffd43f626339fb825a2e4a4cb889c704bea7260bc8c668ca3830"
+    },
+    {
+      "path": "src/main/webapp/static/css/target-cursor.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1980,
+      "sha256": "b6b91fa91176907e187dec84406bc9cefc6e78ab6d88225a6274477460c59bdc"
+    },
+    {
+      "path": "src/main/webapp/static/css/text-pressure.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 793,
+      "sha256": "315a072ff9dbc31649c8e504453cd82864d263728eb749830c1a5401b85b6df5"
+    },
+    {
+      "path": "src/main/webapp/static/css/tilted-card.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1858,
+      "sha256": "39c0de548e860e69b0844a7619c6ab9115b67df9083b2105e23d03aee0ce85a7"
+    },
+    {
+      "path": "src/main/webapp/static/css/tokens.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1247,
+      "sha256": "7565db0e7d7571fc95601b2d3b18115eb0dfddbfd459eab4b011f97f917fd2c7"
+    },
+    {
+      "path": "src/main/webapp/static/css/typography.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 218032,
+      "sha256": "c174d60b222d526a0129bc0cd0cdd187026190eba7c9fac6bf7631847ccd1cfb"
+    },
+    {
+      "path": "src/main/webapp/static/css/video-interactions.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9872,
+      "sha256": "430f6368cb22ce8f689aefd21328453887375ce76cbbc47ac5dd9ab6697cb7e1"
+    },
+    {
+      "path": "src/main/webapp/static/css/video-workspace.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3633,
+      "sha256": "761b48b43c2b59abe492f90329999a9215e1aa5d4b71e88fe2c93ae2f78d6741"
+    },
+    {
+      "path": "src/main/webapp/static/css/warm-glass.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 82778,
+      "sha256": "4dbd48330b9f7dd61979304b58d55a78d22e20a3ab8359182cac98c4e3f7adaa"
+    },
+    {
+      "path": "src/main/webapp/static/css/warm-tooltip.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5436,
+      "sha256": "360ac98c6cfc8ce9165853f061b5d6df1a1f8897aa857e911d2fc2271df9ecd7"
+    },
+    {
+      "path": "src/main/webapp/static/css/watch-notes.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4581,
+      "sha256": "91ba3110f3a102ef6508d6f07ebf550f91cac3a338b77ec1dba452d6721f3b31"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/OFL.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-000.woff2",
+      "contentEncoding": "binary",
+      "bytes": 1640,
+      "sha256": "62213be8a78b42f1e29d1452d91e2f8b3e745572a9dd98d3941e39fa00b37d76"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-001.woff2",
+      "contentEncoding": "binary",
+      "bytes": 8872,
+      "sha256": "e17cfd15fb96909d64095015f958207063a0c07191da3512df7d560a781aebdf"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-002.woff2",
+      "contentEncoding": "binary",
+      "bytes": 6836,
+      "sha256": "0a557721b1f8b36d3f3f84442689a71ca4a744300abcb46a1953f51bfc663b66"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-003.woff2",
+      "contentEncoding": "binary",
+      "bytes": 5888,
+      "sha256": "c89b9cc0bc6262bd4f8d8494b6961601f3aefa829d08c2e3635f4d501d3a47c2"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-004.woff2",
+      "contentEncoding": "binary",
+      "bytes": 11624,
+      "sha256": "db5ff4db83e580426280e9337a58dc57d3a83784a1b03ad80914651594441d52"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/jetbrains-mono/jetbrains-mono-005.woff2",
+      "contentEncoding": "binary",
+      "bytes": 31432,
+      "sha256": "83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/OFL.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4388,
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-000.woff2",
+      "contentEncoding": "binary",
+      "bytes": 3764,
+      "sha256": "29634170d5eb07f460a9eb1b2d0ef126ad0b5ef705e4c25191fd5794dc930d4d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-001.woff2",
+      "contentEncoding": "binary",
+      "bytes": 20044,
+      "sha256": "08f7b17fb6a88382277dfa1b6969f1f0b73a1f87819713849bb9e1ff6017088e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-002.woff2",
+      "contentEncoding": "binary",
+      "bytes": 11388,
+      "sha256": "675ff09731b49aeff9031c6d8edb3d54766aec64e4c6c699be5766729e4dad98"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-003.woff2",
+      "contentEncoding": "binary",
+      "bytes": 11276,
+      "sha256": "0c5afc8752b151a444ccb3b21d740cc8e429347ea52bd4cf9d22b73937624bbf"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-004.woff2",
+      "contentEncoding": "binary",
+      "bytes": 65220,
+      "sha256": "b15b23e18f7b765bd08d12d13210c0af8d32bee34712bc3152d0b386d043ec04"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-005.woff2",
+      "contentEncoding": "binary",
+      "bytes": 56700,
+      "sha256": "a8f6664d83439cd5d329e9b35a54fb4d9d3786e80d3eaebbaeac24e3acf950fc"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-006.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62552,
+      "sha256": "fc59757db66129052cd8e4248045f92f8273b37f719be2a058a55859de190a0e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-007.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58224,
+      "sha256": "074e6162a8ba4f9cf25881da25ce522bb949c1e2516142746daf85471bc48a9c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-008.woff2",
+      "contentEncoding": "binary",
+      "bytes": 50744,
+      "sha256": "68074245ba1ea9745cad9cf3780b69c9def3568891296e44d60e070e45df7b7a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-009.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47324,
+      "sha256": "4e0dafaa26d924f5612a138a34a817aa06b8f72bad9798fe64d221fb13001d31"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-010.woff2",
+      "contentEncoding": "binary",
+      "bytes": 50016,
+      "sha256": "31bb7facf7a62ee189026f7ff725b9c4639c712762036394c2996db140549746"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-011.woff2",
+      "contentEncoding": "binary",
+      "bytes": 53848,
+      "sha256": "67d137f738bc8294a0365f60661e31b33a6e534d56d7e5ed6982d5e6ffa5663c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-012.woff2",
+      "contentEncoding": "binary",
+      "bytes": 54416,
+      "sha256": "12acd771479c93c76f064a81447266c349d6a33d2f1893d5413c6303b1156fef"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-013.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47084,
+      "sha256": "def5793483c7abc922de654bc16262646c9ae263819e663990b52fd56a3d5d69"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-014.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52368,
+      "sha256": "2d884d1cfd97c6f72518a2d690573e4130b0b707423f25963d7cc975388adf3e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-015.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47332,
+      "sha256": "02fd273486d8e0c876b3b5d2c3c131b9ce85058196ee3ed77c7d38a7a10e139c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-016.woff2",
+      "contentEncoding": "binary",
+      "bytes": 46748,
+      "sha256": "13a18e443a4bf6557e252a63061914ce19c4be018c9b16eaf5c75842ee88baf5"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-017.woff2",
+      "contentEncoding": "binary",
+      "bytes": 50464,
+      "sha256": "68413e3f3e5b912efd25702281aae9acb37c9920bb7bb941404506ab520add49"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-018.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41692,
+      "sha256": "21b841e271833161fe5f70a2052399e79faac029667abdcdffe81f260f2ce6b5"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-019.woff2",
+      "contentEncoding": "binary",
+      "bytes": 53356,
+      "sha256": "bcbdf5fd7899c7ed192a0c89de9c6c92477be74b8c2343e74914359bfd32a10f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-020.woff2",
+      "contentEncoding": "binary",
+      "bytes": 54424,
+      "sha256": "ca375e4a6ecc230333656ad11081b26e6b8f3240f4160e22f75150d4fdddcc9f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-021.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51616,
+      "sha256": "e73a947fa1fb1a7385e9d654fa0fe7dd8a2241e9b73282f67941c650c94de326"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-022.woff2",
+      "contentEncoding": "binary",
+      "bytes": 46432,
+      "sha256": "2f186187cfd9a546d199aac41fbaed1241a47a7d5aad1804f98127506af80340"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-023.woff2",
+      "contentEncoding": "binary",
+      "bytes": 36284,
+      "sha256": "7e2a21f95e969165ff32e2fdab8422b489d2c7b0f899f69bfc83d71872cde2af"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-024.woff2",
+      "contentEncoding": "binary",
+      "bytes": 45432,
+      "sha256": "c53279f786dde3590baf0343d080fad8c7bd976e9dccecd2adea893cfad2f99a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-025.woff2",
+      "contentEncoding": "binary",
+      "bytes": 46488,
+      "sha256": "a98ffa0839e353eb7e768084e27892596616f6a3d8bb65c94202898bccb1fd68"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-026.woff2",
+      "contentEncoding": "binary",
+      "bytes": 54096,
+      "sha256": "aa1a541dfacfcad0c66fb7f9dd4f9c12ce729d98311336c634702d066aabbbc2"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-027.woff2",
+      "contentEncoding": "binary",
+      "bytes": 67436,
+      "sha256": "ea12aaa5635e53eaf7429500be57e9e8a6030e0906f985426412a1303761f77f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-028.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57520,
+      "sha256": "d4a75aa10eb4487dcd94ff2009ef0f185d35f0e3264fa87532887c5c1517c816"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-029.woff2",
+      "contentEncoding": "binary",
+      "bytes": 55972,
+      "sha256": "d5c48bd3b5502918adf253c96909f27be4eda7653fc0254a6564557b516cb2e1"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-030.woff2",
+      "contentEncoding": "binary",
+      "bytes": 50616,
+      "sha256": "c4f53f8b05fa6350ac20f8a12b550f9634ed31b084dc50b1263f2080e392b9f7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-031.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52768,
+      "sha256": "2418a76f14f6299b160af41cd283ed529b0030e2448b2ec11895ea5009561e25"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-032.woff2",
+      "contentEncoding": "binary",
+      "bytes": 45724,
+      "sha256": "050cbf869048801588356d05f1145c601ddb9063a9e9fd241bbd0997a5ca263f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-033.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41476,
+      "sha256": "48810df68807cb9a06052daa52495183575373dc1f3294cce7739a6f37ff25cf"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-034.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51772,
+      "sha256": "bf40713c12d0ae841b4cbe9d487724e4ee780fdb84844a96ba8ebae6b79a3191"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-035.woff2",
+      "contentEncoding": "binary",
+      "bytes": 43284,
+      "sha256": "13b6821eb6534f1ac72a4bab506de7012bec7fe0b9bb0a73733d5c798dd45e29"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-036.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51816,
+      "sha256": "db60ee4c755151c036004e39bde39fa9676c6a9d1753d9842ae1a7b2e5899b83"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-037.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47948,
+      "sha256": "70105493871b782981352a0cf696487afc098a69a4708d87a7931607fe15a128"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-038.woff2",
+      "contentEncoding": "binary",
+      "bytes": 53332,
+      "sha256": "cc5fe9a6dedd91e7b95482713b12c84d99a04f90d5124e50db3efa9f2450923f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-039.woff2",
+      "contentEncoding": "binary",
+      "bytes": 55348,
+      "sha256": "3a4bddf6442271be898390e29e344183f5f10a97eefa04595c9537f535f34927"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-040.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57468,
+      "sha256": "b4a952b513ca0e1b594a856e5398d1e40d69b0bf220825210955fde747faa8d0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-041.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47504,
+      "sha256": "0557109d55c77ff9c9b5c9732d732c5328bd0b61038cffe611d9d62b26ded420"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-042.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41300,
+      "sha256": "105d09095364787b4eef08ecd4faa975d66ad3ce2be43bb968dd37b9285e6667"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-043.woff2",
+      "contentEncoding": "binary",
+      "bytes": 45096,
+      "sha256": "21c21d2375925f742573edc50e3bca85a63350bf1d5d566d2d762f8ce2b259d9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-044.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58956,
+      "sha256": "d532c89a0da063c68ce871a7f85fa75448efc3089335e012f107d80618512fd4"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-045.woff2",
+      "contentEncoding": "binary",
+      "bytes": 49052,
+      "sha256": "0897654d316342cdf37bb3d16fcf1a51fdcc38fcf1fb39880b5d3f17e87bf7de"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-046.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41408,
+      "sha256": "d490960a491521936b84a4be078a9570444960a2dc73c584b802d2c9c8fba1c1"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-047.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41392,
+      "sha256": "086958b9f441a2ba9fca76e9ac4924bc4acb60559bd5620d348c707ff154ee83"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-048.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52620,
+      "sha256": "50c8a455f282618211dacd6a0a30c1dee510d6d46eea9be79937b24e69cb0353"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-049.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52464,
+      "sha256": "54fc8c9eca1c929480b2c090907dfd9d42875cec49989b0737af2b6a60097f29"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-050.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41380,
+      "sha256": "3ed406ceb43b6f73a6a42ad9e8b2a9aab96fd6603bab5b73a908ca53f0d354a8"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-051.woff2",
+      "contentEncoding": "binary",
+      "bytes": 55520,
+      "sha256": "c7d1f5b0f95f358dee4cf9e76eda5c0465eb9d0f4e21a13ef39d0cf8761e5b9d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-052.woff2",
+      "contentEncoding": "binary",
+      "bytes": 42080,
+      "sha256": "8474823a5264bfdee208fd16e2e5f3fe689e8eb18941446678426dc5f1264d19"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-053.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47768,
+      "sha256": "734da1dcc260ca6cc29c9e42078125ae8e4583fbc1f7cc76d82572a73767f04d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-054.woff2",
+      "contentEncoding": "binary",
+      "bytes": 46916,
+      "sha256": "71d3da5b2d0e05b8899e271aaa49982fa73a589168be26a8350ff6f79f20bfd7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-055.woff2",
+      "contentEncoding": "binary",
+      "bytes": 39096,
+      "sha256": "92f8b99dc1a79089d18b1684447e31ef62abf48de736555cf5840b781aeb9d56"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-056.woff2",
+      "contentEncoding": "binary",
+      "bytes": 56260,
+      "sha256": "5c8faf77fe0277b9e59904396fdf3fe24088bcb2decfc5729895b279c53754f6"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-057.woff2",
+      "contentEncoding": "binary",
+      "bytes": 43824,
+      "sha256": "216c1c94ee016db46f8d1dc5c51f402215dbf9013fbf9f60f3db3901f9a3b035"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-058.woff2",
+      "contentEncoding": "binary",
+      "bytes": 48240,
+      "sha256": "8a31272bf31f9340747866ad1a59ff6073bf92fe802e2ba5a531f6a8aac2a42b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-059.woff2",
+      "contentEncoding": "binary",
+      "bytes": 36664,
+      "sha256": "bc249f82f40ec61d6ec096c748603fdb4e946adaf659392b06c6810169e81513"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-060.woff2",
+      "contentEncoding": "binary",
+      "bytes": 48916,
+      "sha256": "26210c38ccee9b53194481bed1dfc1aa4f74810d5672b2e7ed6a2e44b169835d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-061.woff2",
+      "contentEncoding": "binary",
+      "bytes": 41064,
+      "sha256": "db79df334235f3d72cc0a7e625bfee1c3d6a76104af15e0814c4926ceee6188e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-062.woff2",
+      "contentEncoding": "binary",
+      "bytes": 32448,
+      "sha256": "c9ce6e0654379a2dd291a6f29323ff2d7f06156389ffb3e4d087a9d211887a6b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-063.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47504,
+      "sha256": "9958d614924fa54de4f661febd02c1de787ef640d58970e4d928e1ecd7c17990"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-064.woff2",
+      "contentEncoding": "binary",
+      "bytes": 46008,
+      "sha256": "2129264ef35c203e3a2c2bc16abc437c110c57006d108ff107ad775dc7ea1e39"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-065.woff2",
+      "contentEncoding": "binary",
+      "bytes": 43356,
+      "sha256": "24a037cbb07cb4de1f92993a9ceda16ba4483f1d63f6f529ea26ae44f01243fd"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-066.woff2",
+      "contentEncoding": "binary",
+      "bytes": 32516,
+      "sha256": "e1b9b9aee81a74fc4ec19e1709c64a0042d9d898a2f00f6c3b2012564b6a4783"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-067.woff2",
+      "contentEncoding": "binary",
+      "bytes": 26768,
+      "sha256": "cce97c39b9304c87e55ed84d511d479afd3343b91c04b3ac7bdc5beb9ecf709d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-068.woff2",
+      "contentEncoding": "binary",
+      "bytes": 33428,
+      "sha256": "55fd1a42ab8ace744691b59c535499ad22b22c7c98b1d69a22fe101a2cd9b0e9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-069.woff2",
+      "contentEncoding": "binary",
+      "bytes": 7956,
+      "sha256": "40292a14f8f52accb05252b7ec7c68e00f35781d2a726223bec1685eee6312b5"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-070.woff2",
+      "contentEncoding": "binary",
+      "bytes": 7228,
+      "sha256": "008f38db74bc1c346ba8f4d6065dd41d0fe33a4ed2f9909cb880b81c5a3f9334"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-071.woff2",
+      "contentEncoding": "binary",
+      "bytes": 10792,
+      "sha256": "74a75243aa93eb61367a28d217ce82b76c6cf9e86d0f23fd96708bfd91b68f46"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-072.woff2",
+      "contentEncoding": "binary",
+      "bytes": 9224,
+      "sha256": "80d51f95afbebcbed0cc53985fbce43eec3a37c8ec88b08d316c56a32aa77843"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-073.woff2",
+      "contentEncoding": "binary",
+      "bytes": 8616,
+      "sha256": "7bf857d9d1285675fe572e64f968ae1f3213da7654ffd335633fb5b39493c057"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-074.woff2",
+      "contentEncoding": "binary",
+      "bytes": 2072,
+      "sha256": "7671f7b32d4c5c11ba72df9e6b9a18a6441f863aade2623ac0562ebd34b82bc7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-075.woff2",
+      "contentEncoding": "binary",
+      "bytes": 3412,
+      "sha256": "94e55b60e87bfb909709592144002c0b10a4214612ea512b38bb719c9ef45c49"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-076.woff2",
+      "contentEncoding": "binary",
+      "bytes": 9696,
+      "sha256": "6b2d1065f737c83608088c2e241c605683d94c6160121ca976496507ebc6cc94"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-077.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64376,
+      "sha256": "2c5ddf9cdfad73afb5235e06bc8ed3b5c627849200d673978148700c78f84160"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-078.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58028,
+      "sha256": "a33308bf652e64ac2884bfe830996e933322b939b915bb823fd47383580664ad"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-079.woff2",
+      "contentEncoding": "binary",
+      "bytes": 60516,
+      "sha256": "4ea85e144cb385ce086b21b307730d3fdb70a587aaf350b12d0c4c2f13e66d27"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-080.woff2",
+      "contentEncoding": "binary",
+      "bytes": 63732,
+      "sha256": "1bfdb1f001006c62434577b60064c3ec0562e4a68191acbc7feeba4b303bf095"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-081.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61404,
+      "sha256": "1e716b78655e396075808be52a9e749df1b6b5d17bd0ccedc6dcb89586903737"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-082.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61612,
+      "sha256": "ade910a27a4bd65baed59a8a86a3a6a80f6083daa7123bb9ff32da15e56fda9d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-083.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62444,
+      "sha256": "d31c838eb0e43043109bd6ddc23c295c340fc50f9a2f2381076ae8c0fa7f980b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-084.woff2",
+      "contentEncoding": "binary",
+      "bytes": 60828,
+      "sha256": "d8d9b5fd2b266fdf3f6855444e7769e54f39806e48994e7fe5e0c4ace9553c81"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-085.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64340,
+      "sha256": "12fcc1175cb6370acb056743f4fea7fdde85b6376ada2f15dfbab59f02b45988"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-086.woff2",
+      "contentEncoding": "binary",
+      "bytes": 60208,
+      "sha256": "85ebc9985c665dd55346ebc78b93f8d8ef6ff972d78afc288b75d697a242d780"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-087.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61188,
+      "sha256": "51785f4a4d2a011d877052cab1bc4c36cabcc4e186ed0176214061c174b7f024"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-088.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62400,
+      "sha256": "aaa67a70f5e8b351c558e32345093fdfd86f089726b3b86d84b58de6a2475104"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-089.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57460,
+      "sha256": "34e76675ceffd89824fb130d7649dc92df9e57843a73b9996d405baa2ff9ecff"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-090.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58428,
+      "sha256": "40290d98d5c121bdbb1909e39c9c0242eae3a5a88f1bbe302857e525b90056df"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-091.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57740,
+      "sha256": "c49b2eb658a0c2d76de9a279945de30bf32acd8fdd6d56cf84aea9c6b14aacae"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-092.woff2",
+      "contentEncoding": "binary",
+      "bytes": 56264,
+      "sha256": "6c0cda055b31066fb60058ac30ede37f6f9ca02265c2e1a84aee81175f567fa8"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-093.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52796,
+      "sha256": "002e502515bee8b9efa1b17abf7e52b51d4cfa20538ae2b2bd82ac52e1153f5e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-094.woff2",
+      "contentEncoding": "binary",
+      "bytes": 52228,
+      "sha256": "3d7ced7101c03dfa9bf0e60460a1b91fc6f1166fb33f718506e8110bb12e74a7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-095.woff2",
+      "contentEncoding": "binary",
+      "bytes": 45992,
+      "sha256": "f26330ce4056382832c0f2a0d7f411e0b4140fc87937e8865d91664410cfb98c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-096.woff2",
+      "contentEncoding": "binary",
+      "bytes": 76324,
+      "sha256": "09b9fa5a9521fbeccb8267a5abe7443c83cbe25b32eb15b00de316d913235525"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-097.woff2",
+      "contentEncoding": "binary",
+      "bytes": 9896,
+      "sha256": "811e869a2b23ff46086eeff6fa59185bb1aa982f5bcd8d34db51e10ea8e5f7e1"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-098.woff2",
+      "contentEncoding": "binary",
+      "bytes": 8976,
+      "sha256": "310e65da63933201c3381173106418442de6441742594001290b4056abbc9ed8"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-099.woff2",
+      "contentEncoding": "binary",
+      "bytes": 8128,
+      "sha256": "0049f7154dcc3fa0d585f80383b232cb9e497084ee77e10519747d668db3cb55"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-sans-sc/noto-sans-sc-100.woff2",
+      "contentEncoding": "binary",
+      "bytes": 24880,
+      "sha256": "cf5346b0747cd71123c8f74da0ad41fc0f63eda07b9d8e0382e00882ae743733"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/OFL.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4350,
+      "sha256": "5e0da210fb04058a8c0087985d2d456b931c2579811a49655721d3cf0c36b6d6"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-000.woff2",
+      "contentEncoding": "binary",
+      "bytes": 4644,
+      "sha256": "92b93561d8af27754352918934377dc09ecbf91d2d65a0951fb1d60895367330"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-001.woff2",
+      "contentEncoding": "binary",
+      "bytes": 27568,
+      "sha256": "7610e185ab6d54a3d50860f45dac1db9614e70acf4fde1cc419b85b48ad1bd4f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-002.woff2",
+      "contentEncoding": "binary",
+      "bytes": 15672,
+      "sha256": "aba77127699e71bc7d13fd80c4eaaebcb5065862590f6dfbb05ba14bb0c0d2d8"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-003.woff2",
+      "contentEncoding": "binary",
+      "bytes": 26040,
+      "sha256": "c56fed07baa5368c483c00d7963847caf0f9aff18bc78561fe8b14db7171b572"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-004.woff2",
+      "contentEncoding": "binary",
+      "bytes": 85288,
+      "sha256": "4e943fdd06982ac9a81d192846dab76a2797321c990774600dc65ff8fe1d4e68"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-005.woff2",
+      "contentEncoding": "binary",
+      "bytes": 73872,
+      "sha256": "e50204d9c99dee1b284a8f5c9508295fe6209c54e089ba7146813360d9c17713"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-006.woff2",
+      "contentEncoding": "binary",
+      "bytes": 82664,
+      "sha256": "03de62bc4c94fcf00ad2a87ed76731c95b0852b0b41c9028844e1a05c06082c0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-007.woff2",
+      "contentEncoding": "binary",
+      "bytes": 77944,
+      "sha256": "9fa23b6cf30829d06600bda44f2b5d31880d088ef9bd5626aaf4557941457c10"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-008.woff2",
+      "contentEncoding": "binary",
+      "bytes": 71356,
+      "sha256": "158a0be2cbba07d17824a5ba52319a3f914c59857f4bd70a332596bbe1b1128f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-009.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64664,
+      "sha256": "dc5909d502de13c096a9d4b6f674433f2da1ef62f71cce1e3f43be499f1a4a52"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-010.woff2",
+      "contentEncoding": "binary",
+      "bytes": 67936,
+      "sha256": "93daeb451edfe65dad18a468cc90933d6a5fc79e9411ce28027bacbfd7bfa0b8"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-011.woff2",
+      "contentEncoding": "binary",
+      "bytes": 72784,
+      "sha256": "d4ba29a42d58e9c71f523225d6c2257e231e4d3fe92b720bbcbf99dd08add33c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-012.woff2",
+      "contentEncoding": "binary",
+      "bytes": 76908,
+      "sha256": "106e18d90034e75630790ad203bc69850747bf96c0a398b96bd88bcaa81e9480"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-013.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64260,
+      "sha256": "b9df2ce5d328a524975728c051385e14c1c823798e084c1227101ed4acc6174a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-014.woff2",
+      "contentEncoding": "binary",
+      "bytes": 68000,
+      "sha256": "87fdad598fb7ab598784e43f87f1da2c5476f88e4a5a9aba56abc73973449a42"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-015.woff2",
+      "contentEncoding": "binary",
+      "bytes": 66088,
+      "sha256": "a1e18c863c00ab7e6f17fddcc42b193fb94ccb5e3e01ee394a189c149aef447e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-016.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64724,
+      "sha256": "ba9fbd7fdbf7cce92c1a95946a7ad7b10ff9d3098403174b2b2b11ba6b282eb0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-017.woff2",
+      "contentEncoding": "binary",
+      "bytes": 63760,
+      "sha256": "0eb731d70aa1f4966dfffab308b3fb11975886fd5375f45ce6b16f1eaebafb83"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-018.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57848,
+      "sha256": "b36a86aa9d07ae91a379ef0661f723c323677fb9106457318b1194d5c5f7cbc9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-019.woff2",
+      "contentEncoding": "binary",
+      "bytes": 67828,
+      "sha256": "5b42c53aa93cc2a7fd855c85a5ca733d4da8d06984df8b4c9b2b76ce1090bc80"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-020.woff2",
+      "contentEncoding": "binary",
+      "bytes": 75304,
+      "sha256": "60bae2b9a8bf65e1b4c1a06d529079cea1824bbab0a37840469f24b698880aab"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-021.woff2",
+      "contentEncoding": "binary",
+      "bytes": 72288,
+      "sha256": "ef454fca50875c2536bfbcf4e0b540f456c012a61d08ff778ea4e3e640bd938b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-022.woff2",
+      "contentEncoding": "binary",
+      "bytes": 66144,
+      "sha256": "5392252c91bd0707d647df33a9a279501a029388c7882a0ad420a40b760e5a62"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-023.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51516,
+      "sha256": "0f39f0bbe9a7a450b994c3c3bd9aa0627ae2dea8d36b67fc5a3554830f28005e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-024.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62740,
+      "sha256": "2db79fd3aa1d48c07e30664553e9d1ddb9fc4c23fdf02d48c63e094ebf275a5d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-025.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58348,
+      "sha256": "7e94834579a87ac5bbeae3c8d0cfc33206d7e0fc85e7c59568f75358fb000c44"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-026.woff2",
+      "contentEncoding": "binary",
+      "bytes": 72500,
+      "sha256": "3f116c05fbb0abc3fba86bb85b4426eca3a41650d2763ed4c5b31fe8b28f752e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-027.woff2",
+      "contentEncoding": "binary",
+      "bytes": 91672,
+      "sha256": "6b583a41d620c6b504ce9d451fdbb8e08d073b2573e46d444820959647d7f3e0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-028.woff2",
+      "contentEncoding": "binary",
+      "bytes": 77584,
+      "sha256": "1581af3bbb4e78f52db3b1078a85595e0ffa30ee334b7dbb49baf42ba9fbb28a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-029.woff2",
+      "contentEncoding": "binary",
+      "bytes": 74000,
+      "sha256": "a491a10a853d1fb3480d4471a275fd8824726b0e1a795fe8a98eb946001ac80e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-030.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64612,
+      "sha256": "cad6d79ef7a000ed533559c080e92351797bb90d800243fa3a25c7064a3ce93e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-031.woff2",
+      "contentEncoding": "binary",
+      "bytes": 70316,
+      "sha256": "ca078411ddf19a164747d6e2220b0b2022f08e1682a1dc660a8902da13f2b0e0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-032.woff2",
+      "contentEncoding": "binary",
+      "bytes": 64520,
+      "sha256": "80938d29c0efdbd634308ac52ecbbda6707a0b3e3b7d1c84e197c28a6c8c837b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-033.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57320,
+      "sha256": "6e0e93e30ac6e513ffdb1e5ddc50337e81c5f33d54bc3bb0e044113f228f5727"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-034.woff2",
+      "contentEncoding": "binary",
+      "bytes": 67828,
+      "sha256": "6f05dd92f2f040024ed6f401c03a78ec8f8058313ecab04b6ff195a0041a4a5a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-035.woff2",
+      "contentEncoding": "binary",
+      "bytes": 53856,
+      "sha256": "039698b9bc16db3439b86528c88c369086ed237f7baa13873ca33a0922edce18"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-036.woff2",
+      "contentEncoding": "binary",
+      "bytes": 69316,
+      "sha256": "2263f0841a3499dd34793a4b21c831760bcae5582b047cbcab0b55cf9b105ab5"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-037.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61532,
+      "sha256": "c940bed82b2192c9a436af93a8ae990c9e66d1384376f56878c3906c6de35353"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-038.woff2",
+      "contentEncoding": "binary",
+      "bytes": 69656,
+      "sha256": "373d1b4d724f4ee5fa02eb5ee5474033a914a990d966f2abbb36c96682e5e993"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-039.woff2",
+      "contentEncoding": "binary",
+      "bytes": 74032,
+      "sha256": "a8e46481396f2a9e4ac4875b64645f26e4e9ff185a8503c2402c2bc9bf46219c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-040.woff2",
+      "contentEncoding": "binary",
+      "bytes": 82552,
+      "sha256": "4fb8ac1d7a95c72aa66de7673a352e3e8b9046ffa90c444d0f961221f7052e40"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-041.woff2",
+      "contentEncoding": "binary",
+      "bytes": 69524,
+      "sha256": "f69a03144d47d4987530030eceff2c2c4e37388ce5e45976a7a15f4dcd849d30"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-042.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61376,
+      "sha256": "952351694a0ada3a721a73decd3afeac99fac4637e0dbd2af987c7e147205ff1"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-043.woff2",
+      "contentEncoding": "binary",
+      "bytes": 61312,
+      "sha256": "90a9d9858975f1c073521af5df9a7286356ff78397d274cfe7b64cb97f719920"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-044.woff2",
+      "contentEncoding": "binary",
+      "bytes": 79496,
+      "sha256": "854a14f63241e795bc8a17e64d472f09c834a02f9b59258637063aabca530070"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-045.woff2",
+      "contentEncoding": "binary",
+      "bytes": 63936,
+      "sha256": "9d345b17ad128918a7d4eea67714a376f8840ffdc82b77da8dbc416071491f65"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-046.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51012,
+      "sha256": "ab7aef1b30a10f6643f3271cb55e64c49e6d8c4b91a2e68287196cde66ad7614"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-047.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58572,
+      "sha256": "24f7302e65f8adaec36d642aa8caf68cdf4c50c91e54f75e9e535382366766b4"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-048.woff2",
+      "contentEncoding": "binary",
+      "bytes": 69204,
+      "sha256": "5c818243ce70b138c5e7edd2798f92d311d8d9158eb60bad6c4f5cebe4d46fc6"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-049.woff2",
+      "contentEncoding": "binary",
+      "bytes": 71680,
+      "sha256": "a4557ab88bbc6bb5272d315402d2448f92a7e53bdf3e89f1d839e95e5b67999a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-050.woff2",
+      "contentEncoding": "binary",
+      "bytes": 54196,
+      "sha256": "bca8897bbf2ee33d854e2d2cb19a31c66d549c2eb585af439e905378486df29e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-051.woff2",
+      "contentEncoding": "binary",
+      "bytes": 73588,
+      "sha256": "52740303931d8b85ab9529076bf835aeaf877c56e47aead612281bc128318282"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-052.woff2",
+      "contentEncoding": "binary",
+      "bytes": 53064,
+      "sha256": "b677122aea77998b4b6c991cc0268585a48690a9347bd17057ac589728176c5d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-053.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62884,
+      "sha256": "6b91a10abb4a03d31c63d528f6ef6b0fcdf4dbe7c030d67e1943f6139c115d73"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-054.woff2",
+      "contentEncoding": "binary",
+      "bytes": 65720,
+      "sha256": "713d2bb29db38602e97e272bdafa666c5b426b7b779dbf3beb32313fd95b8551"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-055.woff2",
+      "contentEncoding": "binary",
+      "bytes": 56040,
+      "sha256": "c5cbbb60e77f863af35524ec5a6674f5ce15735f05746923caa8d07e99b55886"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-056.woff2",
+      "contentEncoding": "binary",
+      "bytes": 74576,
+      "sha256": "365512ffc9e2717c81cf5d9af42646426d657d5494b4fd04501a5beb0af6f2e7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-057.woff2",
+      "contentEncoding": "binary",
+      "bytes": 57824,
+      "sha256": "f0e12f7e577876bf2d554e924f0a2bbce375b647d885a568b37dd5b042133ad1"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-058.woff2",
+      "contentEncoding": "binary",
+      "bytes": 65740,
+      "sha256": "f0dbe158fa641cc4297af81a4d44d2a9a2b775a32a96d4f665d62820ee2e6562"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-059.woff2",
+      "contentEncoding": "binary",
+      "bytes": 51780,
+      "sha256": "cfabb52e72825965ec66b18bc1bab646d150206f2a3aa6d4fa6f29040058515e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-060.woff2",
+      "contentEncoding": "binary",
+      "bytes": 71048,
+      "sha256": "2101d62af080d6803513f4fe5d91aba6831b61bc95ed172dace75caa2a5b8c2d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-061.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58804,
+      "sha256": "a5fdbb67e3dadebda5b447c1707fe47a2d9e40f095fb22dedc63aadf969d6609"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-062.woff2",
+      "contentEncoding": "binary",
+      "bytes": 45184,
+      "sha256": "0a97bd54c22add0ce1fd54256f20bcafa92b8db870b3f80cefd3672da29eb3ae"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-063.woff2",
+      "contentEncoding": "binary",
+      "bytes": 60576,
+      "sha256": "5945538dcbfc11c1db2d573e1a0889c33b90b45d8445cb9ce1f18b38db36336c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-064.woff2",
+      "contentEncoding": "binary",
+      "bytes": 62128,
+      "sha256": "45f3ed82e9bd8231532b58a0de47d0b26fbe8e4ceba610615903e346e5213263"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-065.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58812,
+      "sha256": "bf628db08549cbf5090c3486717d5121d48af1d82c79b6ab181ed9b49ba5e31b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-066.woff2",
+      "contentEncoding": "binary",
+      "bytes": 42656,
+      "sha256": "60e71123f0b838bf4fd52cb5de5e3d6af8e48c8f7f32481a39da625d1e63fd2e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-067.woff2",
+      "contentEncoding": "binary",
+      "bytes": 40440,
+      "sha256": "d8f48bbf844eadbaa2e3db648ed6889ccb8083572437eb6f0f717f9097b9e45b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-068.woff2",
+      "contentEncoding": "binary",
+      "bytes": 47820,
+      "sha256": "a07d70eab2f78b6978c9e3e93056c5c3afdf649940959fa78cf345dd35b1f7a9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-069.woff2",
+      "contentEncoding": "binary",
+      "bytes": 7400,
+      "sha256": "50751cd23b3787eff2af23d3b9676b13cb5263e750a72fd258328f5812520b08"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-070.woff2",
+      "contentEncoding": "binary",
+      "bytes": 6892,
+      "sha256": "45cb9a16cbc13eff333b49bfa5c63f0478078ac6bdc327de9d69bdb6cdd8ce2b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-071.woff2",
+      "contentEncoding": "binary",
+      "bytes": 12280,
+      "sha256": "ba142270184772c2bbc1985bf88e42d05e9462b14163001b8c253765c3f1d55e"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-072.woff2",
+      "contentEncoding": "binary",
+      "bytes": 9736,
+      "sha256": "5968dd127304a59f1e2ea36b875f3702dadb0a229bc87a9053727c26807a15dc"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-073.woff2",
+      "contentEncoding": "binary",
+      "bytes": 10640,
+      "sha256": "b86248889e23aba82ffa3e7327bf94eb44a73ca14e74dd3587848ff5adc1cacf"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-074.woff2",
+      "contentEncoding": "binary",
+      "bytes": 2416,
+      "sha256": "91923c87f9f32c46056285e69b1009fbb71c0bd27a1a1f9d386bc9248217606f"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-075.woff2",
+      "contentEncoding": "binary",
+      "bytes": 4376,
+      "sha256": "26b9dec17f125371d5f5089f89de39094a11f98ffebb061011158d7e4aa602d0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-076.woff2",
+      "contentEncoding": "binary",
+      "bytes": 12324,
+      "sha256": "7bf7c8fd9809004cba36338a94c338cffbce66069c2b091a7472e0b4dfa6b041"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-077.woff2",
+      "contentEncoding": "binary",
+      "bytes": 84696,
+      "sha256": "fed9f7a5c10a94cbe0a7e6789512607a1abdf797ac9c6d1f2462e6bca2573734"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-078.woff2",
+      "contentEncoding": "binary",
+      "bytes": 77788,
+      "sha256": "5054480a15959f80c101094a5d9eb749a0c8c5654e17b3219e16f7a5abe006e0"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-079.woff2",
+      "contentEncoding": "binary",
+      "bytes": 79680,
+      "sha256": "6d6aedcf1f83747c7b38f7045470ba70b3352b162616313c7923a6bbde81915c"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-080.woff2",
+      "contentEncoding": "binary",
+      "bytes": 84088,
+      "sha256": "c94541da7c8ec39d9f581019203b36f53c719151623281cc14ec9984731a1f47"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-081.woff2",
+      "contentEncoding": "binary",
+      "bytes": 81044,
+      "sha256": "3f24940446111010a3117ae4054c7265f9d90bfd8acc16c41a7c9092150fde3d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-082.woff2",
+      "contentEncoding": "binary",
+      "bytes": 81516,
+      "sha256": "f43c00b1e7e213add01d19eecf6ef2e8a96f7087b46b908df407490b72fe09d9"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-083.woff2",
+      "contentEncoding": "binary",
+      "bytes": 81652,
+      "sha256": "1066b4dc2f377882adc40e8501b1fdf1ab020a6aed5522503e5b1fadfe36281a"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-084.woff2",
+      "contentEncoding": "binary",
+      "bytes": 79804,
+      "sha256": "c5026c625c58b58b56e629faf50cb622aa9f03ab223eaaab89033b6ba5960aab"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-085.woff2",
+      "contentEncoding": "binary",
+      "bytes": 83484,
+      "sha256": "4665f9383f65a4fb003c53808f5b91d1e93fcccd3d2d8c799cfda6e3d14656d7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-086.woff2",
+      "contentEncoding": "binary",
+      "bytes": 79044,
+      "sha256": "45838ba623192deef4a4a71d1c1ddca77ea5b3281b96e3017972ce14e2f10f6d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-087.woff2",
+      "contentEncoding": "binary",
+      "bytes": 79548,
+      "sha256": "1a109586fcc58c9daa102480dc0de03623a59be55a8726b3c7a83f19475f2f13"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-088.woff2",
+      "contentEncoding": "binary",
+      "bytes": 81144,
+      "sha256": "8164af476b514e30654ecf3aa34edeecbad209782f4b026964032e4f594a2881"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-089.woff2",
+      "contentEncoding": "binary",
+      "bytes": 75996,
+      "sha256": "675553f67dda471ccc684b734a07db465fb6bb9ec1ce5a70b6d6b0f9a36a7a26"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-090.woff2",
+      "contentEncoding": "binary",
+      "bytes": 75872,
+      "sha256": "1594e53f4ab5fe067f7ba108b65a71ed07b2fb9da68af01349b4966c871e4d36"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-091.woff2",
+      "contentEncoding": "binary",
+      "bytes": 74744,
+      "sha256": "f402c381cb2eb5c6d1e65a8bae7629b5cb97faaa42759af6874f6d33fcc98273"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-092.woff2",
+      "contentEncoding": "binary",
+      "bytes": 72508,
+      "sha256": "a56a7e1d3efa7e7a4b30b086153398d3ed87a2b984551c046b614c03b4c3f9cd"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-093.woff2",
+      "contentEncoding": "binary",
+      "bytes": 67304,
+      "sha256": "06ad3ccc929aa35ffb271c64ba4b1a8a14c8a2076b583eb2b32c7169f74c33c3"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-094.woff2",
+      "contentEncoding": "binary",
+      "bytes": 66656,
+      "sha256": "fd992a95c6a01de7bfb520c01ca4ad20c60cb5a91f0fb21cf46fe1e13e78fd2b"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-095.woff2",
+      "contentEncoding": "binary",
+      "bytes": 58224,
+      "sha256": "b75a2da2189e8db96e83563b650fb04466ca9284d28a1e27ff4d4aaaee5d13b6"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-096.woff2",
+      "contentEncoding": "binary",
+      "bytes": 104964,
+      "sha256": "25412edffa19ad8baf75508052ec4b5c8ecfcf75384f98b67cea291886f8d0c4"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-097.woff2",
+      "contentEncoding": "binary",
+      "bytes": 14476,
+      "sha256": "d6e6ed7b0a14b508f94072aea3bb29abe236fd012ba6174b49292a6c900718e6"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-098.woff2",
+      "contentEncoding": "binary",
+      "bytes": 10920,
+      "sha256": "9826143bb6278155de4f76910fd6ec34fe450385dd0d85df10e4497bb174eac7"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-099.woff2",
+      "contentEncoding": "binary",
+      "bytes": 10332,
+      "sha256": "b07e7e5e090ed9220e5fd4afc6a22339a77f63f79f1f7ac010e3b05a8849c5ce"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/noto-serif-sc/noto-serif-sc-100.woff2",
+      "contentEncoding": "binary",
+      "bytes": 32964,
+      "sha256": "be8c3c315592fbeda0f6acbe9914a0b4c1da1b7e30889ddab5e145d346ae4928"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/titan-one/OFL.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4418,
+      "sha256": "61be7c29f4835e2be7243db12213d75d53ff028f29f4b493212a1688b1d3a1ba"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/titan-one/titan-one-000.woff2",
+      "contentEncoding": "binary",
+      "bytes": 6056,
+      "sha256": "6980ee0dacf5865d3666004bb30174c4e028a1bfccbb752d98c11b7fa8a0ad1d"
+    },
+    {
+      "path": "src/main/webapp/static/fonts/titan-one/titan-one-001.woff2",
+      "contentEncoding": "binary",
+      "bytes": 10752,
+      "sha256": "2f15f138af309ad659b62246999cccc2da21759ec8619d7e6ea759e8eb5a7a53"
+    },
+    {
+      "path": "src/main/webapp/static/index.html",
+      "contentEncoding": "utf8-lf",
+      "bytes": 48518,
+      "sha256": "df19c372f37d0e646a088573904f81e51685610fa0b4ddcdb05c6a11e4f86e07"
+    },
+    {
+      "path": "src/main/webapp/static/js/admin-diagnostics.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4246,
+      "sha256": "60694acaa8fa208efabc421c19526ebeba2c387189dc0b62e649bf0991e5cbdf"
+    },
+    {
+      "path": "src/main/webapp/static/js/animated-content.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8834,
+      "sha256": "269534c81a5ae10a01117eb6bcc0063cb1b7de6f47bc2f5e0769286cc3ac89eb"
+    },
+    {
+      "path": "src/main/webapp/static/js/animated-list.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6396,
+      "sha256": "390bd602e656b3c5534d5e586f53e41278533223937dafb31a009ab4a3596d1c"
+    },
+    {
+      "path": "src/main/webapp/static/js/anime-watch-plan-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10801,
+      "sha256": "38fdbe779375f2372ec4317b81d7e56343ac044135d744d91205b2aaf233ba84"
+    },
+    {
+      "path": "src/main/webapp/static/js/anime-watch-plan.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19643,
+      "sha256": "df9d32c2b17c21d006c9dcd41c7316fe474b08f6486a0e7442aba7bc0052764a"
+    },
+    {
+      "path": "src/main/webapp/static/js/anime.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 94151,
+      "sha256": "4229d36c3614ac2458cdcbe2678ecd4113b9abe3d7eaed70e632c07944e89054"
+    },
+    {
+      "path": "src/main/webapp/static/js/app.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 226481,
+      "sha256": "616e93036bcfaf2d1c4a2213f480f25c36d499a6e0ccdbd8fb6f5abcad75ae7d"
+    },
+    {
+      "path": "src/main/webapp/static/js/artwork-pixels.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6444,
+      "sha256": "6c45d223f163ba62129ee4452d73d8ac1f36adffc0f325dff952e2feecd7fef3"
+    },
+    {
+      "path": "src/main/webapp/static/js/ascii-text.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9067,
+      "sha256": "c0ae50ceb3e6ee23ae3de01218f89705429f63690cc2063d52d0a88e55874f26"
+    },
+    {
+      "path": "src/main/webapp/static/js/audius.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7164,
+      "sha256": "9ccac6bc037872931b397869823bf28806ee76fefe6d937e5a24e95d2649ff21"
+    },
+    {
+      "path": "src/main/webapp/static/js/batch-import.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9119,
+      "sha256": "4caaa826100e8faf8865d305e0944b23534a6062f9186e8c53a1b5a17184b429"
+    },
+    {
+      "path": "src/main/webapp/static/js/bell-toggle.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10900,
+      "sha256": "66d90e25f3356c208dcab0031b1bd324a4c28199df87e3eea1e71d2ae0e0da45"
+    },
+    {
+      "path": "src/main/webapp/static/js/bgm-volume.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5265,
+      "sha256": "ec671cf5c857ec6302da6d7146e6202630303bece012518b68f2fa6cba5ef78a"
+    },
+    {
+      "path": "src/main/webapp/static/js/bounce-cards.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7346,
+      "sha256": "1fa481cf7fa595723bcc86b50b4e01af9922c8a417692f6ce2409b1636378a17"
+    },
+    {
+      "path": "src/main/webapp/static/js/browse-interactions.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4000,
+      "sha256": "0b35f13ad88ebe9b179838c6502832d5733be5f411b5fa2d89223904bbe0a130"
+    },
+    {
+      "path": "src/main/webapp/static/js/card-swap.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11886,
+      "sha256": "ebbe895d1a901f3d09822c06aa4fc9f1a299aa62d996e7ddac9d26fcaad902b8"
+    },
+    {
+      "path": "src/main/webapp/static/js/category-gallery.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2977,
+      "sha256": "376f91c61587084e640e6a15ec57da0c080aa5104d4a9338528a0f0957bacaad"
+    },
+    {
+      "path": "src/main/webapp/static/js/chroma-grid.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7806,
+      "sha256": "4eda8131384b0eaaacd2a705de3e067ac5fa46afd8e671e75525ec24af4f5dff"
+    },
+    {
+      "path": "src/main/webapp/static/js/click-spark.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6787,
+      "sha256": "09b786e00af8b343d16d5d6f47b058e28f3ff0f75715952692c1fb5415e548b2"
+    },
+    {
+      "path": "src/main/webapp/static/js/clip-collections-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6039,
+      "sha256": "c3d956d755f0cf08c234c74d2dd932cc38a78601cee5d1dfe3a63992bf9fbcbf"
+    },
+    {
+      "path": "src/main/webapp/static/js/clip-collections.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14600,
+      "sha256": "f034fe2d61aeb4a9c73586bcc3517b10506b397e33bf0260c4108c139bf19d99"
+    },
+    {
+      "path": "src/main/webapp/static/js/cloud-music.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 46098,
+      "sha256": "8a2e5416f0704905a830108c63ae39a940eece186add90d7f11eeff67c023a58"
+    },
+    {
+      "path": "src/main/webapp/static/js/controls.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1728,
+      "sha256": "72271634f6c92ffc8af27bbce6f7bc6903a090fbf96212ac89901fd4e976e5aa"
+    },
+    {
+      "path": "src/main/webapp/static/js/count-roll.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3879,
+      "sha256": "7e8b2bf403461aa490f4f8ce813d048b7accbd32c7a344bd505792daf439bd80"
+    },
+    {
+      "path": "src/main/webapp/static/js/curved-input.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13965,
+      "sha256": "8937fee828261188880997252b5cfed4b016245ce4ac02435fadc7911ea8c827"
+    },
+    {
+      "path": "src/main/webapp/static/js/cyber-ui.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2412,
+      "sha256": "7644525e8eebbf9e380b5882c66f3838ba5db787399497e38b520e4d2f65ad26"
+    },
+    {
+      "path": "src/main/webapp/static/js/danmaku.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11554,
+      "sha256": "1002621dd3047485794cf1f4dd3d930dc222eb66e22b6d1f1d1c445f35dd1cde"
+    },
+    {
+      "path": "src/main/webapp/static/js/decrypt-text.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4451,
+      "sha256": "36a15219e6c30f3584a866463a0dc55980a8a795979c25bc50858297ad4ece91"
+    },
+    {
+      "path": "src/main/webapp/static/js/demo-media.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7624,
+      "sha256": "7f129e2b930a41b07c244f59536037f3369fd77341ebbc615e31beff9e6ccf80"
+    },
+    {
+      "path": "src/main/webapp/static/js/depth-carousel.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 264475,
+      "sha256": "b37c8ee64bb24059e5a430ac0481d9242b7891254140e2b10178c8e54e618acd"
+    },
+    {
+      "path": "src/main/webapp/static/js/echo-text.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18810,
+      "sha256": "d6d01327416250ca7d96b214cc57b61d2f1802c3ebd6842d279546b237b092d1"
+    },
+    {
+      "path": "src/main/webapp/static/js/electric-border.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6768,
+      "sha256": "2ff62b675c6d50f0ca6be89637142fc1b5b79b238d45716f21e0d96a5767792d"
+    },
+    {
+      "path": "src/main/webapp/static/js/ember.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16084,
+      "sha256": "a0eb89a5def746a9ee3e2004f15dc19dc616c0aee00285e6399897bb5118b08d"
+    },
+    {
+      "path": "src/main/webapp/static/js/entry-cinematic.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 267771,
+      "sha256": "c67f3d2610040a9704210f6951825bfb0305a5f72c4936cd35d98fdcc70f37e9"
+    },
+    {
+      "path": "src/main/webapp/static/js/entry-dialog.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3509,
+      "sha256": "966c6bf6a9bb90f167cd25c3458d8814581c182bfeb32fdb7f172bf1599c1435"
+    },
+    {
+      "path": "src/main/webapp/static/js/feedback.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4827,
+      "sha256": "cc2201ee39aad6a96ac4ff1c8e2362fe4b84d47434e07016a67324d2105b23c4"
+    },
+    {
+      "path": "src/main/webapp/static/js/focus-rack.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 25146,
+      "sha256": "8d629c15450749f051f8aab3e369ec481dabb2fe1c015f0d4413101b2f81f9e0"
+    },
+    {
+      "path": "src/main/webapp/static/js/fx-surfaces.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3969,
+      "sha256": "590b4f0764ace253c303f8dd8ead50f6c6394427919bbb2d16cedb865a62faa8"
+    },
+    {
+      "path": "src/main/webapp/static/js/glare-hover.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4816,
+      "sha256": "cd04e387832cf0d62157b87c9bde4fcb2adc5c58e5bf219371b79aa5cfc110d9"
+    },
+    {
+      "path": "src/main/webapp/static/js/glass-icons.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6447,
+      "sha256": "c2399051ca1fb4f7f5f24465766c4299ebe435723ba0c038d2042d9ef928903c"
+    },
+    {
+      "path": "src/main/webapp/static/js/glass-motion.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 34261,
+      "sha256": "29046b40b2638f2b13e28fd994a2ff3d9422b8db2fb2f84d71421cd80f924381"
+    },
+    {
+      "path": "src/main/webapp/static/js/glide-select.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 28668,
+      "sha256": "015c6bbddbf5d34f7189d434a10042b15352ea0e76e83a917e5db589ff4f9dcd"
+    },
+    {
+      "path": "src/main/webapp/static/js/global-search.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5635,
+      "sha256": "b79edfe7c6bfd0092c393ef18caa3d476f76874e704961f0d656959f7e4960ec"
+    },
+    {
+      "path": "src/main/webapp/static/js/gradual-blur.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13551,
+      "sha256": "520e5b60c2c739caae484c1d447dc9094b290c0a98c49ad0bfbfea387fb00b7b"
+    },
+    {
+      "path": "src/main/webapp/static/js/halftone-reveal.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 51934,
+      "sha256": "62a21b7dc855b5a3773709b879b0e928cb1ab1fbac6cbc05bac8aff4b608c6bd"
+    },
+    {
+      "path": "src/main/webapp/static/js/hero-pixels.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1384,
+      "sha256": "83ebd46d43d3a55ab75d2fb90eb0d1f28763f3b789657b65af80d1dae8f93a06"
+    },
+    {
+      "path": "src/main/webapp/static/js/hold-confirm.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8117,
+      "sha256": "dd69bf19cf3f7ed68e8c848644acc4c8be5109df7405eb591334fee42204b446"
+    },
+    {
+      "path": "src/main/webapp/static/js/holo-card.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5452,
+      "sha256": "dc551ca79dea6b220c95869c20699a14ea917276639adf3da9edc46dab2742a4"
+    },
+    {
+      "path": "src/main/webapp/static/js/home-interaction.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4883,
+      "sha256": "7175b92b980cf73f2365b777da94e2f6bda877a60420dd730eee81b9b12c60c6"
+    },
+    {
+      "path": "src/main/webapp/static/js/home-rays.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 275500,
+      "sha256": "c2d32cc61d46c0fbd127b9daecb57856aa31f7818359cecf254f7dca9e0900f6"
+    },
+    {
+      "path": "src/main/webapp/static/js/hover-preview.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7438,
+      "sha256": "317ebfb944c34c2d9b5d9db67d4c125798ea75d10ca3490a3ccc1ca0d8101aa2"
+    },
+    {
+      "path": "src/main/webapp/static/js/image-trail.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5368,
+      "sha256": "c812b8a1680df01a467ca8725fe631d3d73531e1e0098bc59662aace6307d4c7"
+    },
+    {
+      "path": "src/main/webapp/static/js/jelly-radio.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7697,
+      "sha256": "b8dc2f7ff910b278af983ee9f9ff1866f850b6dd99c1cbc1a0f4ce82290ac18f"
+    },
+    {
+      "path": "src/main/webapp/static/js/lanyard-loader.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6589,
+      "sha256": "cdcd472704415cf0b468f251843b1cc10d332bca794033cb96bb216ff762491f"
+    },
+    {
+      "path": "src/main/webapp/static/js/lattice-loader.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3349,
+      "sha256": "f677ea3e9d6e37fab623f4cdbd57b1c3b0bb73d2cc2afea029bf6b256f1c253a"
+    },
+    {
+      "path": "src/main/webapp/static/js/line-sidebar.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9082,
+      "sha256": "733b3337cc637a33bc3e0f799fd23a3a34b81a8cc6f862c5c37734f4b1ede59d"
+    },
+    {
+      "path": "src/main/webapp/static/js/liquid-glass.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9684,
+      "sha256": "8f945eef55cf673415b4444552bffd2d647a0f2155a75a9ecbdeaf51e6b5f323"
+    },
+    {
+      "path": "src/main/webapp/static/js/local-lyrics.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7821,
+      "sha256": "7bc18ac0fdf391c186d051cff9ab863e1fe86248f6a37b1d61b6384b793e1067"
+    },
+    {
+      "path": "src/main/webapp/static/js/logo-loop.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3227,
+      "sha256": "8bb7512edb40c1a24a046568f84dc6ec0bd5ad868109db31d8f32eb404343f1f"
+    },
+    {
+      "path": "src/main/webapp/static/js/magic-bento.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5802,
+      "sha256": "d39beafceccb010b7e104a0b9ebc5a9932c9817f0c53ea270b617652889a07d3"
+    },
+    {
+      "path": "src/main/webapp/static/js/magnet.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4902,
+      "sha256": "1afc9cbb90fc454fc4084712111c456b34aaeb26797155e8d09c5111e604ae6c"
+    },
+    {
+      "path": "src/main/webapp/static/js/masked-heading.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3081,
+      "sha256": "e1971320eeceedefc8b327fb1a04b04fb79b5c070bc797eb29b89e112a1e21b3"
+    },
+    {
+      "path": "src/main/webapp/static/js/media-catalog-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12983,
+      "sha256": "72555264d3f8b32e45dfcc03211b7321ebc14b2992ecf93a1d1fa2ff26d6b867"
+    },
+    {
+      "path": "src/main/webapp/static/js/media-catalog-query.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10353,
+      "sha256": "88bb465e9a0576f169114cadf6603169081aa088cc9f91e04ecf29af9b05f0d1"
+    },
+    {
+      "path": "src/main/webapp/static/js/media-catalog.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 31843,
+      "sha256": "8d035711fc4c3bbd9fda7ebf857184a0c1b53d3c34f54163281becece01814b3"
+    },
+    {
+      "path": "src/main/webapp/static/js/media-integrity-panel.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7579,
+      "sha256": "dd51e4d42b7ad8b43192bf6d755d0b5a4fd4cbf39a0fa9da0e60852c244dc204"
+    },
+    {
+      "path": "src/main/webapp/static/js/motion-prefs.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7533,
+      "sha256": "4b3c9c6ff11ff86a411bf0eaf67432ffe5082b99c8f8982558705900470d9999"
+    },
+    {
+      "path": "src/main/webapp/static/js/music-collections-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4978,
+      "sha256": "0b97ab79158592afd46209facca2e2ada21e0a82485371edb9f25c386881b56c"
+    },
+    {
+      "path": "src/main/webapp/static/js/music-collections.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11539,
+      "sha256": "11ae302ac7e8f1742dcc98ebbbe533b859daa3331baf3477b939b200aca5499d"
+    },
+    {
+      "path": "src/main/webapp/static/js/music-history-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9734,
+      "sha256": "9a99fe568db6dbff7bb9dceaf427db01b67f53b9c7cd4eba40ec5b06066a7f70"
+    },
+    {
+      "path": "src/main/webapp/static/js/music-history.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9770,
+      "sha256": "f05bfb45e734c4b1ed6c9395d014d3f1d3dc211776167c2f83cabfdd471dc0e2"
+    },
+    {
+      "path": "src/main/webapp/static/js/music.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5764,
+      "sha256": "25a1d8b4e52f49fdfee99de118509a5847703c6e6bea0e0e95ce0c2610071d41"
+    },
+    {
+      "path": "src/main/webapp/static/js/online-music.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19339,
+      "sha256": "444f19cd325f5ffff5d5fde6a26180bee22317a522632ea57a616336e2eedf4e"
+    },
+    {
+      "path": "src/main/webapp/static/js/orb.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10057,
+      "sha256": "fea3b7402f2f129195bb9d12d1c07ae71b0b236f6e32030ec9132fd2370a8670"
+    },
+    {
+      "path": "src/main/webapp/static/js/overdrive.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17042,
+      "sha256": "93fae8ec4d96a3db9ae2b4f1303c312184eba1dafe5c494c85914bb9ea90f269"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-backup-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8749,
+      "sha256": "a3c02336534edcbae2e502ee63b805e00dd71bb78b23e61305bf2f8afac999e7"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-backup.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6821,
+      "sha256": "50a6ca2b75118b50d1a7427b1641ecb1441f1c329c3f4c1790ba52400401d08f"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-checkpoints-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4542,
+      "sha256": "835643a17d982ba32ea10a73519d15c1cd7e321a2644a881ee87f320d27d3fdf"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-checkpoints.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10979,
+      "sha256": "cc2c0ed2728ceaf0acf75d8e9883a749c96d1eb6d81bb0c1b4e7d40a8d68cac9"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-search-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3854,
+      "sha256": "235a5dc08d8ed7793dd7708ed635101c27445333603f9212e903313eb6e7b49d"
+    },
+    {
+      "path": "src/main/webapp/static/js/personal-search.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5753,
+      "sha256": "caf985e3b6f179bf64f5024962484d21b0906c1d8dc5a0af60ae979c7df4d38a"
+    },
+    {
+      "path": "src/main/webapp/static/js/pill-nav.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4074,
+      "sha256": "ea45d5e0cd0118aa69f3b3579b69f56a5b26aa31205b0682a89b64f2e6841ec8"
+    },
+    {
+      "path": "src/main/webapp/static/js/pixel-card.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17049,
+      "sha256": "d5c39787b2d9a3c8764385f0bc548df01fd5c83268ac7068207a85164e568760"
+    },
+    {
+      "path": "src/main/webapp/static/js/player-ambient.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4987,
+      "sha256": "8d8cba2bf81f47cf7c5662409f12251d8030e1641019037c02c62cbf44b7c48a"
+    },
+    {
+      "path": "src/main/webapp/static/js/player-tools.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13726,
+      "sha256": "b4b3251364ba2a29cbb17756a3a3b66e14584bb55a31deeec2bbf64bee8f0fe9"
+    },
+    {
+      "path": "src/main/webapp/static/js/playlist-drag.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6160,
+      "sha256": "aac88659f0f1920fb4f23d147dcd17ba643a2ff79a242e079858f0d8399b1c50"
+    },
+    {
+      "path": "src/main/webapp/static/js/playlist-folders.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2205,
+      "sha256": "a844be0229a9c12652b519de508b6ce0fac25aa0a5c7a4968f4545ae21643ac5"
+    },
+    {
+      "path": "src/main/webapp/static/js/profile-lanyard.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 793673,
+      "sha256": "98edaf9d978943cdfd2c50da5ae51f40dda8d26a5e1faca00f307b81ee12b8b2"
+    },
+    {
+      "path": "src/main/webapp/static/js/pulse-heart.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7895,
+      "sha256": "6d36b3450c2f14bcc814036101ea21715308b5ed3647852d990f914118422abd"
+    },
+    {
+      "path": "src/main/webapp/static/js/radar.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11681,
+      "sha256": "4bdb4d447374a842fdc02f06699cf43fdf50dd9969ebda9b4c9a5b5bb16f9a26"
+    },
+    {
+      "path": "src/main/webapp/static/js/rolling-gallery.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11541,
+      "sha256": "cc645f873dc7ce56a73bc5ee56e18650b7e2da0879fec5fd9e5b8e9cbf85a333"
+    },
+    {
+      "path": "src/main/webapp/static/js/rotating-text.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3886,
+      "sha256": "0415ac1a24438452775d28a9949e7a61b9ad61fbf93a24fb435c851ba6b190eb"
+    },
+    {
+      "path": "src/main/webapp/static/js/rubber-segment.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4063,
+      "sha256": "73bdcb7d0e9ac8f37e801d4ab28e561ad588709fe63a0ebc5d6b46800f271c1a"
+    },
+    {
+      "path": "src/main/webapp/static/js/scene-dock.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9911,
+      "sha256": "48a12be5958e91e178db3192bccf40210832c71669bfd2365b09f0cfdd9ec47c"
+    },
+    {
+      "path": "src/main/webapp/static/js/screening-petals.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5098,
+      "sha256": "2743c6e25d8bb09603469a293c27f0f564eab9b9258d8a343d8c361106d7171d"
+    },
+    {
+      "path": "src/main/webapp/static/js/screening-reel.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10613,
+      "sha256": "aa8bbcf377224ca3a1513f5a0673d630017dee99e194e9c6cde305e0df03efee"
+    },
+    {
+      "path": "src/main/webapp/static/js/screening-stage.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12445,
+      "sha256": "f94ff5f5a345762e8f7fafd763abc23af088d1a58cd9774ae4eb0b2799b5fd90"
+    },
+    {
+      "path": "src/main/webapp/static/js/screening-stars.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18085,
+      "sha256": "9a18c84bb74a4ad23b5d4d7bf44eecacbcfe507d821f35c12a5fe7d2399e135b"
+    },
+    {
+      "path": "src/main/webapp/static/js/screening-theater.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9166,
+      "sha256": "7555587a8afaffb9509d184e87b5225b6ea2b3912a431cb5f50589dd3df9e514"
+    },
+    {
+      "path": "src/main/webapp/static/js/scroll-reveal.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3047,
+      "sha256": "350428dfca51e311192db412f5a9f944bfa58ffe557217185e9ed32b6f64f31d"
+    },
+    {
+      "path": "src/main/webapp/static/js/scroll-velocity.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4252,
+      "sha256": "2c3a04613500767856daa12e44125991aa90a301447f854a4f38e2b541e797b4"
+    },
+    {
+      "path": "src/main/webapp/static/js/segment-player-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13142,
+      "sha256": "8116fd7bb48723fe8835c1dc87d0340f99b74f778603f0f21dc9f1b0445dbe44"
+    },
+    {
+      "path": "src/main/webapp/static/js/segment-player.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16055,
+      "sha256": "5c8368cb89e70a82f3bdb473404f6714090b04ae1856cab5155364a43e7b186d"
+    },
+    {
+      "path": "src/main/webapp/static/js/session-resource-cache.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1423,
+      "sha256": "45fb8bbda29f85cb5c9814b2bce3d3678f9656bf5db2991e223cfec83e0da4ad"
+    },
+    {
+      "path": "src/main/webapp/static/js/shiny-title.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2253,
+      "sha256": "59025dd4f7b7617938c8a78f8db3fa7468a11b22f4f54f6581d91c4285741f31"
+    },
+    {
+      "path": "src/main/webapp/static/js/shredder.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6434,
+      "sha256": "2f276b1dd029e3630154ebd166cb5e9bad4aa322674ee89e81b1044c977541bd"
+    },
+    {
+      "path": "src/main/webapp/static/js/specular-button.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17630,
+      "sha256": "98200328582186feffe24fa67c9446c0ead071edc994bf202f88e0f4a394a784"
+    },
+    {
+      "path": "src/main/webapp/static/js/split-flap.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20228,
+      "sha256": "f5d0bf5a412e44cf800cdd4f5f3f3bb9e9147860be02217dc4f31250ec28c29b"
+    },
+    {
+      "path": "src/main/webapp/static/js/spotlight-card.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3974,
+      "sha256": "a08c78695c49ffc0360760179d7ea6c7cd1358050a9e864c9e0b7dad6470f13f"
+    },
+    {
+      "path": "src/main/webapp/static/js/squish-switch.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2543,
+      "sha256": "e574ff65644b51c68690611a0ca5ca2ce5dbff1af555f0f173ed47c1cb1ab8b0"
+    },
+    {
+      "path": "src/main/webapp/static/js/stepper.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13413,
+      "sha256": "acabce53098a12e9e41ea3ad7294c527fb589be5f0317cc20d87bef9fd35482a"
+    },
+    {
+      "path": "src/main/webapp/static/js/subtitle-workbench-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10015,
+      "sha256": "91ff55c39605d5f805dbc4f14adb55b1b9ce6ba471ad750997843c168eff4042"
+    },
+    {
+      "path": "src/main/webapp/static/js/subtitle-workbench.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18031,
+      "sha256": "894fbc850bee5f10f5257204a67c609f8c7b50332413e6005a8512a00b519eec"
+    },
+    {
+      "path": "src/main/webapp/static/js/subtitles.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9523,
+      "sha256": "a7600e2607035f613ec56dcf60db705355fcfbf2e2a14b40f6959ec1245a02ba"
+    },
+    {
+      "path": "src/main/webapp/static/js/target-cursor.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6540,
+      "sha256": "cdcc85b834f10c6a3d59c865f2a26bd57071c95d82cb4a5339ef78ac0d529aa8"
+    },
+    {
+      "path": "src/main/webapp/static/js/text-pressure.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11878,
+      "sha256": "21a1d7f0fdbe9ff98cb98d07ad68368b715a21eb2b466af54c22521ea3c945d6"
+    },
+    {
+      "path": "src/main/webapp/static/js/tilted-card.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14475,
+      "sha256": "ae350df3197dc8b9d9bff73d936de6ecd1f54e3b2093f288176061d6ee0cc8cb"
+    },
+    {
+      "path": "src/main/webapp/static/js/timed-text-prefs.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1635,
+      "sha256": "c4645ef40ee59e01a7adb2393355f6ef1ffb8c66631f3e28314eeb3f1b692be3"
+    },
+    {
+      "path": "src/main/webapp/static/js/video-cover.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2621,
+      "sha256": "f8e6640064f910ab5d42c505b9210807f18cbb64a9ec73b8877cb049955664e2"
+    },
+    {
+      "path": "src/main/webapp/static/js/video-fingerprints.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7677,
+      "sha256": "c553a24c9300a7c524845c9110139eab44e89898f404e35de0b44791535f38e0"
+    },
+    {
+      "path": "src/main/webapp/static/js/video-workspace-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10681,
+      "sha256": "a690c3e7a939eb668db1bd33ddd759ca2ace3af84f4dcd88c932358099a876c7"
+    },
+    {
+      "path": "src/main/webapp/static/js/video-workspace.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 21095,
+      "sha256": "7f165b41b0ebb7f5a5afa7c4d1fbc4897e81da07cb20a8ac70e3a301ec661872"
+    },
+    {
+      "path": "src/main/webapp/static/js/warm-tooltip.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20472,
+      "sha256": "b8c623f6cfe93555b5b589948202f2804a34b3241f1680cd8b4e20644bc90ccf"
+    },
+    {
+      "path": "src/main/webapp/static/js/watch-notes-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13421,
+      "sha256": "8928ccd31f9f51ee2b05423d15c8d8b79b9019c54cdcd971a1802da23dbe148a"
+    },
+    {
+      "path": "src/main/webapp/static/js/watch-notes.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18346,
+      "sha256": "944e232956df015d1c4fa6ed035b63097c6b72b9056ef300d5e007ede788872b"
+    },
+    {
+      "path": "src/main/webapp/static/js/workspace-transfer-core.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6485,
+      "sha256": "d0bdc3551d4c187ef77a172aebd039fe86cc983463ab3247d098a62c0ca05476"
+    },
+    {
+      "path": "src/main/webapp/static/js/workspace-transfer.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8506,
+      "sha256": "d6d18237409bd281ed83c443030c985fcc3e04f9cbd552919d23f0892ed58339"
+    },
+    {
+      "path": "src/main/webapp/static/lab.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 844,
+      "sha256": "069ff8220bcac69e9e9f43cc79cca48aa9fcc8c031082452d0df025250e1652c"
+    },
+    {
+      "path": "src/main/webapp/static/lab.html",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1014,
+      "sha256": "799a4094938763ec83623647254c8f0412cebb82cf8ed103ec03aeaeae7d84d9"
+    },
+    {
+      "path": "src/main/webapp/static/lab.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2225,
+      "sha256": "707f7cdc589e15226091d09db7a055275465a78eb2d8237d7a860322455831ab"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/Apache-2.0.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/hls-LICENSE.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1338,
+      "sha256": "ca8773cf798c7ed997d4dd7c8e23c348699f8d5b7462636694cc14de6cda12db"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/react-MIT.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/react-bits-LICENSE.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/react-dom-MIT.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/scheduler-MIT.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "src/main/webapp/static/licenses/three-MIT.txt",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "src/main/webapp/static/online-music.html",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6113,
+      "sha256": "bebe26129742b42c254107a6d82ffe66b1909955f13b7fa42d2a9f18d8b8f1c3"
+    },
+    {
+      "path": "src/main/webapp/static/vendor/hls.min.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 413952,
+      "sha256": "484054e8cd03d3f6d1781fb7f402bdc318d8a4c527f933a95c624e27cc9a9470"
+    },
+    {
+      "path": "src/test/java/cn/yingku/AnimeEngineTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 27608,
+      "sha256": "50c643ddbb6a8c7b854ae0593317bc53ee4aa919b3528ce4d5a95eeef23b2978"
+    },
+    {
+      "path": "src/test/java/cn/yingku/CleanPreviewTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2468,
+      "sha256": "a51d0e89a0185648084ab5e0eb82f493e9f99793fd27232d9315370869e54c0e"
+    },
+    {
+      "path": "src/test/java/cn/yingku/CoreTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19993,
+      "sha256": "39e6f059f22a186855a645494ac68d48089d080e96be553930d8ffbdc6620c56"
+    },
+    {
+      "path": "src/test/java/cn/yingku/DesktopDiagnosticsFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8912,
+      "sha256": "3a593ac4aae29fce2a2ffcd020e689fa251ab9105c77522ed1a1df7a9377ba6d"
+    },
+    {
+      "path": "src/test/java/cn/yingku/DesktopDiagnosticsTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 864,
+      "sha256": "0f722802931bc5c7dcec6674acbea25bfc6ca6d45bc361639531b6196e63cb4c"
+    },
+    {
+      "path": "src/test/java/cn/yingku/DesktopStartupTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11318,
+      "sha256": "f94c5d987cf05bef2566c79f1d5f0c57fa1b1f845163f1fac610b7ce6ae55441"
+    },
+    {
+      "path": "src/test/java/cn/yingku/FollowBehaviorTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14759,
+      "sha256": "ae43c1ce593b8e206f88b9bda402dcd2f23e39b0e88e7a1bf14406ed4be84d05"
+    },
+    {
+      "path": "src/test/java/cn/yingku/InteractionBehaviorTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18726,
+      "sha256": "2f5dc3227c8ce675b747bddf7b520048ebb459eb991167b985cad497fbe8f68a"
+    },
+    {
+      "path": "src/test/java/cn/yingku/LibraryBehaviorTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7462,
+      "sha256": "7b5879189097d5a91e59de8bdd02031533b55104b95f8644d2e65dcace27f978"
+    },
+    {
+      "path": "src/test/java/cn/yingku/LocalServerTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1358,
+      "sha256": "1d5b6979cb387a7a671e6873e7d980b4f9c6091e98daa8b8caad8c1ad7b5c569"
+    },
+    {
+      "path": "src/test/java/cn/yingku/MediaSearchMysqlIT.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2880,
+      "sha256": "efaf0828ddd4bc12f6e73980fd529e98a953f7fcb0531b2f326efbdb6d801365"
+    },
+    {
+      "path": "src/test/java/cn/yingku/MediaSearchTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1946,
+      "sha256": "541863d1fb80ea5b783fe7176627658f90d68be791dbbd42b39f0fcf7f2341a1"
+    },
+    {
+      "path": "src/test/java/cn/yingku/MusicBehaviorTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16893,
+      "sha256": "fd6db043f8735d18216c2280419b3b020cc403223cac606e41463ca00f240a4f"
+    },
+    {
+      "path": "src/test/java/cn/yingku/NativeCommandTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2414,
+      "sha256": "1b178b601956f5182f3e0a1d337e38f1d14a9e570c2b29038520a21d00b13ae0"
+    },
+    {
+      "path": "src/test/java/cn/yingku/OfflineBackupTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4709,
+      "sha256": "d5c2dedb08a4dc468d5a99db87c34a08a0e16454f070cea2503848d219f60d97"
+    },
+    {
+      "path": "src/test/java/cn/yingku/OnlineMusicHeadersTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4892,
+      "sha256": "a4ddc34f87c3788811fb9384aa831158ef0056759531c05a875c2a5d3b9441b1"
+    },
+    {
+      "path": "src/test/java/cn/yingku/PlaylistBehaviorTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7682,
+      "sha256": "4833d40fcf7aff0088975bc47dd7866d4974fa259e7ac5d05be095af74976e29"
+    },
+    {
+      "path": "src/test/java/cn/yingku/PrivateMediaCacheTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2549,
+      "sha256": "a40251ac2863d80a0463e63793bfc37357a59c42fbab27a8390a2eeab004ef87"
+    },
+    {
+      "path": "src/test/java/cn/yingku/RegistrationMysqlIT.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3085,
+      "sha256": "0b7bf8a6b03aa7c449269bf8be9a3d408b1c5a0d0faa7d6d2ee52ccde63e0b61"
+    },
+    {
+      "path": "src/test/java/cn/yingku/SourceStopRequestTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1212,
+      "sha256": "ef31f11eaefb5dd31c7d9b98123532d8a0f4205ffb892237504c8170381e3e21"
+    },
+    {
+      "path": "src/test/java/cn/yingku/VideoFingerprintTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1084,
+      "sha256": "ad3bd031897a0832297c0309b336f89e634141cef99bb9e2612cb7f77c08fb6c"
+    },
+    {
+      "path": "src/test/java/cn/yingku/VideoImportMysqlIT.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14082,
+      "sha256": "743fdc2bdcf9b8778948c49f8762183f6e52b0cf941d55cf968352a432ecd2a0"
+    },
+    {
+      "path": "src/test/java/cn/yingku/controller/BoundedJsonBodyMvcTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7677,
+      "sha256": "d59b4d51ec92f7a993d3ce176bf18e06f11ffa7fddd357ed7fef63d2e534b164"
+    },
+    {
+      "path": "src/test/java/cn/yingku/music/MusicCollectionFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12024,
+      "sha256": "a8dd881348122c6cd015e5ba2a044cab5223359ebe5068d1e35b7efcd044c947"
+    },
+    {
+      "path": "src/test/java/cn/yingku/music/MusicCollectionTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 184,
+      "sha256": "64c4969efe73511d29172335e6be896cfa6a972af009f0c796f32882d0d59d84"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/ClipCollectionsFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6446,
+      "sha256": "fa9d95166c20d6d3902bb8521b0e1ac421ec7773fb088ca9a272455a8ed59846"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/ClipCollectionsTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 188,
+      "sha256": "4ebb7ab300a0d957534da1ec7a8db92b6c46847c0eb98ba438c3759ab822324c"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/MusicHistoryFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8393,
+      "sha256": "726cd8138292a748a7f93800209529de9c35a98ff29a48f9fb0a93ca979d7864"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/MusicHistoryTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 183,
+      "sha256": "e180f37d3d3e0cf0e5c48f168c7b65f051c421d1cb3810ac34152d387b30d595"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalFeatureFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18145,
+      "sha256": "62417876963799003bdcf52e74605022695cd9784b58668113255221b4f706a8"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalFeatureTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 190,
+      "sha256": "1247e003810d0790da5b7eca62e6ac9c3b1ef8503bd3f643cb44a24a7f223912"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalFeaturesMysqlFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 24217,
+      "sha256": "0469a81c7a3ba0a02ad26e2b5d7dffc30f5098af538a47571a5f734ea7fc4c8a"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalFeaturesMysqlIT.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 323,
+      "sha256": "0de653b6425de744f62fd4d5e25b5042c78569cb4e2924fa3eb71ad2e1f2008f"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalJdbcFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6853,
+      "sha256": "4a25bd5346d7eb0f9578c4f572f5b79899377501a792ced58bd985ce1fa374f3"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalSearchFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6969,
+      "sha256": "6d6102e92e39bb5095b56bd82d4dfd70d3bf64a86c337023c2625eeff2ba24bb"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/PersonalSearchTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 187,
+      "sha256": "7b1649c50d93522bbf308ec4c023983c6686d05e2732b369cd4e536e9da16ce3"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/VideoWorkspaceFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12622,
+      "sha256": "15256084d6da52eb6f8cebc92a876a7f70080d9870aa8d613e6d6a329b7999c9"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/VideoWorkspaceTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 195,
+      "sha256": "70306cfaaa2a40783da14dc23923c6c7a57217299d02bf17a1fa7ffe725650cd"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/WorkspaceTransferFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9215,
+      "sha256": "6f2d953847e17ff59bb5c7a38b6bdf7aa2eeb7157690613443b84e582b7b5d0b"
+    },
+    {
+      "path": "src/test/java/cn/yingku/personal/WorkspaceTransferTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 196,
+      "sha256": "bde9f3a9f4539fa6cf0183e5c5303be799b4d514bd98fc230718b49352e3874d"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/BoundedJsonBodyFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7082,
+      "sha256": "108ffb20652f29d4e91eebf8b21ebf3938a53e5f8b87766c0cc8128c357c8a42"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/BoundedJsonBodyTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 180,
+      "sha256": "95a54753831de86471ab2f5aefdad7a744c5935b499c44aad647f5b4510b03c7"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/LibraryIntegrityFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15748,
+      "sha256": "fac87f06fb62b8dd9a27849d16dd05c2f3fb7b20dd4f8b9542822101e8392307"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/LibraryIntegrityTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 197,
+      "sha256": "64ae5679be1cade8f4a2ff3e4d7cd5a2088fbd9a392713e1966630de9bf7f447"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/RuntimeDiagnosticsFixture.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5815,
+      "sha256": "fdd5405fc0f8ecbca29fbfdc423f96442a8ab0b57e37594473ef35a23758df17"
+    },
+    {
+      "path": "src/test/java/cn/yingku/utils/RuntimeDiagnosticsTests.java",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3004,
+      "sha256": "ba28b2e7d0623888caa8278c6524f24ce5f4350200e966becff8d290e038c11a"
+    },
+    {
+      "path": "ui/build.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1977,
+      "sha256": "ca1ffa5ec7ecaa5f6c09470d825882bb340348e6bbb7bfc4dbdeb33b5093651a"
+    },
+    {
+      "path": "ui/components.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 420,
+      "sha256": "55453ea638b7caeb61bb92283cb1a0882e7a204acc6f2cdbfaa6b8ddb0a19654"
+    },
+    {
+      "path": "ui/jsconfig.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 75,
+      "sha256": "413559f432d1b5f52d04dcfb6b84634e9ac57a06639554ad04ade1303b39f21a"
+    },
+    {
+      "path": "ui/package-lock.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19958,
+      "sha256": "3b317f8c6f8cba9acbcb99bab8f849a3e48e047e061b81bfcb0e666300ad586a"
+    },
+    {
+      "path": "ui/package.json",
+      "contentEncoding": "utf8-lf",
+      "bytes": 348,
+      "sha256": "7cadaddfb1ff357e39f8a0b0756d2a9933bc235b36dca8eb935986d249c1f730"
+    },
+    {
+      "path": "ui/src/badge/ProfileBadgeRig.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 25741,
+      "sha256": "1ec17a85ef9abc79d55c39976d9c990b8c4d6a17531236979407c5ae95054123"
+    },
+    {
+      "path": "ui/src/badge/badge-geometry.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8398,
+      "sha256": "602ab6c900a3040f21e66e767af242f9af69b098d9df1a9277686fef87ae3c00"
+    },
+    {
+      "path": "ui/src/badge/badge-interaction.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4550,
+      "sha256": "85ee0f83cd76af2ffe8f9f5a86fb9fafc815d0a649f37e2e358817607cabfa85"
+    },
+    {
+      "path": "ui/src/badge/badge-materials.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8323,
+      "sha256": "2bcba1dd07dafe93d5e3d8799aad300889ca942ed65699947639faf7a095e80b"
+    },
+    {
+      "path": "ui/src/badge/badge-physics.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 21203,
+      "sha256": "ca50bb64f8b5b16bcc05758d9ac50a0ab7c58c3e031a1e3a9f7c204a051859d3"
+    },
+    {
+      "path": "ui/src/badge/badge-resources.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2915,
+      "sha256": "087d8e5f63ecd0ed7edd404ddd30554333b5fda360cd6e5c7e639dab3ce9e102"
+    },
+    {
+      "path": "ui/src/badge/badge-scheduler.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5058,
+      "sha256": "5a1da38db757541be865a42e7081b08ec69e500012fec7f3ab529b199e9b9395"
+    },
+    {
+      "path": "ui/src/badge/profile-badge-rig.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 656,
+      "sha256": "3efefa28064c60799de3c0999d1bfecb7cacc523588eafea0b063b9427b81c84"
+    },
+    {
+      "path": "ui/src/components/frame-policy.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 450,
+      "sha256": "ed992617452408f0d413cd6d9d45cae8348b8667ff73f4d2eeeaf32f9d24c6a2"
+    },
+    {
+      "path": "ui/src/depth/DepthRail.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16379,
+      "sha256": "7e422a2fae3426cc96b627239572e72043e5e0f3fc3713ed6664feaa840f57c0"
+    },
+    {
+      "path": "ui/src/depth/depth-interaction.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2008,
+      "sha256": "efb5be4b6857537a786f04eb3428920a368abd3f2183d63ae02c6143e924f044"
+    },
+    {
+      "path": "ui/src/depth/depth-layout.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4295,
+      "sha256": "c80a56b586972c9e72da18ae4a025f22cc5f1cb5b6c77096483d5c68c1bd629c"
+    },
+    {
+      "path": "ui/src/depth/depth-motion.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2312,
+      "sha256": "9784962d2a3cd152afc6a730d1207ffc575bf493e32ae7b52c4d8bf2b98513e0"
+    },
+    {
+      "path": "ui/src/depth/depth-rail.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2717,
+      "sha256": "0a514e4fd20dceee49badc9e3c86fa7d040357d2d5eb0958323a1699692b70c0"
+    },
+    {
+      "path": "ui/src/entry.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10434,
+      "sha256": "a69940ac0fb85e1926f2e7319c018d53276d1464e30da14e6ffc686b10d4b4d5"
+    },
+    {
+      "path": "ui/src/entry/CinematicScene.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9481,
+      "sha256": "12b1cc38231db01e312077de1fe3f39f313de1d199106e06a1b807eec553ef23"
+    },
+    {
+      "path": "ui/src/entry/EntryHeadline.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1054,
+      "sha256": "225129a36235cbb253d84e18a33dc099a190c198079260e7c2b54e53b8975a18"
+    },
+    {
+      "path": "ui/src/entry/SceneCaption.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 618,
+      "sha256": "cf10c4d37874cf34b4530e79be0fbd6390f75756b953b7947f342502334a863b"
+    },
+    {
+      "path": "ui/src/entry/SceneControls.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1782,
+      "sha256": "5507f7e9ca116a60446e3abf6035d4495949c7e14991370a24c0c903062d50ac"
+    },
+    {
+      "path": "ui/src/entry/SceneStrip.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2010,
+      "sha256": "b58835d2225042feefdac3b86e901c21f7de91c2e4d5e2cd6cab891075be9cc7"
+    },
+    {
+      "path": "ui/src/entry/SceneWipe.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6084,
+      "sha256": "9c150006d01eeab72cbba681fc22b9508ff428cfe41c035cedc3b79e4e4d1a7c"
+    },
+    {
+      "path": "ui/src/entry/entry.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 26961,
+      "sha256": "73601f633f0400e99426d900b0f405d1a2174e214217aaf4960aef13146d73c4"
+    },
+    {
+      "path": "ui/src/entry/scene-assets.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6936,
+      "sha256": "b80c43993fd3eb9a8bbafe6d01af25ae597f0967b506aaaa64a87862b2092b74"
+    },
+    {
+      "path": "ui/src/entry/scene-grid-wipe.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4442,
+      "sha256": "3462b4786e979454efb6e74660454e60baecf1d87f1bd1edbc67a384afabd410"
+    },
+    {
+      "path": "ui/src/entry/scene-labels.js",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1362,
+      "sha256": "e6ea109f697bcb471d5ad79dda15259b29b9ec0e470ddc9d8b05b71cb07b29d2"
+    },
+    {
+      "path": "ui/src/glass/LocalGlassSurface.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17747,
+      "sha256": "979bd0030e840646a15f0e17894ff1f8d43efafe12ecc5f293de944ca2c0873f"
+    },
+    {
+      "path": "ui/src/glass/glass-geometry.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8307,
+      "sha256": "1bf7848a617245f8ccffe83875e7a29a5ca320e49710603eba64d78d7eea7441"
+    },
+    {
+      "path": "ui/src/glass/glass-optics.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8349,
+      "sha256": "fd5f7fa7c3f6711e6b71fdbbd1e751d885cee5b0b548fe73f6469359c052de18"
+    },
+    {
+      "path": "ui/src/glass/glass-scheduler.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3303,
+      "sha256": "4a55a80850ccace744271b3b097637b833aa4aec64880966f6385a2935a4aae0"
+    },
+    {
+      "path": "ui/src/glass/glass-webgl.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13891,
+      "sha256": "9811051979182cbd13cd39f182741f03e280f2aabb4ff4dacd15c591ab25d8b7"
+    },
+    {
+      "path": "ui/src/glass/local-glass-surface.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2645,
+      "sha256": "b8ca682721bc618cb3e261908fa72d61f5752725bf4d4f0e9a92953b51d9fed7"
+    },
+    {
+      "path": "ui/src/home-glass.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8140,
+      "sha256": "3aed92257b2f872ecb1802afd3b2e6fdf882d74b7e479ccdc37ac923f6c66fdd"
+    },
+    {
+      "path": "ui/src/home-rays.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 475,
+      "sha256": "24cf109c355b6188244c7dfda2ccc227103454d224111deb00292b8bbb73b248"
+    },
+    {
+      "path": "ui/src/home-rays.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2845,
+      "sha256": "aea9aa5aeda4d22cffaba936387b0451fe9fc3ef326aa3c79ffdc2ffc2b88167"
+    },
+    {
+      "path": "ui/src/integration.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8823,
+      "sha256": "81809d78aa4841af910d99ae53ea3388e316563a693e4ecf2e272518e0c4f3fb"
+    },
+    {
+      "path": "ui/src/lanyard.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18505,
+      "sha256": "856d2962729eb31e4934b35f949f33641ac243e3c4844164537f3c5af8af70e6"
+    },
+    {
+      "path": "ui/src/main.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 18434,
+      "sha256": "57e2ef3593ce96ff389ff20af8e9b2051e4781485a671847a43517fbec6efb83"
+    },
+    {
+      "path": "ui/src/orbit-gallery.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5251,
+      "sha256": "8c0dab53bf2e07023eb5573a4e13a8f9996517bd9d96ffd2947b070fec24aa4b"
+    },
+    {
+      "path": "ui/src/orbit/ArtworkOrbitRail.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16599,
+      "sha256": "af3ccdc56110d4ff23c92b1b7961fab6e9acac86fe363100086ac81f9e4977b7"
+    },
+    {
+      "path": "ui/src/orbit/artwork-orbit-rail.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1897,
+      "sha256": "0625ceea8b626c5749b23d513d47063e3632eeb7062fc68c1bd3b2e76d228884"
+    },
+    {
+      "path": "ui/src/orbit/orbit-interaction.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2187,
+      "sha256": "514a269450e13fdc7248787f4b3e8c8990a99e8c4685722100fe31289360f74b"
+    },
+    {
+      "path": "ui/src/orbit/orbit-layout.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7928,
+      "sha256": "fba024ebd4b88ef5b334709ca229bcf47b51e2968be4f6618f9a373ec4a02663"
+    },
+    {
+      "path": "ui/src/orbit/orbit-motion.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6524,
+      "sha256": "0af01d421920eda6368fe95121f68b4d7cdb55d18772d97d05e2ed1c311d5719"
+    },
+    {
+      "path": "ui/src/rays/CinematicLightField.jsx",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13468,
+      "sha256": "3f39b815e9bcec6ebf543d18b6a073406b4bf01f4cdbd52f7168806ec969ba86"
+    },
+    {
+      "path": "ui/src/rays/cinematic-light-field.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 221,
+      "sha256": "745fa51da4964776a2a0166857f94bcaa2b131bd6bf92fa46796226cc5ce58e3"
+    },
+    {
+      "path": "ui/src/rays/ray-budget.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2812,
+      "sha256": "08aff48710ffe69ffc29b76d7130c4f4f4abee8ad59febb9d3447d84e1e6eadf"
+    },
+    {
+      "path": "ui/src/rays/ray-optics.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6824,
+      "sha256": "10b465520108cdb4824776548c25871082a765eacdac93f6cadf1465be4a996f"
+    },
+    {
+      "path": "ui/src/rays/ray-scheduler.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6139,
+      "sha256": "a97d9b4a455726598d953f418b66379303f6208b9cbe5a17aec7e4a618a93e94"
+    },
+    {
+      "path": "ui/src/rays/ray-webgl.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10841,
+      "sha256": "294daf38f941e56f32882864f4843e094922b7bbcfb06dbf9b7d691d085a407f"
+    },
+    {
+      "path": "ui/src/registry.css",
+      "contentEncoding": "utf8-lf",
+      "bytes": 64,
+      "sha256": "48d779420add5632c3cce1b049d08cf05761481bc233fd7c1bde65c5c54ec82d"
+    },
+    {
+      "path": "ui/test/admin-diagnostics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3241,
+      "sha256": "dbf2be3b13319f67aba19ce2035c92b5787013b263111155d454a2ac86a933c2"
+    },
+    {
+      "path": "ui/test/animated-content.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7542,
+      "sha256": "b764357132a7615a5805b1a6bb7135df34298de6927d661f45abac485bc8b8db"
+    },
+    {
+      "path": "ui/test/anime-source-decouple.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15983,
+      "sha256": "3ab9a0546f650874d19844bb311b40fd6c4d22d81a556bca02bdf416f4190a56"
+    },
+    {
+      "path": "ui/test/anime-watch-plan.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8266,
+      "sha256": "083c6c28827ea763e6b4fced36486462160119f3caa2ce7b1adc1a4b897b3624"
+    },
+    {
+      "path": "ui/test/artwork-orbit-rail.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8973,
+      "sha256": "2c6d6fd96bd1175dd0a0359c902ce83737357010288d2f2f91ff7177aa73d864"
+    },
+    {
+      "path": "ui/test/artwork-pixels.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12191,
+      "sha256": "09771f7d2be4b4024ac49d706d039672052a8a296990a57fcceba4738e33b45d"
+    },
+    {
+      "path": "ui/test/badge-interaction.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2812,
+      "sha256": "5e3559274cf63c58fcc912a668b496d214ce415ab8bab61745e1becdebb51c4b"
+    },
+    {
+      "path": "ui/test/badge-physics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5167,
+      "sha256": "d8528c28d691ad03ad1fa8af6e4d36bb92229d18c8974531069b2fde3df35cee"
+    },
+    {
+      "path": "ui/test/badge-resources.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3208,
+      "sha256": "bed86c0a657bd741bf90cae1b7074f223f6412cac5e11bcc5bd9f221b7f2b6e9"
+    },
+    {
+      "path": "ui/test/badge-scheduler.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3304,
+      "sha256": "9121f003eaa26cf6bcf27511447e7931fabe4b4ac5c8dca5496d053710ec493c"
+    },
+    {
+      "path": "ui/test/batch-import.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7833,
+      "sha256": "fdc448b7474caa36891eb450f57bd63aa6302cb6e5f6998b8ec27bb4b78c7b2d"
+    },
+    {
+      "path": "ui/test/bell-toggle.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6652,
+      "sha256": "9dbb88370f2c4339b553855a0d89feca10da79d63cecd98f4d6cb2374056b0b9"
+    },
+    {
+      "path": "ui/test/browse-interactions.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13668,
+      "sha256": "123cb6f45b7620c40e913cb46263990f610da721a085a45c5efda3a17dbe5cae"
+    },
+    {
+      "path": "ui/test/cinematic-light-field.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7811,
+      "sha256": "fb4e5a89bc0c6f4596a6793e281b433d6ff65470e84bcb26db72d70b80f695a5"
+    },
+    {
+      "path": "ui/test/circular-seal.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4177,
+      "sha256": "c3ab9aa5441f3484c9f08cead6d895c3df7b7f4537dbae5fb84c1045e8a422fd"
+    },
+    {
+      "path": "ui/test/clean-source-export.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8989,
+      "sha256": "9a49e451135eb6ce1d5b2806c596ea7ae679d2e962c18008a656871d0280ddb1"
+    },
+    {
+      "path": "ui/test/clean-stage.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2664,
+      "sha256": "b607ec569e27ef31b93e0d5dc16c16f86a192df8d5ab7ff32029c1b314c61f30"
+    },
+    {
+      "path": "ui/test/clip-collections.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4358,
+      "sha256": "62a615086422f2d8fd93240ffbfd82f8a20d8c9afcf963ed2fa4d5a143b67c25"
+    },
+    {
+      "path": "ui/test/collection-tools.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8173,
+      "sha256": "661e3d34d0e1f286efb60336a43e6107f62e192cdcc413d77b19aa9c2a52a1ab"
+    },
+    {
+      "path": "ui/test/confirm-volume.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 21636,
+      "sha256": "5abe337e00ccdd961772e7f66776f705a1729511675f0529f190c2564e9d3264"
+    },
+    {
+      "path": "ui/test/curved-input.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16194,
+      "sha256": "d51eb20b62178d80f5ad9fb691847d6cd24bc2ef3038cd2bb1ca6a776e1d69a5"
+    },
+    {
+      "path": "ui/test/danmaku.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 20668,
+      "sha256": "8c8427d3b00379dd36e22fc95fe71108990a8a90961a74f67116481d60c51c37"
+    },
+    {
+      "path": "ui/test/decrypt-image-trail.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13954,
+      "sha256": "d3dea438802229a02af33f6ee1ed645f7c410f6fb51d1e3e235d5d61a23d0ae5"
+    },
+    {
+      "path": "ui/test/demo-media-browser.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3359,
+      "sha256": "0129c83fa22ef2fab583b3401d0a93fab5f7a0201d4ea867053813d2485f7cb9"
+    },
+    {
+      "path": "ui/test/dependency-inventory.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5975,
+      "sha256": "410de892fb362f62247f5eaa507c2ea3b0481af75118bda736c4504dbec922af"
+    },
+    {
+      "path": "ui/test/depth-integration.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8757,
+      "sha256": "047ac4b7165175bcbf06cece92bcc75196c9ad49742b12d362c6910ae7d22ff0"
+    },
+    {
+      "path": "ui/test/depth-interaction.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2377,
+      "sha256": "dd56e26bef24adfd5bbaeb299168dfcad72fef085fdeb41d95a1e03b9652493f"
+    },
+    {
+      "path": "ui/test/depth-layout.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3488,
+      "sha256": "0b2ce75854d5d8bdffdf1917b3859c6a42376411f4274df8fc7fa53b42a0a858"
+    },
+    {
+      "path": "ui/test/depth-motion.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3366,
+      "sha256": "057e11f659841ee1e3561b83754b777cc0cbef757d774d0130ddefbe14aec357"
+    },
+    {
+      "path": "ui/test/depth-rail.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8776,
+      "sha256": "988d145a7db99163384a9a4729fc56469de6c9b9cb1bde927d002ee27ca08578"
+    },
+    {
+      "path": "ui/test/echo-text.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 43260,
+      "sha256": "483c4f8ce55df5d3b694e471dd99c403620618d694f46c3a886fe8bdb4f1823e"
+    },
+    {
+      "path": "ui/test/effects-pack.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19889,
+      "sha256": "bba54416afcd836c4c0129b0fe4ad58b7245c994e338dff469f7ec2017638f21"
+    },
+    {
+      "path": "ui/test/effects.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 29975,
+      "sha256": "700c80ba09d28efc4f4146b201a56622e69875e5a9eea57bd0c236198e0a5807"
+    },
+    {
+      "path": "ui/test/entry-cinematic.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 30968,
+      "sha256": "36f18c75c70a455120f8a88991b057983579f19e298cb0be9ffd4c7664d47cc9"
+    },
+    {
+      "path": "ui/test/entry-dialog.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3905,
+      "sha256": "de5fd1246a80ad256c5ed7c4c57729bfc0ac766f7813a3963d9c0e680bffcfff"
+    },
+    {
+      "path": "ui/test/feedback.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11866,
+      "sha256": "cbd07dd111537d8f43d964bcec9076deb301d4ed6d4bd9f262d3ed20c17177a9"
+    },
+    {
+      "path": "ui/test/focus-rack.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 48474,
+      "sha256": "c1f28aed849f67d7a7833c69dd74a37c4e4b12e41cc70172f0412e9cc49eb507"
+    },
+    {
+      "path": "ui/test/frame-policy.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2069,
+      "sha256": "5d9c4b0eb056e227e890adb7a7469924faa6d3e959e55dd06bec72e1f69a9a21"
+    },
+    {
+      "path": "ui/test/glass-geometry.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4005,
+      "sha256": "409c53e39ad9fa04ce4c4600db1bb3eeb9e5122cff6da10f7a59c03b89c9cb95"
+    },
+    {
+      "path": "ui/test/glass-icons.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 28402,
+      "sha256": "520a4f526409a1c61b53405578d8252045b7d37798e847affed15b99743666ff"
+    },
+    {
+      "path": "ui/test/glass-motion.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16326,
+      "sha256": "97501b66d7d0977c60f1315d5c03f6f07ceb8272bf646ea847d8a7423994f8f9"
+    },
+    {
+      "path": "ui/test/glass-optics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2588,
+      "sha256": "87d76e26e2dcbc1a55568be92a698ac5c9e1084ed573ab1c1a97f6ec05d3b93f"
+    },
+    {
+      "path": "ui/test/glass-scheduler.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3074,
+      "sha256": "2c2f0fd29e25d1500f64e0c78f1df74ffddefedc42ecf7e427fc60b56c5ff413"
+    },
+    {
+      "path": "ui/test/glass-shell.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13964,
+      "sha256": "4ebab583078a8cee6ba2110483d241340c6c97b3cf7a0b43105343443163e96c"
+    },
+    {
+      "path": "ui/test/glass-webgl.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7697,
+      "sha256": "954f81e0498618508ffcd408ce44966f525b9c919222a1f2b40b6439dd4c7923"
+    },
+    {
+      "path": "ui/test/glide-select.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9128,
+      "sha256": "1648f36f6d6d4ee0347fd7a35d01a75cb669c341f79483ebb0754bfa126a0044"
+    },
+    {
+      "path": "ui/test/global-search.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2604,
+      "sha256": "ff740b665491ca41b9efcbf5c1cc0ee7d1e095f19e2f8d9316ffb41c4a464530"
+    },
+    {
+      "path": "ui/test/gradual-blur.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6882,
+      "sha256": "dc27908fd9fa0a1447cd4f88f325f845a3d4f9374f00abcdfda7260bd96541d6"
+    },
+    {
+      "path": "ui/test/halftone-reveal.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 72028,
+      "sha256": "2ba3e9a8f7d0e0a23bb3bd53f876101bacd9711b9d1a36a2763c6a554dd56c5b"
+    },
+    {
+      "path": "ui/test/home-glass.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4567,
+      "sha256": "fc8f135146a394eeb2b34ed78d7deaae2e8fceeae773320a5fc2f9296ea00a0b"
+    },
+    {
+      "path": "ui/test/home-interaction.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3728,
+      "sha256": "b45f0344c8b5abf906dc4cc7f0f2ed1017698fbb22ee8427a96ebf0d4f6490bf"
+    },
+    {
+      "path": "ui/test/home-poster.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3522,
+      "sha256": "002550a0d96860c3ddd0534ab058a2097ec81b0007dac37778e6548056c0a5db"
+    },
+    {
+      "path": "ui/test/home-rays.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2733,
+      "sha256": "6e42b5c8d5f8deed80a06b749d085cd23c73754fd48b965154116de1f86018ce"
+    },
+    {
+      "path": "ui/test/hover-preview.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14580,
+      "sha256": "fbb0e5e15550a57a4972ad6971753d51aa310ee35980074ffd4166d38d114f76"
+    },
+    {
+      "path": "ui/test/lab.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6293,
+      "sha256": "64e8c5997e872eb5dffe977fdc270e632bf70907278b3286293ca2efe6fb9e95"
+    },
+    {
+      "path": "ui/test/library-maintenance.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7593,
+      "sha256": "ba8541698116c725ba682b1d8d822cbfb838ccd5adb4abbf9d23fbca23a29faa"
+    },
+    {
+      "path": "ui/test/light-field.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5168,
+      "sha256": "5c1a781bd72463322118e18ecb53fd17b3836e4223df39f4fb5a0ebcde24a1e6"
+    },
+    {
+      "path": "ui/test/line-sidebar.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9960,
+      "sha256": "f1e88b9a8bb4b3076619efdec717ceb7c97b09801e004229f30bb3d236c80739"
+    },
+    {
+      "path": "ui/test/local-glass-surface.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9603,
+      "sha256": "9e1cd96bb7bda05000a66f41a9392ee9a17d6da45b74ea6097ef1d2c6fe2dc38"
+    },
+    {
+      "path": "ui/test/local-lyrics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2595,
+      "sha256": "ae34b073ec9a10e0182c948ef6e9f947a24ebee38d63178b25a8a31e725af2ba"
+    },
+    {
+      "path": "ui/test/media-catalog.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17073,
+      "sha256": "a9fde1fcb2a1054cf83ca85528b5fdd9f73db1518a307272c04b5bc422f3da6f"
+    },
+    {
+      "path": "ui/test/motion-prefs.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9653,
+      "sha256": "f66223edbb4b9622a9f9bdbae7b605063cb830ec307434d3155c9ec41d98c6e9"
+    },
+    {
+      "path": "ui/test/music-collections.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4151,
+      "sha256": "958a0e44cc06d9692a4b2da6f7ef2361a162fbb87651385ab8682cdafe4212b0"
+    },
+    {
+      "path": "ui/test/music-history-exit.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4383,
+      "sha256": "16548d776bffb38d5d830aa0d16092bc6e5ac91db3a47febff52beb67fc10747"
+    },
+    {
+      "path": "ui/test/music-history.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8390,
+      "sha256": "b3a49b8e149c455503fb0bee1797175b429d961a461a272a2c1b74cfc1bdbe4c"
+    },
+    {
+      "path": "ui/test/official-glass-surface.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2535,
+      "sha256": "ec57fc3c703e6b61186240feba1eebe27b434771c47457f170d6edd388d5373f"
+    },
+    {
+      "path": "ui/test/online-music-page.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 25481,
+      "sha256": "9f7e38adcd21715f7f10c9acb660e31715abc50c0509aff97c786484173cff17"
+    },
+    {
+      "path": "ui/test/online-music.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7826,
+      "sha256": "f2dfcc09d43637007c7c74f8e750aec111de75b4603c602f1aac53a177e743eb"
+    },
+    {
+      "path": "ui/test/orbit-interaction.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2173,
+      "sha256": "2ffd46c75848cda0443ae9d676c4e74fce16f1054d91cf366368fe213f29a3c8"
+    },
+    {
+      "path": "ui/test/orbit-layout.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2776,
+      "sha256": "542be105026fe5d62ffd26681b87034471df9feda68f319ee2d99f169a9ecb1b"
+    },
+    {
+      "path": "ui/test/orbit-motion.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3131,
+      "sha256": "f9a246a0edb29afcd1242b47b68b101c495437c5fd8327bc872c812a3af45c99"
+    },
+    {
+      "path": "ui/test/orbit-reveal-counter.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15679,
+      "sha256": "d5ea9e7a541c458b6841080afdb045ff1dae6b127e060d316a833986c0003f7f"
+    },
+    {
+      "path": "ui/test/overlay-keyboard.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2137,
+      "sha256": "08a73dd4e5cd518ffc654c500c23f72dca5e1a8cf481c9f893933c6f1ab106f5"
+    },
+    {
+      "path": "ui/test/personal-checkpoints.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6800,
+      "sha256": "69286bee09b2f6196ad5026c3acc321cd0ff932733a901124fce6e944c4e8e14"
+    },
+    {
+      "path": "ui/test/personal-search.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3514,
+      "sha256": "f1ce712551415652f78b48b7c6fd9c2d5465852cae542a792b278dcef16f087d"
+    },
+    {
+      "path": "ui/test/pill-nav.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16117,
+      "sha256": "3fd1138edb9600fff49d76c7bfedca5caec0cc0bbe5ebc6dc787225b2ba0e2ce"
+    },
+    {
+      "path": "ui/test/pixel-card.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 36815,
+      "sha256": "4a2f2bc054b932d7c39c3a9e28505576a60ae76b27025325b2a8a06ac1ce6f13"
+    },
+    {
+      "path": "ui/test/playlist-interactions.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8742,
+      "sha256": "bbc2ee271b0c24ff297144e6ef9d00f7ad0e2a347c18930fd885b1359162a3f6"
+    },
+    {
+      "path": "ui/test/privacy-history.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1727,
+      "sha256": "1da1552c9b724fd4a287e4cefbffd995662920d7de402c89f5c590678696b601"
+    },
+    {
+      "path": "ui/test/profile-badge-mount.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7988,
+      "sha256": "d52c6122add7f2623818e2f232c66419270850cef41168e22a23d9a3254f879e"
+    },
+    {
+      "path": "ui/test/profile-badge-rig.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7698,
+      "sha256": "9c4c5242e06279f6c4fcabf71e2e4c1677cfe4b0d5345213f1ba9cbf56646d44"
+    },
+    {
+      "path": "ui/test/public-docs.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2555,
+      "sha256": "ab478a1b8292d6b0d7b5c06c28cb60e066ea5bd4c174e3661f46b856e2cca185"
+    },
+    {
+      "path": "ui/test/public-source-scope.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11630,
+      "sha256": "3bd2e62a16f390c289474d58806c6df5401ffd1e825960adf34f69d494a034c7"
+    },
+    {
+      "path": "ui/test/r6d-bundle-audit.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 6047,
+      "sha256": "64620cb69db5cd4feb9a89a51b379d4fd191cd767cbed4ed2d1db1777af08aad"
+    },
+    {
+      "path": "ui/test/ray-budget.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1951,
+      "sha256": "6890b0f86c4f265f8082d23700c359626d2648661c3301ac185ad3bcac9e7bbf"
+    },
+    {
+      "path": "ui/test/ray-optics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2636,
+      "sha256": "9bf7d8e65e56dde96bd80183b79c83ff675f9320ffab18f5ab1b73e3b808056d"
+    },
+    {
+      "path": "ui/test/ray-scheduler.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3971,
+      "sha256": "1cd65b01d42be71c57f5bb366a75b87414ff3b9fee28b2da346011ae64ada0fb"
+    },
+    {
+      "path": "ui/test/ray-webgl.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5457,
+      "sha256": "e89291207ca6cf4615eb76242b5f80c766d021935e5914c6603cd761cbfab66b"
+    },
+    {
+      "path": "ui/test/react-bits-dynamics.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 17823,
+      "sha256": "276735a2481ca42fd10f90ffed18ce45eeb6a32661b4d2402afea5507daff0c4"
+    },
+    {
+      "path": "ui/test/react-bits-extra.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 24507,
+      "sha256": "345545389345c053a2d846249530b6ba31c743b5aa29baf270f4ba23c4260c07"
+    },
+    {
+      "path": "ui/test/react-bits-motion.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 15556,
+      "sha256": "1ed2f1eca64801aa713b4f94afd8c38ccd4fd7b2155db8ee9845b9d55f200ccc"
+    },
+    {
+      "path": "ui/test/react-bits-surfaces.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 23103,
+      "sha256": "15200ab18d41270e6e8883ea70dfa9e2a927aa706bccf82fe108def808fed04b"
+    },
+    {
+      "path": "ui/test/release-assets.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1817,
+      "sha256": "25f64191034e93243bce5aef2c6c1e497e7a1d5eab0346e6dd4c394133c23070"
+    },
+    {
+      "path": "ui/test/release-bootstrap.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1564,
+      "sha256": "a86116435bf17d28c0505b09e3b6920456fbc864a5b6ce644f4f36d7d7c7b068"
+    },
+    {
+      "path": "ui/test/rolling-gallery.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10019,
+      "sha256": "c916ff6bbd3592a76a4b8f91b5fc5f765b152adc4ddc830c79502a16b5903f55"
+    },
+    {
+      "path": "ui/test/rubber-segment.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13735,
+      "sha256": "016ae3ae9494a230c765e5d43fadf7cc4ae761620bea7e62c6fe6052bd06b17b"
+    },
+    {
+      "path": "ui/test/scene-dock.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11653,
+      "sha256": "c7ee5d2f5a6d51e818dcead9a02d93fe10aca332182cb0501c3dc3396b12c1bc"
+    },
+    {
+      "path": "ui/test/scene-grid-wipe.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5522,
+      "sha256": "6d85361bf1f1008ca27b4911c5702b8a7bb646f0de5adb78a9fe5ef66a9fca08"
+    },
+    {
+      "path": "ui/test/scoped-dialogs.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5479,
+      "sha256": "d642d50a88d8786040d8b202c0d172a20983dae3ed36919a57a71be72d3c2bf4"
+    },
+    {
+      "path": "ui/test/screening-reel.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11773,
+      "sha256": "332d96dc4ebc16213b01c55dcb9e8ba5e06e03c7442b7a64ee3db8881d62f334"
+    },
+    {
+      "path": "ui/test/screening-room.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13653,
+      "sha256": "d883c926b2dec0c420d6438103e4f4645457f5c9d86f2888bd84262051f460d4"
+    },
+    {
+      "path": "ui/test/screening-stage.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 12332,
+      "sha256": "7dbf085d082ae763fa613d882dd770ed563b6cd19bf9e99793ec782e7a052b0c"
+    },
+    {
+      "path": "ui/test/screening-stars.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 10514,
+      "sha256": "d9ed3914b13114163ebc940b84ab78db13342239b615b69451e4e3ebc93b279d"
+    },
+    {
+      "path": "ui/test/screening-theater.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1944,
+      "sha256": "9a9874e9ffd8d2c276c8f1e24c38099955aa4a696741c67c4062314c1b2f0b04"
+    },
+    {
+      "path": "ui/test/segment-player.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11269,
+      "sha256": "33b489806060b06aba51487883b2fb4527e54bc2f2fb972a38458d2a95274197"
+    },
+    {
+      "path": "ui/test/session-resource-cache.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1626,
+      "sha256": "79ffa9ca2c7a3b1a11321c44eda206b2bbefbc875982851967191a564bf4a6f9"
+    },
+    {
+      "path": "ui/test/shiny-title.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7988,
+      "sha256": "f47e32e9f7ea87c524feaceea0975d4a820499cc87389f59fadd29edfed599b5"
+    },
+    {
+      "path": "ui/test/showcase.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 9955,
+      "sha256": "254726f99b5c7101ea20cdeb9b65ac9e09c0dbec1da25b3a886b6df2643e8417"
+    },
+    {
+      "path": "ui/test/social-widgets.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 16741,
+      "sha256": "e7c6b00a064ab19cce48d2ae0b52b2d5dc9b4a09bc81d0aff26e0e244d370817"
+    },
+    {
+      "path": "ui/test/specular-button.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 14323,
+      "sha256": "a06e2d4664ef188042b59ed15063eb2e51eef1492991e1ebd69d62ca0f198a59"
+    },
+    {
+      "path": "ui/test/split-flap.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 42425,
+      "sha256": "e49c6692254a9a9c8399d255b6ffeeb57cead9fc1d76b0dfd09ce335cc398080"
+    },
+    {
+      "path": "ui/test/squish-switch.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 13956,
+      "sha256": "e23a973014390dcc60d620c9ea47af9df998edcdd39736d148787a1135a2d92f"
+    },
+    {
+      "path": "ui/test/stagger-menu.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 8869,
+      "sha256": "2c34af2e81140cada5f23c731363c259cf964635e13e53b0c39617c3cada6e64"
+    },
+    {
+      "path": "ui/test/stepper.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 22063,
+      "sha256": "9e132f76a4e59b2734307541f9809e24f306573ea3257e3cc06efe3a53344bb1"
+    },
+    {
+      "path": "ui/test/subtitle-workbench.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7270,
+      "sha256": "a596855c663878da4265fb69ed12cdb67d93f1c7b3a9b432aee7b00dc2afb1de"
+    },
+    {
+      "path": "ui/test/subtitles.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 3471,
+      "sha256": "a536c9acbb2acc30962af5a79affd7cd5f8649526096807779de1ad785741dfa"
+    },
+    {
+      "path": "ui/test/text-pressure.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 19514,
+      "sha256": "15cab6e2f5248425372fc8eb43826c682cc338a9ad82dc3769ae046763be9c04"
+    },
+    {
+      "path": "ui/test/tilted-card.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7920,
+      "sha256": "4bea6396b3a8768c12596b7edad77da46e8e4c60abd34cbaa28e963bfcdec4af"
+    },
+    {
+      "path": "ui/test/timed-text-encoding.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1662,
+      "sha256": "cac36d0644b41e3f1af351db64cc60b4d09f3b6f25dd5b92556e5fb3b8d8beac"
+    },
+    {
+      "path": "ui/test/timed-text-prefs.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 4206,
+      "sha256": "1aa540c89575d729cb212b6c7e5e4c45750c0d5dd7c4c2f5adf6b231216a7327"
+    },
+    {
+      "path": "ui/test/video-fingerprints.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5077,
+      "sha256": "41137ede268a8139e57c25b86fcdb7c7192e0d6486873d65e096ac8a591fa14d"
+    },
+    {
+      "path": "ui/test/video-workspace.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 7392,
+      "sha256": "3fecd3a81f0c181430c44048d9a34baf953511346f1de3581fc5612d3778dbab"
+    },
+    {
+      "path": "ui/test/warm-tooltip.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11225,
+      "sha256": "088b4eb61cf76cca7129ee3ba9ccb110bf7f22334a5cdf66d0dd8bf38977567a"
+    },
+    {
+      "path": "ui/test/watch-layout.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 1502,
+      "sha256": "c9db00f6ac7a8a446437ba05cf38809006743d0b0c5e3f77a45d8a692e118c05"
+    },
+    {
+      "path": "ui/test/watch-notes.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 11869,
+      "sha256": "f6cf2687dec312bd82ad6d544d6cd44cfa364b6d88294543b244602e4df6d6c7"
+    },
+    {
+      "path": "ui/test/workspace-transfer.test.mjs",
+      "contentEncoding": "utf8-lf",
+      "bytes": 5757,
+      "sha256": "4b1d1ddef4ea64a38f2a5a58f610c73bbab889c8a1c99c882c3ca7304c2da0d3"
+    },
+    {
+      "path": "ui/third-party/react-bits-LICENSE.md",
+      "contentEncoding": "utf8-lf",
+      "bytes": 2060,
+      "sha256": "4bdd1fa59a6b7d5954bc3b213dbc34e455c635a94bbcecf9293553797d0fad02"
+    }
+  ]
+}

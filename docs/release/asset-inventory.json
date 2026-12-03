@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "baseline": "047b04e0f7d78d78d7b11e8e4413efdc0e2e1d41",
+  "description": "Inventory is evidence of tracked paths only, not proof of redistribution rights. Approve only with documented permission or license review; update paths and hashes when replacing files.",
+  "groups": [
+    {
+      "id": "theme-artwork",
+      "description": "Cinematic theme and home artwork; source/redistribution rights are not established.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    },
+    {
+      "id": "theme-icons",
+      "description": "Theme icons; verify original source and redistribution permission.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    },
+    {
+      "id": "brand-images",
+      "description": "Brand and default-cover images, excluding theme artwork; confirm author and rights.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    },
+    {
+      "id": "background-audio",
+      "description": "Bundled audio tracks; verify composition and recording distribution rights.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    },
+    {
+      "id": "vendored-player",
+      "description": "Vendored player files; identify exact version and corresponding license notices.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": [
+        {
+          "path": "src/main/webapp/static/vendor/hls.min.js",
+          "gitBlobSha": "d41730e085efbc1c9bc9aad787ce41160afa6132",
+          "bytes": 413952
+        }
+      ]
+    },
+    {
+      "id": "mysql-catalog",
+      "description": "Bundled MySQL error message catalogue; confirm provenance and redistribution terms.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    },
+    {
+      "id": "source-rules",
+      "description": "Default external source configurations; verify authorized use and distribution.",
+      "reviewStatus": "pending",
+      "evidence": [],
+      "assets": []
+    }
+  ],
+  "reviews": [
+    {
+      "id": "project-license",
+      "description": "Contributor-approved project license and root LICENSE file.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "react-bits",
+      "description": "Review component-specific license and redistribution restrictions; replace restricted code where required.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "gsap",
+      "description": "Verify exact GSAP and @gsap/react license terms for source and binary distribution.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "dependencies",
+      "description": "Inventory complete Java, JS, font and transitive dependency notices.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "mysql-jdk",
+      "description": "Verify the exact MySQL and JDK runtime distributions, notices and applicable source/redistribution obligations.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "history",
+      "description": "Review all published Git history, branches and tags for secrets, personal data and unapproved files.",
+      "reviewStatus": "pending",
+      "evidence": []
+    },
+    {
+      "id": "demo-media",
+      "description": "Use authorized demonstration media and screenshots in public release materials.",
+      "reviewStatus": "pending",
+      "evidence": []
+    }
+  ]
+}

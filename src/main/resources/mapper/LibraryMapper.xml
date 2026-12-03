@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.yingku.mapper.LibraryMapper">
+ <select id="lockRegistration" resultType="java.lang.Integer" useCache="false" flushCache="true">SELECT id FROM registration_guard WHERE id=1 FOR UPDATE</select>
+ <select id="hasUsers" resultType="boolean" useCache="false">SELECT EXISTS(SELECT 1 FROM `user` LIMIT 1)</select>
+ <select id="userByName" resultType="cn.yingku.entity.User">SELECT * FROM `user` WHERE username=#{username}</select>
+ <select id="userById" resultType="cn.yingku.entity.User">SELECT * FROM `user` WHERE id=#{id}</select>
+ <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">INSERT INTO `user`(username,password,role) VALUES(#{username},#{password},'USER')</insert>
+ <update id="password">UPDATE `user` SET password=#{password},auth_version=auth_version+1 WHERE id=#{id}</update>
+ <select id="users" resultType="cn.yingku.entity.User">SELECT u.*,COALESCE(p.follower_boost,0) follower_boost,COALESCE(p.follower_boost,0)+(SELECT COUNT(*) FROM `follow` f WHERE f.followee_id=u.id) follower_count FROM `user` u LEFT JOIN user_profile p ON p.user_id=u.id ORDER BY u.id DESC LIMIT 500</select>
+ <update id="updateUser">UPDATE `user` SET role=#{role},enabled=#{enabled},auth_version=auth_version+1 WHERE id=#{id}</update>
+ <delete id="deleteUser">DELETE FROM `user` WHERE id=#{id}</delete>
+ <select id="userVideoCount" resultType="long">SELECT COUNT(*) FROM video WHERE user_id=#{id}</select>
+ <select id="categories" resultType="cn.yingku.entity.Category">SELECT c.*,COUNT(v.id) video_count FROM category c LEFT JOIN video v ON c.id=v.category_id GROUP BY c.id ORDER BY c.id</select>
+ <select id="category" resultType="cn.yingku.entity.Category">SELECT * FROM category WHERE id=#{id}</select>
+ <insert id="insertCategory" useGeneratedKeys="true" keyProperty="id">INSERT INTO category(name,description) VALUES(#{name},#{description})</insert>
+ <update id="updateCategory">UPDATE category SET name=#{name},description=#{description} WHERE id=#{id}</update>
+ <delete id="deleteCategory">DELETE FROM category WHERE id=#{id}</delete>
+ <select id="lockUploadOwner" resultType="java.lang.Long" useCache="false" flushCache="true">SELECT id FROM `user` WHERE id=#{uid} AND enabled=TRUE FOR UPDATE</select>
+ <select id="lockVideoStorage" resultType="java.lang.Integer" useCache="false" flushCache="true">SELECT id FROM video_storage_guard WHERE id=1 FOR UPDATE</select>
+ <select id="videoPathReferences" resultType="long" useCache="false" flushCache="true">SELECT (SELECT COUNT(*) FROM video WHERE file_path=#{path} OR cover_path=#{path})+(SELECT COUNT(*) FROM music WHERE file_path=#{path})</select>
+ <select id="foreignPathReferences" resultType="long" useCache="false" flushCache="true">SELECT (SELECT COUNT(*) FROM video WHERE file_path=#{path} AND user_id&lt;&gt;#{uid})+(SELECT COUNT(*) FROM video WHERE cover_path=#{path})+(SELECT COUNT(*) FROM music WHERE file_path=#{path})</select>
+ <update id="switchVideoPath">UPDATE video SET file_path=#{newPath},update_time=update_time WHERE id=#{id} AND user_id=#{uid} AND file_path=#{oldPath} AND content_sha256=#{sha256} AND status='READY'</update>
+ <insert id="retireVideoPath">INSERT INTO video_storage_retired(owner_id,file_path,file_size,content_sha256) VALUES(#{ownerId},#{filePath},#{fileSize},#{contentSha256})</insert>
+ <select id="retiredVideoPaths" resultType="cn.yingku.entity.RetiredVideoFile" useCache="false">SELECT * FROM video_storage_retired WHERE owner_id=#{uid} ORDER BY id LIMIT #{limit}</select>
+ <delete id="clearRetiredVideoPath">DELETE FROM video_storage_retired WHERE owner_id=#{uid} AND id=#{id}</delete>
+ <select id="retiredVideoCount" resultType="long" useCache="false">SELECT COUNT(*) FROM video_storage_retired WHERE owner_id=#{uid}</select>
+ <select id="hasVideoContent" resultType="boolean" useCache="false">SELECT EXISTS(SELECT 1 FROM video WHERE user_id=#{uid} AND content_sha256=#{sha256} AND status='READY' LIMIT 1)</select>
+ <select id="ownedFingerprintVideo" resultType="cn.yingku.entity.Video" useCache="false" flushCache="true">SELECT id,user_id,file_path,file_size,file_type,content_sha256 FROM video WHERE id=#{id} AND user_id=#{uid} AND status='READY'</select>
+ <update id="setVideoFingerprint">UPDATE video SET content_sha256=#{sha256} WHERE id=#{id} AND user_id=#{uid} AND status='READY' AND file_path=#{path} AND file_size=#{size} AND content_sha256 IS NULL</update>
+ <select id="fingerprintRows" resultType="cn.yingku.entity.VideoFingerprintRow" useCache="false">
+  SELECT v.id,v.title,v.file_size,
+  <choose><when test="duplicates">(SELECT MIN(d.id) FROM video d WHERE d.user_id=v.user_id AND d.status='READY' AND d.content_sha256=v.content_sha256) AS canonical_id</when><otherwise>NULL AS canonical_id</otherwise></choose>
+  ,<choose><when test="duplicates">EXISTS(SELECT 1 FROM video d WHERE d.id=(SELECT MIN(c.id) FROM video c WHERE c.user_id=v.user_id AND c.status='READY' AND c.content_sha256=v.content_sha256) AND d.file_path&lt;&gt;v.file_path AND d.file_size=v.file_size AND d.file_type=v.file_type)</when><otherwise>FALSE</otherwise></choose> AS mergeable
+  FROM video v WHERE v.user_id=#{uid} AND v.status='READY' AND v.id &gt; #{after}
+  <choose><when test="duplicates">AND v.content_sha256 IS NOT NULL AND EXISTS(SELECT 1 FROM video d WHERE d.user_id=v.user_id AND d.status='READY' AND d.content_sha256=v.content_sha256 AND d.id &lt;&gt; v.id)</when><otherwise>AND v.content_sha256 IS NULL</otherwise></choose>
+  ORDER BY v.id LIMIT #{limit}
+ </select>
+ <insert id="insertVideo" useGeneratedKeys="true" keyProperty="id">INSERT INTO video(user_id,category_id,title,description,file_name,file_path,cover_path,file_size,file_type,content_sha256) VALUES(#{userId},#{categoryId},#{title},#{description},#{fileName},#{filePath},#{coverPath},#{fileSize},#{fileType},#{contentSha256})</insert>
+ <update id="updateVideo">UPDATE video SET category_id=#{categoryId},title=#{title},description=#{description},cover_path=#{coverPath} WHERE id=#{id}</update>
+ <sql id="columns">v.*,c.name category_name,u.username,(v.cover_path IS NOT NULL) has_cover,(fa.id IS NOT NULL) favorite,(wl.id IS NOT NULL) watch_later,COALESCE(h.progress,0) progress,h.last_play_time,
+  (SELECT GROUP_CONCAT(vcu.username ORDER BY vc.sort_order,vc.user_id SEPARATOR ',') FROM video_creator vc JOIN `user` vcu ON vcu.id=vc.user_id WHERE vc.video_id=v.id) creator_names,
+  (SELECT GROUP_CONCAT(vc.user_id ORDER BY vc.sort_order,vc.user_id SEPARATOR ',') FROM video_creator vc WHERE vc.video_id=v.id) creator_ids</sql>
+ <sql id="joins">FROM video v JOIN category c ON c.id=v.category_id JOIN `user` u ON u.id=v.user_id LEFT JOIN play_history h ON h.video_id=v.id AND h.user_id=#{uid} LEFT JOIN watch_later wl ON wl.video_id=v.id AND wl.user_id=#{uid} LEFT JOIN favorite fa ON fa.video_id=v.id AND fa.user_id=#{uid}</sql>
+ <!-- Search only local metadata, never fetch external sources. Private collections are owner-scoped. -->
+ <select id="searchMedia" resultType="cn.yingku.entity.MediaSearchHit">
+  <choose>
+   <when test="kind == 'video'">
+    SELECT v.id,v.title,CONCAT(c.name,' · ',u.username) AS subtitle FROM video v JOIN category c ON c.id=v.category_id JOIN `user` u ON u.id=v.user_id
+    WHERE v.status='READY' AND (v.title LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR v.file_name LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR c.name LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR u.username LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR EXISTS(SELECT 1 FROM video_creator vc JOIN `user` cu ON cu.id=vc.user_id WHERE vc.video_id=v.id AND cu.username LIKE CONCAT('%',#{keyword},'%') ESCAPE '!'))
+    ORDER BY v.upload_time DESC,v.id DESC
+   </when>
+   <when test="kind == 'music'">
+    SELECT m.id,m.title,CONCAT_WS(' · ',NULLIF(m.artist,''),u.username) AS subtitle FROM music m JOIN `user` u ON u.id=m.user_id
+    WHERE (m.title LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR m.artist LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR m.file_name LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR u.username LIKE CONCAT('%',#{keyword},'%') ESCAPE '!')
+    ORDER BY m.upload_time DESC,m.id DESC
+   </when>
+   <when test="kind == 'anime'">
+    SELECT s.id,s.title,r.name AS subtitle FROM anime_series s JOIN anime_rule r ON r.id=s.rule_id AND r.user_id=s.user_id
+    WHERE s.user_id=#{uid} AND s.title LIKE CONCAT('%',#{keyword},'%') ESCAPE '!'
+    ORDER BY s.last_open_time DESC,s.id DESC
+   </when>
+   <when test="kind == 'playlist'">
+    SELECT p.id,p.name AS title,'我的播放列表' AS subtitle FROM playlist p WHERE p.user_id=#{uid} AND (p.name LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' OR p.description LIKE CONCAT('%',#{keyword},'%') ESCAPE '!')
+    ORDER BY p.update_time DESC,p.id DESC
+   </when>
+   <otherwise>
+    SELECT c.id,c.name AS title,'视频分类' AS subtitle FROM category c WHERE c.name LIKE CONCAT('%',#{keyword},'%') ESCAPE '!' ORDER BY c.id
+   </otherwise>
+  </choose>
+  LIMIT #{limit} OFFSET #{offset}
+ </select>
+ <sql id="where"><where>v.status='READY'
+  <if test="keyword != null and keyword != ''">AND v.title LIKE CONCAT('%',#{keyword},'%') ESCAPE '!'</if>
+  <if test="categoryId != null">AND v.category_id=#{categoryId}</if>
+  <if test="scope == 'uploads'">AND v.user_id=#{uid}</if>
+  <if test="scope == 'favorites'">AND fa.user_id=#{uid}</if>
+  <if test="scope == 'history'">AND h.user_id=#{uid}</if>
+  <if test="scope == 'watchlater'">AND wl.user_id=#{uid}</if>
+  <if test="scope == 'following'">AND EXISTS(SELECT 1 FROM video_creator vcf JOIN `follow` fl ON fl.followee_id=vcf.user_id WHERE vcf.video_id=v.id AND fl.follower_id=#{uid})</if>
+  <if test="scope == 'user'">AND (v.user_id=#{authorId} OR EXISTS(SELECT 1 FROM video_creator vcu WHERE vcu.video_id=v.id AND vcu.user_id=#{authorId}))</if>
+ </where></sql>
+ <sql id="social">(SELECT COUNT(*) FROM danmaku d WHERE d.video_id=v.id) danmaku_count,(SELECT COUNT(*) FROM `comment` cm WHERE cm.video_id=v.id) comment_count,
+  (SELECT COALESCE(SUM(cn.amount),0) FROM coin cn WHERE cn.video_id=v.id) coin_count,
+  COALESCE((SELECT cn2.amount FROM coin cn2 WHERE cn2.video_id=v.id AND cn2.user_id=#{uid}),0) my_coin</sql>
+ <select id="video" resultType="cn.yingku.entity.Video">SELECT <include refid="columns"/>,<include refid="social"/> <include refid="joins"/> WHERE v.id=#{id}</select>
+ <select id="videos" resultType="cn.yingku.entity.Video">SELECT <include refid="columns"/> <include refid="joins"/> <include refid="where"/>
+  <choose>
+   <when test="sort == 'popular'">ORDER BY v.play_count DESC,v.id DESC</when>
+   <when test="sort == 'title'">ORDER BY v.title ASC,v.id DESC</when>
+   <when test="scope == 'favorites'">ORDER BY fa.create_time DESC,fa.id DESC</when>
+   <when test="scope == 'history'">ORDER BY h.last_play_time DESC,v.id DESC</when>
+   <when test="scope == 'watchlater'">ORDER BY wl.create_time DESC,wl.id DESC</when>
+   <otherwise>ORDER BY v.upload_time DESC,v.id DESC</otherwise>
+  </choose> LIMIT #{limit} OFFSET #{offset}
+ </select>
+ <select id="videoCount" resultType="long">SELECT COUNT(*) <include refid="joins"/> <include refid="where"/></select>
+ <delete id="deleteVideo">DELETE FROM video WHERE id=#{id}</delete>
+ <update id="play">UPDATE video SET play_count=play_count+1 WHERE id=#{id}</update>
+ <insert id="favorite">INSERT INTO favorite(user_id,video_id) VALUES(#{uid},#{vid}) ON DUPLICATE KEY UPDATE video_id=VALUES(video_id)</insert>
+ <delete id="unfavorite">DELETE FROM favorite WHERE user_id=#{uid} AND video_id=#{vid}</delete>
+ <insert id="addWatchLater">INSERT INTO watch_later(user_id,video_id) VALUES(#{uid},#{vid}) ON DUPLICATE KEY UPDATE video_id=VALUES(video_id)</insert>
+ <delete id="removeWatchLater">DELETE FROM watch_later WHERE user_id=#{uid} AND video_id=#{vid}</delete>
+ <insert id="history">INSERT INTO play_history(user_id,video_id,progress) VALUES(#{uid},#{vid},#{progress}) ON DUPLICATE KEY UPDATE progress=VALUES(progress),last_play_time=CURRENT_TIMESTAMP</insert>
+ <delete id="removeHistory">DELETE FROM play_history WHERE user_id=#{uid} AND video_id=#{vid}</delete>
+ <delete id="clearHistory">DELETE FROM play_history WHERE user_id=#{uid}</delete>
+ <select id="playlists" resultType="cn.yingku.entity.Playlist">SELECT p.id,p.user_id,p.name,p.description,p.create_time,p.update_time,
+  (SELECT COUNT(*) FROM playlist_item pi WHERE pi.playlist_id=p.id) video_count,
+  (SELECT pi.video_id FROM playlist_item pi WHERE pi.playlist_id=p.id ORDER BY pi.sort_order,pi.id LIMIT 1) cover_video_id
+  FROM playlist p WHERE p.user_id=#{uid} ORDER BY p.update_time DESC,p.id DESC</select>
+ <select id="playlist" resultType="cn.yingku.entity.Playlist">SELECT p.id,p.user_id,p.name,p.description,p.create_time,p.update_time,
+  (SELECT COUNT(*) FROM playlist_item pi WHERE pi.playlist_id=p.id) video_count
+  FROM playlist p WHERE p.id=#{id} AND p.user_id=#{uid}</select>
+ <select id="playlistByName" resultType="cn.yingku.entity.Playlist">SELECT * FROM playlist WHERE user_id=#{uid} AND name=#{name}</select>
+ <insert id="insertPlaylist" useGeneratedKeys="true" keyProperty="id">INSERT INTO playlist(user_id,name,description) VALUES(#{userId},#{name},#{description})</insert>
+ <update id="updatePlaylist">UPDATE playlist SET name=#{name},description=#{description} WHERE id=#{id}</update>
+ <delete id="deletePlaylist">DELETE FROM playlist WHERE id=#{id} AND user_id=#{uid}</delete>
+ <select id="playlistVideos" resultType="cn.yingku.entity.Video">SELECT <include refid="columns"/> <include refid="joins"/> JOIN playlist_item pi ON pi.video_id=v.id WHERE pi.playlist_id=#{id} ORDER BY pi.sort_order,pi.id</select>
+ <insert id="addPlaylistItem">INSERT INTO playlist_item(playlist_id,video_id,sort_order)
+  SELECT #{playlistId},#{videoId},COALESCE(MAX(sort_order),0)+1 FROM playlist_item WHERE playlist_id=#{playlistId}
+  ON DUPLICATE KEY UPDATE video_id=VALUES(video_id)</insert>
+ <delete id="removePlaylistItem">DELETE FROM playlist_item WHERE playlist_id=#{playlistId} AND video_id=#{videoId}</delete>
+ <select id="playlistVideoIds" resultType="long">SELECT video_id FROM playlist_item WHERE playlist_id=#{playlistId} ORDER BY sort_order,id</select>
+ <update id="movePlaylistItem">UPDATE playlist_item SET sort_order=#{sortOrder} WHERE playlist_id=#{playlistId} AND video_id=#{videoId}</update>
+ <update id="touchPlaylist">UPDATE playlist SET update_time=CURRENT_TIMESTAMP WHERE id=#{id}</update>
+ <select id="danmaku" resultType="cn.yingku.entity.Danmaku">SELECT id,video_id,user_id,offset_ms,mode,color,content,create_time FROM danmaku WHERE video_id=#{videoId} ORDER BY offset_ms,id LIMIT 4000</select>
+ <insert id="insertDanmaku" useGeneratedKeys="true" keyProperty="id">INSERT INTO danmaku(video_id,user_id,offset_ms,mode,color,content) VALUES(#{videoId},#{userId},#{offsetMs},#{mode},#{color},#{content})</insert>
+ <select id="danmakuById" resultType="cn.yingku.entity.Danmaku">SELECT * FROM danmaku WHERE id=#{id}</select>
+ <delete id="deleteDanmaku">DELETE FROM danmaku WHERE id=#{id}</delete>
+ <select id="danmakuRecentCount" resultType="long">SELECT COUNT(*) FROM danmaku WHERE user_id=#{uid} AND create_time&gt;DATE_SUB(CURRENT_TIMESTAMP,INTERVAL 60 SECOND)</select>
+ <sql id="commentColumns">c.id,c.video_id,c.user_id,c.parent_id,c.content,c.create_time,u.username,COALESCE(pu.username,'') reply_to,(c.user_id=#{uid}) mine,(SELECT COUNT(*) FROM `comment` r WHERE r.parent_id=c.id) reply_count</sql>
+ <sql id="commentJoins">FROM `comment` c JOIN `user` u ON u.id=c.user_id LEFT JOIN `comment` p ON p.id=c.parent_id LEFT JOIN `user` pu ON pu.id=p.user_id</sql>
+ <select id="comments" resultType="cn.yingku.entity.Comment">SELECT <include refid="commentColumns"/> <include refid="commentJoins"/> WHERE c.video_id=#{videoId} ORDER BY c.id DESC LIMIT #{limit} OFFSET #{offset}</select>
+ <select id="commentById" resultType="cn.yingku.entity.Comment">SELECT <include refid="commentColumns"/> <include refid="commentJoins"/> WHERE c.id=#{id}</select>
+ <insert id="insertComment" useGeneratedKeys="true" keyProperty="id">INSERT INTO `comment`(video_id,user_id,parent_id,content) VALUES(#{videoId},#{userId},#{parentId},#{content})</insert>
+ <delete id="deleteComment">DELETE FROM `comment` WHERE id=#{id}</delete>
+ <select id="commentCount" resultType="long">SELECT COUNT(*) FROM `comment` WHERE video_id=#{videoId}</select>
+ <select id="commentRecentCount" resultType="long">SELECT COUNT(*) FROM `comment` WHERE user_id=#{uid} AND create_time&gt;DATE_SUB(CURRENT_TIMESTAMP,INTERVAL 60 SECOND)</select>
+ <insert id="coin">INSERT INTO coin(video_id,user_id,amount) VALUES(#{vid},#{uid},#{amount}) ON DUPLICATE KEY UPDATE amount=VALUES(amount)</insert>
+ <delete id="cancelCoin">DELETE FROM coin WHERE user_id=#{uid} AND video_id=#{vid}</delete>
+ <select id="musicTracks" resultType="cn.yingku.entity.Music">SELECT m.id,m.user_id,m.title,m.artist,m.file_name,m.file_path,m.file_size,m.file_type,m.upload_time,u.username,(m.user_id=#{uid}) mine FROM music m JOIN `user` u ON u.id=m.user_id ORDER BY m.upload_time DESC,m.id DESC LIMIT 500</select>
+ <select id="music" resultType="cn.yingku.entity.Music">SELECT m.*,u.username,(m.user_id=#{uid}) mine FROM music m JOIN `user` u ON u.id=m.user_id WHERE m.id=#{id}</select>
+ <insert id="insertMusic" useGeneratedKeys="true" keyProperty="id">INSERT INTO music(user_id,title,artist,file_name,file_path,file_size,file_type) VALUES(#{userId},#{title},#{artist},#{fileName},#{filePath},#{fileSize},#{fileType})</insert>
+ <delete id="deleteMusic">DELETE FROM music WHERE id=#{id}</delete>
+ <select id="userMusicCount" resultType="long">SELECT COUNT(*) FROM music WHERE user_id=#{uid}</select>
+ <insert id="follow">INSERT IGNORE INTO `follow`(follower_id,followee_id) VALUES(#{follower},#{followee})</insert>
+ <delete id="unfollow">DELETE FROM `follow` WHERE follower_id=#{follower} AND followee_id=#{followee}</delete>
+ <select id="follows" resultType="int">SELECT COUNT(*) FROM `follow` WHERE follower_id=#{follower} AND followee_id=#{followee}</select>
+ <select id="followerCount" resultType="long">SELECT COUNT(*) FROM `follow` WHERE followee_id=#{id}</select>
+ <select id="followingCount" resultType="long">SELECT COUNT(*) FROM `follow` WHERE follower_id=#{id}</select>
+ <select id="followerBoost" resultType="int">SELECT COALESCE((SELECT follower_boost FROM user_profile WHERE user_id=#{id}),0)</select>
+ <insert id="saveFollowerBoost">INSERT INTO user_profile(user_id,follower_boost) VALUES(#{id},#{count}) ON DUPLICATE KEY UPDATE follower_boost=VALUES(follower_boost)</insert>
+ <select id="creators" resultType="cn.yingku.entity.User">SELECT id,username,role FROM `user` WHERE enabled=TRUE AND id&lt;&gt;#{uid} ORDER BY username,id LIMIT 200</select>
+ <select id="userCreatorVideoCount" resultType="long">SELECT COUNT(*) FROM video v WHERE v.status='READY' AND (v.user_id=#{id} OR EXISTS(SELECT 1 FROM video_creator vc WHERE vc.video_id=v.id AND vc.user_id=#{id}))</select>
+ <insert id="insertVideoCreator">INSERT IGNORE INTO video_creator(video_id,user_id,sort_order) VALUES(#{videoId},#{userId},#{sortOrder})</insert>
+ <delete id="deleteVideoCreators">DELETE FROM video_creator WHERE video_id=#{videoId}</delete>
+ <select id="stats" resultType="map">SELECT (SELECT COUNT(*) FROM `user`) users,(SELECT COUNT(*) FROM video) videos,(SELECT COUNT(*) FROM category) categories,(SELECT COUNT(*) FROM favorite WHERE user_id=#{uid}) favorites,(SELECT COALESCE(SUM(file_size),0) FROM video) bytes,(SELECT COALESCE(SUM(play_count),0) FROM video) plays</select>
+</mapper>

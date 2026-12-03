@@ -1,0 +1,6 @@
+# Shared video storage / 视频无损去重
+Migration 010 removes the unique constraint on video.file_path, retains a lookup index and introduces a database serialization guard and durable retired-file tickets. Only an authenticated owner can merge two READY videos belonging to that owner. Both size, MIME type and SHA-256 must match; both files are rehashed before switching. Existing video IDs and all related records remain unchanged.
+
+The reference switch commits first. Cleanup is a separate explicit request, auditing every video/cover/music reference and verifying the retired file before deletion. Failed or interrupted cleanup leaves a retryable ticket. A missing retired file is an idempotent success. Never edit media files externally while the application runs. Back up both database and media together before upgrading; **do not start older binaries against a post-merge database** (old delete logic is not reference-aware).
+
+The current implementation deliberately serializes path changes across processes. It does not deduplicate across owners, merge video IDs, or scan arbitrary filesystem paths. Windows open-file deletion may be deferred until playback stops. Real packaged playback and migration backup/restore remain manual release gates.

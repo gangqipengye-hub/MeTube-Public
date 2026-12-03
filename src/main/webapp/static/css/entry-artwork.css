@@ -1,0 +1,37 @@
+/* The local artwork remains visible even when the React island or WebGL fails.
+   Paths are relative to this static stylesheet, including under /yingku/. */
+#auth-page.metube-entry {
+  --entry-artwork: url('../images/metube/clannad-group.jpg');
+}
+
+#auth-page.metube-entry:not([hidden]),
+#auth-page.metube-entry #entry-stage,
+#auth-page.metube-entry .entry-scene--fallback,
+#auth-page.metube-entry .entry-fallback {
+  background-color: #101723;
+  background-image:
+    linear-gradient(90deg, rgb(7 12 23 / 48%), rgb(7 12 23 / 10%) 58%, transparent),
+    var(--entry-artwork);
+  background-position: center, center 30%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+#auth-page.metube-entry .entry-fallback { z-index: 10; }
+#auth-page.metube-entry .entry-fallback > .entry-logo { display: none; }
+#auth-page.metube-entry .entry-fallback h1 {
+  padding: 24px;
+  border: 1px solid rgb(255 246 235 / 20%);
+  border-radius: 22px;
+  background: rgb(15 21 34 / 38%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@media (max-width: 760px) {
+  #auth-page.metube-entry { --entry-artwork: url('../images/metube/pink-spring.jpg'); }
+  #auth-page.metube-entry:not([hidden]),
+  #auth-page.metube-entry #entry-stage,
+  #auth-page.metube-entry .entry-scene--fallback,
+  #auth-page.metube-entry .entry-fallback { background-position: center, center 30%; }
+}

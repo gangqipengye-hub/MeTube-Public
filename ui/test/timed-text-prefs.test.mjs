@@ -1,0 +1,43 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Window} from 'happy-dom';
+import prefs from '../../src/main/webapp/static/js/timed-text-prefs.js';
+import subtitles from '../../src/main/webapp/static/js/subtitles.js';
+import lyrics from '../../src/main/webapp/static/js/local-lyrics.js';
+const tick=()=>new Promise(r=>setImmediate(r));
+test('offsets and switches are bounded per account/type/media and never contain cue text',()=>{
+ const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+ const a=prefs.forMedia('video',1,2,storage);a.write({offset:-1.5,enabled:false,text:'private'});
+ assert.deepEqual(a.read(),{offset:-1.5,enabled:false});
+ assert.deepEqual(prefs.forMedia('video',2,2,storage).read(),{offset:0,enabled:true});
+ assert.deepEqual(prefs.forMedia('anime',1,2,storage).read(),{offset:0,enabled:true});
+ for(let i=3;i<135;i++)prefs.forMedia('video',1,i,storage).write({offset:999,enabled:true});
+ assert.equal(JSON.parse([...store.values()][0]).length,128);assert.deepEqual(a.read(),{offset:0,enabled:true});assert(![...store.values()][0].includes('private'));
+ assert.deepEqual(prefs.forMedia('video',1,134,storage).read(),{offset:0,enabled:true});
+});
+test('subtitle drop respects remembered delay and disabled state; C ignores typing and saves toggles',async t=>{
+ const win=new Window({url:'https://fixture.invalid/'});t.after(()=>win.happyDOM.close());
+ const scope=win.document.createElement('div');win.document.body.append(scope);scope.innerHTML=subtitles.markup();
+ const get=n=>scope.querySelector('[data-subtitle-'+n+']');
+ const track={mode:'disabled',cues:[],addCue(c){this.cues.push(c)},removeCue(c){this.cues.splice(this.cues.indexOf(c),1)}};
+ const player={addTextTrack:()=>track};win.VTTCue=class{constructor(startTime,endTime,text){Object.assign(this,{startTime,endTime,text})}};
+ const pref=prefs.forMedia('video',1,8,win.localStorage);pref.write({offset:.5,enabled:false});
+ const dispose=subtitles.bind(player,scope,win,pref);
+ const bytes=new TextEncoder().encode('1\n00:00:01,000 --> 00:00:02,000\nfixture');
+ const drop=new win.Event('drop',{cancelable:true,bubbles:true});Object.defineProperty(drop,'dataTransfer',{value:{files:[{name:'x.srt',size:bytes.length,arrayBuffer:async()=>bytes.buffer}]}});
+ scope.querySelector('details').dispatchEvent(drop);await tick();assert(drop.defaultPrevented);assert.equal(track.cues[0].startTime,1.5);assert.equal(track.mode,'disabled');
+ get('offset').dispatchEvent(new win.KeyboardEvent('keydown',{key:'c',bubbles:true,cancelable:true}));assert.equal(track.mode,'disabled');
+ win.document.body.dispatchEvent(new win.KeyboardEvent('keydown',{key:'c',bubbles:true,cancelable:true}));assert.equal(track.mode,'showing');assert.deepEqual(pref.read(),{offset:.5,enabled:true});
+ dispose();assert.equal(track.mode,'disabled');assert.equal(track.cues.length,0);
+});
+test('lyrics restore per-track preferences on reselect, without reusing any old lyric content',async t=>{
+ const win=new Window({url:'https://fixture.invalid/'});t.after(()=>win.happyDOM.close());
+ const scope=win.document.createElement('div');scope.innerHTML=lyrics.markup();const audio=new win.EventTarget();audio.currentTime=4;
+ const pref=id=>prefs.forMedia('music',1,id,win.localStorage);pref(7).write({offset:1,enabled:false});
+ const c=lyrics.bind(audio,scope,pref);c.setTrack(7);
+ const file=scope.querySelector('[data-lyrics-file]'),bytes=new TextEncoder().encode('[00:01.00]fixture');
+ Object.defineProperty(file,'files',{configurable:true,value:[{name:'x.lrc',size:bytes.length,arrayBuffer:async()=>bytes.buffer}]});file.dispatchEvent(new win.Event('change'));await tick();
+ assert.equal(scope.querySelector('[data-lyrics-current]').textContent,'');assert.equal(scope.querySelector('[data-lyrics-delay]').value,'1');
+ scope.querySelector('[data-lyrics-toggle]').click();assert.equal(scope.querySelector('[data-lyrics-current]').textContent,'fixture');assert.deepEqual(pref(7).read(),{offset:1,enabled:true});
+ c.setTrack(8);c.setTrack(7);assert.equal(scope.querySelector('[data-lyrics-current]').textContent,'');assert.equal(scope.querySelector('[data-lyrics-delay]').value,'1');c.dispose();
+});

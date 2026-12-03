@@ -1,0 +1,169 @@
+/* React Bits "SplitFlapText" adaptation — a departure board that flips into the room's
+ * two big display lines. The board borrows the heading's own glyph boxes, so nothing on
+ * the page moves; the heading's real text is only hidden while the board plays and comes
+ * back exactly as it was — including the em sheen — once the last tile lands. */
+
+.screening-hero h1[data-sf-live],
+.screening-reel__overlay h2[data-sf-live] {
+  --sf-tile: #22101a;
+  --sf-glyph: #fff2e7;
+  --sf-radius: 7px;
+  --sf-flip: 120;
+  --sf-cascade: 55;
+  --sf-steps: 6;
+  --sf-order: left;
+  --sf-inset-x: 2px;
+  --sf-inset-y: 3px;
+  --sf-gap: 3px;
+  --sf-lift: 1;
+}
+
+/* The middle of the room reads outward from the centre, and its tiles are a shade
+ * warmer so they sit on the picture instead of in front of it. */
+.screening-reel__overlay h2[data-sf-live] {
+  --sf-tile: #2b1620;
+  --sf-order: center;
+  --sf-steps: 5;
+  --sf-radius: 6px;
+}
+
+/* While a board plays, three things happen to the heading and nothing else: it becomes the
+ * containing block the tiles are measured against, its own glyphs step out of the way in
+ * colour only (the text nodes stay, so assistive technology still reads the same line), and
+ * the em's gradient is switched off because it is painted by the ancestor and would keep
+ * showing through. All three are keyed off one attribute that lands for the length of the
+ * flip and is removed when the last tile settles.
+ *
+ * Both selectors name the heading the way the room stylesheet does. A bare [data-sf-playing]
+ * loses to `.screening-hero h1 { color }` on specificity, and the real glyphs then sit there
+ * between the tiles — which is the one thing this effect may not do. */
+.screening-hero h1[data-sf-playing],
+.screening-reel__overlay h2[data-sf-playing] {
+  position: relative;
+  color: transparent;
+}
+
+.screening-hero h1[data-sf-playing] em,
+.screening-reel__overlay h2[data-sf-playing] em {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.sf-board {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sf-tile {
+  position: absolute;
+  left: var(--sf-x);
+  top: var(--sf-y);
+  width: var(--sf-w);
+  height: var(--sf-h);
+  overflow: hidden;
+  border-radius: var(--sf-radius);
+  perspective: 10em;
+  transform-style: preserve-3d;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .14), transparent 44%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--sf-tile) 82%, white),
+      var(--sf-tile));
+  box-shadow:
+    0 .035em .08em rgba(255, 255, 255, .08) inset,
+    0 -.05em .1em rgba(0, 0, 0, .38) inset,
+    0 calc(.16em * var(--sf-lift)) calc(.38em * var(--sf-lift)) rgba(0, 0, 0, .28);
+}
+
+/* The hinge: a hairline across the middle of every tile. */
+.sf-tile::before {
+  content: '';
+  position: absolute;
+  z-index: 8;
+  top: calc(50% - .5px);
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, .18) 18%,
+    rgba(0, 0, 0, .62) 50%,
+    rgba(255, 255, 255, .14) 82%,
+    transparent);
+}
+
+.sf-face {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(50% - var(--sf-gap) / 2);
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 34%), var(--sf-tile);
+}
+
+.sf-lower {
+  bottom: 0;
+  background:
+    linear-gradient(0deg, rgba(255, 255, 255, .06), transparent 38%),
+    color-mix(in srgb, var(--sf-tile) 92%, black);
+}
+
+.sf-char {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sf-glyph);
+  font: inherit;
+  text-shadow: 0 .025em 0 rgba(255, 255, 255, .14), 0 .09em .16em rgba(0, 0, 0, .42);
+}
+
+.sf-upper .sf-char {
+  top: 0;
+}
+
+.sf-lower .sf-char {
+  bottom: 0;
+}
+
+/* Two leaves live in every tile and neither is a layout box: they are the moving halves,
+ * and a tile at rest simply shows its two static faces. */
+.sf-leaf {
+  display: none;
+  z-index: 6;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.is-flipping .sf-leaf {
+  display: block;
+}
+
+.sf-front {
+  top: 0;
+  transform-origin: center bottom;
+  box-shadow: inset 0 .04em 0 rgba(255, 255, 255, .16);
+}
+
+.sf-back {
+  bottom: 0;
+  transform-origin: center top;
+  transform: rotateX(90deg);
+  box-shadow: inset 0 -.04em 0 rgba(0, 0, 0, .4);
+}
+
+/* A board that cannot be seen cannot be read, and the heading's own text never left. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .sf-board {
+    display: none;
+  }
+}

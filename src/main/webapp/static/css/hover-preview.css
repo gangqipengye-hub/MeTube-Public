@@ -1,0 +1,10 @@
+/* Preview layers preserve the cover link, duration and watched-progress controls. */
+.cover[data-preview-src]>.hover-preview-video,.depth-carousel__card[data-preview-src]>.hover-preview-video{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;border-radius:inherit;background:#090a0d;object-fit:cover;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.cover.is-preview-playing>.hover-preview-video,.depth-carousel__card.is-preview-playing>.hover-preview-video{opacity:1}
+.cover[data-preview-src]>.cover-duration,.cover[data-preview-src]>.cover-progress{z-index:3}
+.cover.is-preview-playing>.play{opacity:0}
+.hover-preview-label{position:absolute;left:8px;bottom:8px;z-index:3;padding:3px 6px;border-radius:4px;background:#070c16cc;color:#e3f5f6;font:11px/1.4 var(--font-sans);pointer-events:none;opacity:0}
+.is-preview-playing>.hover-preview-label{opacity:1}
+.depth-carousel__card[data-preview-src]>.depth-carousel__tint{z-index:2}
+.metube-depth-video .depth-carousel__card[data-preview-src]::after,.metube-depth-video .depth-carousel__card[data-preview-src][data-has-progress="true"]::before{z-index:3}
+@media(prefers-reduced-motion:reduce){.hover-preview-video{display:none!important;transition:none!important}}

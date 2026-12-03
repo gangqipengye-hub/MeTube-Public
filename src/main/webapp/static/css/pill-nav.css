@@ -1,0 +1,73 @@
+/* React Bits "Pill Nav" adaptation: a hovered or keyboard-focused chip fills from
+ * its bottom edge while the label rolls through to an ink twin. The chip stays a
+ * real <a>; only paint and one wrapper span are involved, so routing, focus order,
+ * text selection and the accessible name are untouched. */
+.chips > a.chip[data-pn-live],
+.admin-tabs > a.chip[data-pn-live] {
+  --pn-pill: linear-gradient(180deg, #2ec8da, #0d5f6d);
+  --pn-ink: #eafeff;
+  --pn-roll: 2.1em;
+  --pn-fill: 260%;
+  --pn-ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.chips > a.chip[data-pn-live]::before,
+.admin-tabs > a.chip[data-pn-live]::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: -1;
+  width: var(--pn-fill);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pn-pill);
+  translate: -50% -50%;
+  transform: scale(0);
+  transition: transform .36s cubic-bezier(.4, 0, .2, 1);
+  pointer-events: none;
+}
+.chips > a.chip[data-pn-live]:hover::before,
+.admin-tabs > a.chip[data-pn-live]:hover::before,
+.chips > a.chip[data-pn-live]:focus-visible::before,
+.admin-tabs > a.chip[data-pn-live]:focus-visible::before {
+  transform: scale(1);
+  transition: transform .55s var(--pn-ease);
+}
+a.chip[data-pn-live] .pn-face,
+a.chip[data-pn-live] .pn-face-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  white-space: nowrap;
+}
+a.chip[data-pn-live] .pn-face {
+  transition: transform .36s var(--pn-ease);
+}
+a.chip[data-pn-live] .pn-face-alt {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  color: var(--pn-ink);
+  transform: translateY(var(--pn-roll));
+  transition: transform .36s var(--pn-ease);
+  pointer-events: none;
+}
+a.chip[data-pn-live]:hover .pn-face,
+a.chip[data-pn-live]:focus-visible .pn-face {
+  transform: translateY(calc(var(--pn-roll) * -1));
+  transition-duration: .5s;
+}
+a.chip[data-pn-live]:hover .pn-face-alt,
+a.chip[data-pn-live]:focus-visible .pn-face-alt {
+  transform: translateY(0);
+  transition-duration: .5s;
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  a.chip[data-pn-live]::before { content: none; }
+  a.chip[data-pn-live] .pn-face,
+  a.chip[data-pn-live] .pn-face-alt { transition: none; }
+  a.chip[data-pn-live] .pn-face-alt { display: none; }
+}

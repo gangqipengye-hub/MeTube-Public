@@ -1,0 +1,26 @@
+/* TextPressure: the module only writes --tp-wght; the weight axis and every
+   number that decides layout stay in the heading's own stylesheet. */
+[data-text-pressure][data-tp-live="1"] .tp-char {
+  display: inline;
+  font-variation-settings: 'wght' var(--tp-wght, var(--tp-base, 700));
+}
+
+.discover-heading h1[data-text-pressure] {
+  --tp-radius: 200px;
+}
+
+.cloud-hero h1[data-text-pressure] {
+  --tp-radius: 260px;
+}
+
+.spotlight-copy h2[data-text-pressure] {
+  --tp-radius: 240px;
+}
+
+/* A media flip between two frames must not leave a frozen weight behind, even
+   if the script never got to restore the plain text nodes. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  [data-text-pressure] .tp-char {
+    font-variation-settings: normal !important;
+  }
+}

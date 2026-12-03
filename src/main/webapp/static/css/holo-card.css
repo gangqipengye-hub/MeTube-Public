@@ -1,0 +1,129 @@
+/* Holo Card: scoped to favorites and the local artwork gallery.
+   Source: React Bits Holo Card (native adaptation, no shader/canvas). */
+[data-holo] .video-card:not(.compact-card) > .cover {
+  transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) !important;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+
+[data-holo] .artwork-card .artwork-thumb {
+  transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+
+[data-holo] .cover.is-holo-active,
+[data-holo] .artwork-thumb.is-holo-active,
+[data-holo] .cover:has(.holo-foil),
+[data-holo] .artwork-thumb:has(.holo-foil) {
+  will-change: transform;
+}
+
+.holo-foil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(120% 95% at var(--holo-x, 50%) var(--holo-y, 50%), #ffffffb8 0%, #ffffff2e 17%, transparent 46%),
+    conic-gradient(from var(--holo-angle, 0deg) at 50% 50%, #ff4d6d24, #ffcf6b33, #7dffcf2e, #6bd5ff33, #a78bff30, #ff4d6d24);
+  background-blend-mode: screen;
+  mix-blend-mode: screen;
+  filter: saturate(1.45) contrast(1.04);
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+.holo-foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #ffffff 0 0.7px, transparent 1.35px),
+    radial-gradient(circle, #c9f7ff 0 0.55px, transparent 1.2px),
+    radial-gradient(circle, #ffe8f0 0 0.6px, transparent 1.25px);
+  background-size: 47px 53px, 71px 61px, 89px 43px;
+  background-position: var(--holo-x, 50%) var(--holo-y, 50%), 18% 42%, 63% 77%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 200ms ease;
+}
+
+.is-holo-active > .holo-foil { opacity: 0.5; }
+.is-holo-active > .holo-foil::after { opacity: 0.55; }
+
+[data-holo] .artwork-card .artwork-open { z-index: 2; }
+
+/* The carousel renders an empty tint layer. Reuse it as the in-card foil so
+   the outer 3D transform and the real React card remain untouched. */
+[data-holo] .depth-carousel__card.is-holo-active .depth-carousel__tint {
+  /* The carousel writes an inline per-frame opacity on this layer. */
+  opacity: 0.52 !important;
+  background:
+    radial-gradient(120% 95% at var(--holo-x, 50%) var(--holo-y, 50%), #ffffffb8 0%, #ffffff2e 17%, transparent 46%),
+    conic-gradient(from var(--holo-angle, 0deg) at 50% 50%, #ff4d6d24, #ffcf6b33, #7dffcf2e, #6bd5ff33, #a78bff30, #ff4d6d24) !important;
+  mix-blend-mode: screen;
+  filter: saturate(1.45) contrast(1.04);
+  transition: opacity 200ms ease;
+}
+
+[data-holo] .depth-carousel__card.is-holo-active .depth-carousel__tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #ffffff 0 0.7px, transparent 1.35px),
+    radial-gradient(circle, #c9f7ff 0 0.55px, transparent 1.2px),
+    radial-gradient(circle, #ffe8f0 0 0.6px, transparent 1.25px);
+  background-size: 47px 53px, 71px 61px, 89px 43px;
+  background-position: var(--holo-x, 50%) var(--holo-y, 50%), 18% 42%, 63% 77%;
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-holo] .cover .holo-foil,
+  [data-holo] .artwork-thumb .holo-foil { opacity: 0.24; }
+  [data-holo] .cover .holo-foil::after,
+  [data-holo] .artwork-thumb .holo-foil::after { opacity: 0.22; }
+  [data-holo] .depth-carousel__card[aria-hidden="false"] .depth-carousel__tint {
+    opacity: 0.34 !important;
+    background:
+      radial-gradient(120% 95% at 50% 50%, #ffffff66 0%, #ffffff18 18%, transparent 46%),
+      conic-gradient(from 40deg at 50% 50%, #ff4d6d24, #ffcf6b33, #7dffcf2e, #6bd5ff33, #a78bff30, #ff4d6d24) !important;
+    mix-blend-mode: screen;
+  }
+  [data-holo] .depth-carousel__card[aria-hidden="false"] .depth-carousel__tint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, #ffffff 0 0.7px, transparent 1.35px),
+      radial-gradient(circle, #c9f7ff 0 0.55px, transparent 1.2px),
+      radial-gradient(circle, #ffe8f0 0 0.6px, transparent 1.25px);
+    background-size: 47px 53px, 71px 61px, 89px 43px;
+    background-position: 38% 44%, 18% 42%, 63% 77%;
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-holo] .video-card:not(.compact-card) > .cover,
+  [data-holo] .artwork-card .artwork-thumb { transform: none !important; transition: none; }
+  [data-holo] .cover .holo-foil,
+  [data-holo] .artwork-thumb .holo-foil { opacity: 0.18; transition: none; }
+  [data-holo] .cover .holo-foil::after,
+  [data-holo] .artwork-thumb .holo-foil::after { display: none; }
+  [data-holo] .depth-carousel__card[aria-hidden="false"] .depth-carousel__tint {
+    opacity: 0.2 !important;
+    background: conic-gradient(from 40deg at 50% 50%, #ff4d6d1f, #ffcf6b26, #7dffcf24, #6bd5ff26, #a78bff24, #ff4d6d1f) !important;
+    mix-blend-mode: screen;
+  }
+  [data-holo] .depth-carousel__tint::after { display: none; }
+}

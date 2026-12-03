@@ -1,0 +1,285 @@
+/* MeTube controls: native-button adaptations of React Bits Star Border,
+   Glare Hover, Specular Button and Pulse Heart. Keep submission, link and
+   data-action semantics owned by the existing application.
+   --control-x / --control-y are optional local pointer coordinates. */
+:root {
+  --control-radius: 8px;
+  --control-duration: 180ms;
+  --control-ease: cubic-bezier(.2, .7, .3, 1);
+  --control-surface: #151d29;
+  --control-border: #344052;
+  --control-focus: #8debf0;
+}
+
+/* Double class selectors intentionally supersede older theme layers without
+   changing dimensions or positioning of component-specific icon controls. */
+.button.button {
+  position: relative;
+  min-height: 40px;
+  gap: 8px;
+  padding-inline: 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background: var(--control-surface);
+  color: #dfe7f3;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  clip-path: none;
+  filter: none;
+  box-shadow: inset 0 1px 0 #ffffff06;
+  text-shadow: none;
+  transform: none;
+  transition: background-color var(--control-duration) var(--control-ease),
+    border-color var(--control-duration) var(--control-ease),
+    color var(--control-duration) var(--control-ease),
+    box-shadow var(--control-duration) var(--control-ease),
+    opacity var(--control-duration) var(--control-ease);
+}
+
+.button.button:not(.primary):not(.danger),
+.spotlight-preview.spotlight-preview {
+  background-image: radial-gradient(100px circle at var(--control-x, 50%) var(--control-y, 0%), #a4f9ff00, transparent 75%);
+}
+
+.button.button:not(.primary):not(.danger):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible),
+.spotlight-preview.spotlight-preview:is(:hover, :focus-visible) {
+  color: var(--control-hover-color, #d0fafb);
+  border-color: var(--control-hover-border, #71e6ee70);
+  background-color: var(--control-hover-surface, #1a2b36);
+  background-image: radial-gradient(100px circle at var(--control-x, 50%) var(--control-y, 0%), var(--control-hover-glint, #b6faff14), transparent 75%);
+  box-shadow: inset 0 1px 0 #a3f5fb14;
+  filter: none;
+  transform: none;
+}
+
+.button.button.primary {
+  min-height: 40px;
+  border-radius: var(--control-radius);
+  border-color: #ff6c8266;
+  background: #e92346;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: none;
+  filter: none;
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+
+.button.button.primary:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  border-color: #ff9eae9c;
+  background: #f02a4e;
+  color: #fff;
+  filter: none;
+  box-shadow: inset 0 1px 0 #ffffff1a, 0 3px 12px #e923461a;
+  transform: none;
+}
+
+/* Retire the previous continuous shine. Only the three main CTA locations
+   receive the one-shot edge glint and surface sweep below. */
+.button.button.primary::before,
+.button.button.primary::after {
+  display: none;
+  content: none;
+  animation: none;
+  pointer-events: none;
+}
+
+:is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 18%, #ffffff18 36%, #ffe2e9ed 49%, #ffffff18 62%, transparent 82%);
+  background-size: 240% 100%;
+  background-position: 120% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--control-duration);
+  pointer-events: none;
+}
+
+:is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(112deg, transparent 30%, #fff3 49%, transparent 68%);
+  transform: translateX(-140%);
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+}
+
+:is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::before {
+  opacity: 1;
+  animation: control-edge-pass 900ms var(--control-ease) both;
+}
+
+:is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible)::after {
+  animation: control-glare-pass 650ms var(--control-ease) both;
+}
+
+@keyframes control-edge-pass {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@keyframes control-glare-pass {
+  0% { transform: translateX(-140%); opacity: 0; }
+  20% { opacity: .65; }
+  75% { opacity: .65; }
+  100% { transform: translateX(140%); opacity: 0; }
+}
+
+.button.button.danger {
+  color: #ff9baa;
+  border-color: #f124473d;
+  background: #f124470c;
+  box-shadow: none;
+}
+
+.button.button.danger:not(:disabled):not([aria-disabled="true"]):hover {
+  background: #f124471a;
+  border-color: #f124477a;
+  color: #ffbdc7;
+}
+
+.icon-button.icon-button {
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: var(--text-secondary);
+  clip-path: none;
+  filter: none;
+  box-shadow: none;
+  transition: background-color var(--control-duration), border-color var(--control-duration), color var(--control-duration), opacity var(--control-duration);
+}
+
+.icon-button.icon-button:not(:disabled):not([aria-disabled="true"]):hover {
+  background: #71e6ee0a;
+  border-color: #71e6ee2b;
+  color: #c8f9fa;
+  filter: none;
+  box-shadow: none;
+}
+
+.button.button:active:not(:disabled),
+.spotlight-preview.spotlight-preview:active {
+  box-shadow: inset 0 2px 4px #0003;
+}
+
+.button.button:focus-visible,
+.icon-button.icon-button:focus-visible,
+.spotlight-preview.spotlight-preview:focus-visible,
+.depth-toolbar button:focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 3px;
+  filter: none;
+}
+
+.button.button:disabled,
+.button.button[aria-disabled="true"],
+.icon-button.icon-button:disabled,
+.icon-button.icon-button[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.button.button:is(:disabled, [aria-disabled="true"])::before,
+.button.button:is(:disabled, [aria-disabled="true"])::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* Preserve dense toolbars and the small-screen icon-only upload button. */
+.cover-tools .button.button,
+.player-toolbar .button.button,
+.next-up-actions .button.button,
+td .button.button {
+  min-height: 32px;
+  padding-inline: 11px;
+  font-size: 12px;
+}
+
+.pagination .button.button,
+.playlist-actions .button.button {
+  min-height: 36px;
+}
+
+.spotlight-actions .button.button,
+.depth-video-context .button.button {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.spotlight-preview.spotlight-preview {
+  min-height: 40px;
+  border: 1px solid #6f8d9d55;
+  border-radius: var(--control-radius);
+  padding-inline: 14px;
+  color: #e2edf5;
+  background-color: #111c2bbd;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: none;
+  transition: background-color var(--control-duration), border-color var(--control-duration), color var(--control-duration), box-shadow var(--control-duration);
+}
+
+.watch-actions .watch-save-action.is-saved {
+  --control-hover-color: #ffb7c4;
+  --control-hover-border: #f124477a;
+  --control-hover-surface: #f124471a;
+  --control-hover-glint: #ffb3c31a;
+  color: #ff91a4;
+  border-color: #f1244752;
+  background-color: #f124470e;
+}
+
+[data-action="favorite"][aria-pressed="true"] .ui-icon {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+[data-action="favorite"] .ui-icon {
+  transform-origin: center;
+}
+
+[data-action="favorite"]:is(.is-pulsing, .control-heart-pulse) .ui-icon {
+  animation: control-heart-confirm 420ms var(--control-ease) both;
+}
+
+@keyframes control-heart-confirm {
+  0% { transform: scale(.86); }
+  40% { transform: scale(1.16); }
+  70% { transform: scale(.97); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 660px) {
+  .topbar .button.button.compact { width: 40px; padding: 0; font-size: 0; }
+  .watch-actions .button.button { min-height: 36px; padding-inline: 12px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button.button, .icon-button.icon-button, .spotlight-preview.spotlight-preview { transition: none; }
+  :is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video)::before,
+  :is(#upload-button, .spotlight-actions .button.primary, .depth-video-context .depth-open-video)::after {
+    display: none;
+    animation: none;
+  }
+  [data-action="favorite"]:is(.is-pulsing, .control-heart-pulse) .ui-icon { animation: none; }
+}

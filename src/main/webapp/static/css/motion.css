@@ -1,0 +1,152 @@
+/* Motion layer for the Deep Dive HUD. CSS only; loaded after deepdive.css. */
+@property --fill{syntax:'<percentage>';inherits:true;initial-value:0%}
+
+/* full-screen FX canvas: particles, mouse trail, red lightning */
+.hud-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9996;pointer-events:none;mix-blend-mode:screen;opacity:.92}
+
+/* Calm Gemini-style ambient: a broad blue-green wash dissolving into black. */
+body::before,body::after{display:none}
+
+.light-field{
+ position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;isolation:isolate;
+ background:
+  radial-gradient(ellipse 96% 60% at 18% -18%,rgba(40,104,232,.84),rgba(18,58,150,.3) 44%,transparent 70%),
+  radial-gradient(ellipse 86% 58% at 86% -14%,rgba(0,170,110,.7),rgba(0,104,72,.24) 48%,transparent 76%),
+  radial-gradient(ellipse 120% 50% at 54% 28%,rgba(8,86,96,.2),transparent 70%),
+  linear-gradient(180deg,#04121f 0%,#020b14 30%,#010507 60%,#000 100%);
+ animation:ambient-breathe 24s ease-in-out infinite alternate;
+ will-change:opacity;
+}
+.light-field i{position:absolute;z-index:1;display:block;border-radius:50%;filter:blur(90px) saturate(1.18);mix-blend-mode:screen;will-change:transform,opacity}
+.light-field i:nth-child(1){left:-26vmax;top:-38vmax;width:102vmax;height:80vmax;background:radial-gradient(circle at 50% 50%,rgba(34,104,240,.78),rgba(12,56,158,.26) 48%,transparent 74%);animation:ambient-blue 30s ease-in-out infinite alternate}
+.light-field i:nth-child(2){right:-28vmax;top:-42vmax;width:96vmax;height:78vmax;background:radial-gradient(circle at 50% 50%,rgba(0,182,116,.64),rgba(0,112,76,.22) 50%,transparent 76%);animation:ambient-green 38s ease-in-out infinite alternate}
+.light-field i:nth-child(3){left:12vw;top:1vh;width:78vmax;height:54vmax;background:radial-gradient(circle at 50% 50%,rgba(0,140,158,.3),transparent 72%);animation:ambient-teal 46s ease-in-out infinite alternate}
+.light-field::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.06;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");background-size:180px 180px}
+.light-field::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 84% 70% at 50% 30%,transparent 30%,rgba(0,2,5,.12) 62%,rgba(0,0,0,.52) 100%),linear-gradient(180deg,transparent 0 38%,rgba(0,2,4,.28) 60%,rgba(0,0,0,.72) 84%,#000 100%)}
+
+/* the login page shares the field instead of drawing its own grid and photo */
+.auth-page{background:transparent;overflow-x:clip}
+.auth-page::before,.auth-page::after{display:none;animation:none}
+
+/* translucent page scrim: ambient colour reads as page light; panels stay opaque */
+.app-shell .workspace{background-color:color-mix(in srgb,var(--bg-page) 34%,transparent)}
+.page-heading h1,.page-heading p,.discover-heading h1,.discover-eyebrow,.discover-terminal{text-shadow:0 1px 16px rgba(4,3,6,.82),0 0 4px rgba(4,3,6,.55)}
+
+/* login shares the same field: orb/ember auto-mount is disabled */
+.auth-intro{background-image:none;background:linear-gradient(90deg,rgba(0,3,7,.5),rgba(0,3,7,.16) 56%,transparent 78%);border-right:0}
+.auth-form-wrap{background:color-mix(in srgb,var(--bg-surface) 58%,transparent);backdrop-filter:blur(24px) saturate(1.05)}
+.auth-form-wrap::after{display:none}
+
+/* data pulse along the top bar */
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;z-index:2;pointer-events:none;opacity:.55;background:linear-gradient(90deg,transparent,var(--select),var(--hud),transparent);background-size:35% 100%;background-repeat:no-repeat;animation:data-line 7s linear infinite}
+
+/* synthwave floor drift */
+.workspace::before{animation:floor-grid 5.5s linear infinite}
+
+/* radar reticle in the featured hero */
+.spotlight::before{animation:reticle-spin 16s linear infinite;transform-origin:center}
+
+/* huge watermark breathing */
+.workspace::after{animation:watermark-drift 28s ease-in-out infinite alternate}
+
+/* live status pings */
+.local-dot{position:relative}
+.local-dot::after{content:"";position:absolute;inset:-3px;border:1px solid var(--select);border-radius:50%;pointer-events:none;animation:ping 2.6s ease-out infinite}
+.avatar{position:relative}
+.avatar::after{content:"";position:absolute;right:0;bottom:0;width:8px;height:8px;border:2px solid var(--bg-page);border-radius:50%;background:var(--select);box-shadow:0 0 8px var(--select);pointer-events:none}
+.avatar::before{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border:1px solid var(--select);border-radius:50%;pointer-events:none;animation:ping 2.8s ease-out infinite}
+
+/* periodic specular sweep on primary CTAs */
+.button.primary{position:relative;overflow:hidden}
+.button.primary::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 34%,rgba(255,232,226,.34) 50%,transparent 66%);transform:translateX(-130%);animation:cta-sweep 8.5s cubic-bezier(.3,0,.2,1) infinite}
+
+/* page and card entrances */
+.page-enter>*{animation:page-in .5s cubic-bezier(.22,.61,.36,1) backwards}
+.page-enter .video-card{animation:card-in .45s cubic-bezier(.22,.61,.36,1) backwards}
+.page-enter .video-card:nth-child(2){animation-delay:.04s}
+.page-enter .video-card:nth-child(3){animation-delay:.08s}
+.page-enter .video-card:nth-child(4){animation-delay:.12s}
+.page-enter .video-card:nth-child(5){animation-delay:.16s}
+.page-enter .video-card:nth-child(6){animation-delay:.2s}
+.page-enter .video-card:nth-child(7){animation-delay:.24s}
+.page-enter .video-card:nth-child(8){animation-delay:.28s}
+.page-enter .playlist-row{animation:card-in .4s cubic-bezier(.22,.61,.36,1) backwards}
+.page-enter .playlist-row:nth-child(2){animation-delay:.05s}
+.page-enter .playlist-row:nth-child(3){animation-delay:.1s}
+.page-enter .playlist-row:nth-child(4){animation-delay:.15s}
+.page-enter .playlist-row:nth-child(5){animation-delay:.2s}
+.page-enter .stat{animation:card-in .45s cubic-bezier(.22,.61,.36,1) backwards}
+.page-enter .stat:nth-child(2){animation-delay:.05s}
+.page-enter .stat:nth-child(3){animation-delay:.1s}
+.page-enter .stat:nth-child(4){animation-delay:.15s}
+.page-enter .stat:nth-child(5){animation-delay:.2s}
+
+/* RAM strip fill */
+.ram-bar{transition:--fill .9s cubic-bezier(.22,.61,.36,1)}
+
+/* dialogs and toast */
+dialog[open]{animation:dialog-in .24s cubic-bezier(.22,1,.36,1)}
+dialog[open]::backdrop{animation:backdrop-in .22s ease-out}
+@starting-style{dialog[open]{opacity:0;transform:translateY(10px) scale(.98)}}
+.toast:not([hidden]){animation:toast-in .24s cubic-bezier(.22,1,.36,1)}
+
+@keyframes ambient-breathe{0%{opacity:.9}100%{opacity:1}}
+@keyframes ambient-blue{0%{transform:translate3d(-5%,-2%,0) scale(.96);opacity:.62}50%{transform:translate3d(5%,4%,0) scale(1.06);opacity:.82}100%{transform:translate3d(12%,-3%,0) scale(1.02);opacity:.68}}
+@keyframes ambient-green{0%{transform:translate3d(6%,-3%,0) scale(1.05);opacity:.74}55%{transform:translate3d(-7%,4%,0) scale(.97);opacity:.48}100%{transform:translate3d(-13%,2%,0) scale(1.09);opacity:.78}}
+@keyframes ambient-teal{0%{transform:translate3d(-6%,3%,0) scale(1);opacity:.46}50%{transform:translate3d(5%,-3%,0) scale(1.12);opacity:.66}100%{transform:translate3d(0,4%,0) scale(1.04);opacity:.42}}
+@media(max-width:700px){.light-field{opacity:.98}.light-field i{filter:blur(64px) saturate(1.12)}.app-shell .workspace{background-color:color-mix(in srgb,var(--bg-page) 42%,transparent)}.auth-intro{background:linear-gradient(180deg,rgba(0,3,7,.16),rgba(0,3,7,.4))}.auth-form-wrap{background:color-mix(in srgb,var(--bg-surface) 66%,transparent)}}
+@keyframes data-line{0%{background-position:-40% 0}100%{background-position:140% 0}}
+@keyframes floor-grid{from{background-position:0 0,0 0}to{background-position:0 64px,64px 0}}
+@keyframes reticle-spin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes watermark-drift{from{transform:translateY(-50%) rotate(6deg)}to{transform:translateY(-50%) rotate(9deg) scale(1.02)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.7}75%,100%{transform:scale(1.8);opacity:0}}
+@keyframes cta-sweep{0%,74%,100%{transform:translateX(-130%)}84%{transform:translateX(130%)}}
+@keyframes page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* a soft bloom only when the main route changes */
+#main::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 30%,rgba(20,92,210,.24),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(0,180,130,.12),transparent 55%)}
+#main.route-bloom::after{animation:route-bloom 2.6s ease-in-out}
+.sidebar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 32%,rgba(24,96,206,.2),transparent 60%),radial-gradient(ellipse at 78% 76%,rgba(0,156,112,.12),transparent 55%);filter:blur(32px);opacity:.45;animation:sidebar-glow 23s ease-in-out infinite alternate}
+@keyframes sidebar-glow{0%{transform:translate3d(0,-4%,0) scale(1)}100%{transform:translate3d(0,5%,0) scale(1.08)}}
+@keyframes route-bloom{0%{opacity:0}30%{opacity:.65}100%{opacity:0}}
+
+/* component halos: light pool under cards, inner bottom glow on panels */
+.video-card::after{content:"";position:absolute;left:7%;right:7%;bottom:-20px;height:34px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(46,104,222,.48),rgba(0,176,128,.16) 46%,transparent 72%);filter:blur(12px);opacity:.5;animation:card-underglow 6.6s ease-in-out infinite}
+.video-card:nth-child(2n)::after{animation-delay:-2.2s}
+.video-card:nth-child(3n)::after{animation-delay:-4.4s}
+.panel,.home-category-panel,.profile-hero,.watch-description,.playlist-card{position:relative}
+.panel::after,.stat::after,.home-category-panel::after,.profile-hero::after,.watch-description::after,.playlist-card::after{content:"";position:absolute;left:6%;right:6%;bottom:-2px;height:48%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(38,94,210,.24),rgba(0,168,120,.08) 46%,transparent 74%);filter:blur(14px);opacity:.5;animation:panel-underglow 7.2s ease-in-out infinite}
+.stats.bento .stat:nth-child(2n)::after{animation-delay:-2.4s}
+.stats.bento .stat:nth-child(3n)::after{animation-delay:-4.8s}
+.playlist-card:nth-child(2n)::after{animation-delay:-3.1s}
+@keyframes card-underglow{0%,100%{opacity:.4;transform:translateY(1px) scaleX(.9)}50%{opacity:.8;transform:translateY(-3px) scaleX(1.06)}}
+@keyframes panel-underglow{0%,100%{opacity:.3;transform:scaleY(.92)}50%{opacity:.6;transform:scaleY(1.08)}}
+
+/* Sidebar nav HUD interactions */
+.sidebar nav>a{position:relative;overflow:hidden;isolation:isolate;transition:color var(--transition),border-color var(--transition),transform .16s ease,filter .16s ease}
+.sidebar nav>a::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 28%,rgba(111,231,255,.12) 44%,rgba(255,107,94,.22) 50%,rgba(111,231,255,.12) 56%,transparent 72%);transform:translateX(-130%);transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .18s ease}
+.sidebar nav>a:hover::after,.sidebar nav>a:focus-visible::after{opacity:1;transform:translateX(130%)}
+.sidebar nav>a>.ui-icon,.sidebar nav>a>.nav-text{position:relative;z-index:1;transition:transform .22s cubic-bezier(.22,.61,.36,1),color .2s ease,filter .22s ease}
+.sidebar nav>a:hover>.ui-icon{transform:translateX(3px) scale(1.08);color:var(--select);filter:drop-shadow(0 0 9px var(--select))}
+.sidebar nav>a:hover>.nav-text{transform:translateX(2px);color:var(--select)}
+.sidebar nav>a:hover{text-shadow:1px 0 color-mix(in srgb,var(--hud) 55%,transparent),-1px 0 color-mix(in srgb,var(--select) 55%,transparent)}
+.sidebar nav>a:active{transform:scale(.985);filter:brightness(1.22)}
+.sidebar nav>a.active::before{background:linear-gradient(180deg,transparent,var(--select) 42%,#fff 50%,var(--select) 58%,transparent);background-size:100% 220%;box-shadow:0 0 14px var(--select);animation:nav-rail 3.2s linear infinite}
+.sidebar nav>a.active::after{opacity:0;animation:nav-shimmer 6.5s ease-in-out infinite}
+.sidebar nav>a.active>.ui-icon{color:var(--select);filter:drop-shadow(0 0 4px var(--select));animation:nav-icon-glow 3s ease-in-out infinite}
+@keyframes nav-rail{0%{background-position:0 -120%}100%{background-position:0 220%}}
+@keyframes nav-shimmer{0%,62%{opacity:0;transform:translateX(-130%)}70%{opacity:.55}82%,100%{opacity:0;transform:translateX(130%)}}
+@keyframes nav-icon-glow{0%,100%{filter:drop-shadow(0 0 3px var(--select))}50%{filter:drop-shadow(0 0 12px var(--select))}}
+@media(prefers-reduced-motion:reduce){
+ .sidebar nav>a,.sidebar nav>a::before,.sidebar nav>a::after,.sidebar nav>a>.ui-icon,.sidebar nav>a>.nav-text{animation:none!important;transition:none!important}
+}
+
+ @media(prefers-reduced-motion:reduce){
+ .topbar::after,.workspace::before,.auth-page::before,.spotlight::before,.workspace::after,.auth-page::after,.local-dot::after,.avatar::before,.avatar::after,.button.primary::after,.light-field,.light-field i,.light-field::before,.light-field::after,.page-enter>*,.page-enter .video-card,.page-enter .playlist-row,.page-enter .stat,dialog[open],dialog[open]::backdrop,.toast:not([hidden]),#main::after,.sidebar::before,.video-card::after,.panel::after,.stat::after,.home-category-panel::after,.profile-hero::after,.watch-description::after,.playlist-card::after{animation:none!important}
+ .ram-bar{transition:none}
+ .hud-fx-canvas{display:none}
+}

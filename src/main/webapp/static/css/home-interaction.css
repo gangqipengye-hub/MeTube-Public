@@ -1,0 +1,48 @@
+/* Motion stays on the controls, not the characters or the video artwork. */
+body[data-page="home"] .home-experience .spotlight-actions .mti-target,
+body[data-page="home"] .home-experience .feature-pagination .mti-target,
+body[data-page="home"] .home-experience .depth-open-video.mti-target,
+body[data-page="home"] .home-experience .depth-view-toggle .mti-target,
+body[data-page="home"] .home-experience .depth-autoplay.mti-target {
+  position: relative;
+  overflow: hidden;
+}
+body[data-page="home"] .home-experience .depth-carousel__arrow.mti-target { overflow: hidden; }
+body[data-page="home"] .home-experience .mti-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(85px circle at var(--mti-x, 50%) var(--mti-y, 50%), rgba(255, 255, 255, .38), rgba(255, 228, 210, .12) 38%, transparent 72%);
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease;
+}
+body[data-page="home"] .home-experience .mti-lit > .mti-sheen { opacity: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body[data-page="home"] .home-experience .spotlight-actions a:active,
+  body[data-page="home"] .home-experience .spotlight-actions button:active,
+  body[data-page="home"] .home-experience .feature-pagination button:active,
+  body[data-page="home"] .home-experience .depth-open-video:active,
+  body[data-page="home"] .home-experience .depth-view-toggle button:active,
+  body[data-page="home"] .home-experience .depth-autoplay:active { filter: brightness(1.18); }
+  body[data-page="home"] .home-experience .video-card .cover .play .ui-icon { transition: scale 180ms ease; }
+  body[data-page="home"] .home-experience .video-card .cover:is(:hover, :focus-visible) .play .ui-icon { scale: 1.13; }
+  body[data-page="home"] .home-experience .metube-depth-video .depth-carousel__img { transition: filter 180ms ease; }
+  body[data-page="home"] .home-experience .metube-depth-video .depth-carousel__card[aria-hidden="false"]:hover .depth-carousel__img { filter: brightness(1.1) saturate(1.1); }
+  body[data-page="home"] .home-experience .metube-depth .depth-carousel__card { transition: border-color 180ms ease, box-shadow 180ms ease; }
+  body[data-page="home"] .home-experience .metube-depth .depth-carousel__card[aria-hidden="false"]:hover,
+  body[data-page="home"] .home-experience .metube-depth .depth-carousel:focus-visible .depth-carousel__card[aria-hidden="false"] {
+    border-color: rgba(255, 199, 165, .8);
+    box-shadow: 0 22px 50px -24px #000d, 0 0 24px rgba(255, 155, 148, .2);
+  }
+}
+body[data-page="home"] .home-experience :is(.depth-view-toggle button, .depth-autoplay, .depth-carousel__arrow, .depth-open-video):focus-visible { outline: 2px solid #ffd1b6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  body[data-page="home"] .home-experience .mti-sheen { display: none; }
+  body[data-page="home"] .home-experience .video-card .cover .play .ui-icon { transition: none; scale: 1; }
+  body[data-page="home"] .home-experience .metube-depth .depth-carousel__card,
+  body[data-page="home"] .home-experience .metube-depth-video .depth-carousel__img { transition: none; }
+}

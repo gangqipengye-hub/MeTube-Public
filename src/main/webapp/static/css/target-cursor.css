@@ -1,0 +1,59 @@
+/* Target Cursor: decorative lock brackets only. The native cursor and all
+   pointer interactions stay owned by the page. Source concept: React Bits
+   Target Cursor. */
+.target-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  display: block;
+  pointer-events: none;
+  contain: strict;
+}
+
+.target-cursor__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 160ms cubic-bezier(.22, 1, .36, 1),
+    width 160ms cubic-bezier(.22, 1, .36, 1),
+    height 160ms cubic-bezier(.22, 1, .36, 1),
+    opacity 120ms ease;
+  will-change: transform, width, height;
+}
+
+.target-cursor__frame.is-visible { opacity: 1; }
+
+.target-cursor__corner {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 0 solid #8debf0;
+  filter: drop-shadow(0 0 5px #71e6ee80);
+  transition: width 140ms ease, height 140ms ease;
+}
+
+.target-cursor__corner--tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 2px; }
+.target-cursor__corner--tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 2px; }
+.target-cursor__corner--bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 2px; }
+.target-cursor__corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 2px; }
+
+.target-cursor__frame.is-visible .target-cursor__corner {
+  animation: target-cursor-settle 180ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes target-cursor-settle {
+  from { width: 22px; height: 22px; opacity: .45; }
+  to { width: 13px; height: 13px; opacity: 1; }
+}
+
+@media (hover: none), (pointer: coarse) { .target-cursor { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .target-cursor { display: none !important; }
+  .target-cursor__frame, .target-cursor__corner { transition: none; animation: none; }
+}

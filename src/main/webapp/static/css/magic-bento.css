@@ -1,0 +1,39 @@
+/* Decorative spotlight and edge sparks over the five real admin stat cards.
+   The aura is an inserted sibling, so the existing .stat::after underglow and
+   the .slosh meter keep their own animations. */
+.stats.bento .stat.magic-bento{position:relative;overflow:hidden}
+.magic-bento__aura{
+ position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;
+ transition:opacity .28s ease;
+ background:radial-gradient(220px circle at var(--mb-x,50%) var(--mb-y,50%),color-mix(in srgb,var(--hud,#ff2b3d) 20%,transparent),transparent 64%);
+}
+.magic-bento__aura::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+ background:radial-gradient(180px circle at var(--mb-x,50%) var(--mb-y,50%),color-mix(in srgb,var(--hud,#ff2b3d) 82%,transparent),transparent 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+}
+.magic-bento.is-bento-hot .magic-bento__aura{opacity:1}
+.magic-bento__spark{
+ position:absolute;left:var(--mb-sx,50%);top:var(--mb-sy,50%);width:3px;height:3px;
+ border-radius:50%;pointer-events:none;background:#fff5f7;
+ box-shadow:0 0 7px var(--hud,#ff2b3d),0 0 14px #6fe7ff99;
+ animation:magic-bento-spark var(--mb-dur,900ms) cubic-bezier(.22,.61,.36,1) forwards;
+ will-change:transform,opacity;
+}
+.magic-bento > .stat-label,
+.magic-bento > strong,
+.magic-bento > .slosh,
+.magic-bento > small{position:relative;z-index:1}
+.magic-bento > .stat-icon{z-index:1}
+@keyframes magic-bento-spark{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+ 18%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--mb-dx,12px)),calc(-50% + var(--mb-dy,-12px))) scale(.1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .magic-bento__aura{transition:none}
+ .magic-bento__spark{display:none}
+}

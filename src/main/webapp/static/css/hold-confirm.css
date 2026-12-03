@@ -1,0 +1,73 @@
+/* Hold-to-confirm for destructive dialogs.
+   Concept adapted from React Bits Hold Button: https://reactbits.dev/micro/hold-button */
+
+#confirm-dialog .hold-confirm__hint {
+  margin: 12px 0 0;
+  color: var(--text-muted, #8b8792);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+#confirm-dialog .hold-confirm__hint[data-state="holding"] {
+  color: var(--accent, #47e0d0);
+}
+
+#confirm-ok.hold-confirm {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 116px;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+#confirm-ok.hold-confirm .hold-confirm__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(var(--hold-progress, 0));
+  transform-origin: left center;
+  background: linear-gradient(90deg, #c91832, #ff3d5c 62%, #ff7b8a);
+  box-shadow: 0 0 18px rgba(255, 61, 92, .45);
+  pointer-events: none;
+  will-change: transform;
+}
+
+#confirm-ok.hold-confirm .hold-confirm__label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#confirm-ok.hold-confirm.is-holding,
+#confirm-ok.hold-confirm.is-complete {
+  color: #fff;
+  border-color: rgba(255, 123, 138, .72);
+  background-color: rgba(201, 24, 50, .28);
+  box-shadow: 0 0 22px rgba(255, 61, 92, .32), inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+#confirm-ok.hold-confirm.is-holding .hold-confirm__label {
+  text-shadow: 0 0 10px rgba(255, 255, 255, .45);
+}
+
+#confirm-ok.hold-confirm:focus-visible {
+  outline: 2px solid var(--cyan, #47e0d0);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #confirm-ok.hold-confirm,
+  #confirm-ok.hold-confirm .hold-confirm__fill {
+    transition: none;
+  }
+
+  #confirm-ok.hold-confirm .hold-confirm__fill {
+    will-change: auto;
+  }
+}

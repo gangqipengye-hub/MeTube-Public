@@ -1,0 +1,37 @@
+/* Danmaku layer, input bar and settings panel. Positions come from tokens.css; no inline styles so the CSP stays at style-src 'self'. */
+.danmaku-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+body.danmaku-off .danmaku-canvas{display:none}
+.danmaku-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px;padding:10px 12px;border:1px solid var(--border-soft);border-radius:12px;background:var(--bg-soft)}
+.danmaku-bar .danmaku-count{color:var(--text-muted);font-size:12px;min-width:74px}
+.danmaku-bar .danmaku-input{flex:1 1 220px;min-width:0;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:13px}
+.danmaku-bar .danmaku-input:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+.danmaku-bar label{display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);font-size:12px}
+.danmaku-bar .danmaku-group{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.danmaku-bar .danmaku-group-label{color:var(--text-muted);font-size:12px;white-space:nowrap}
+.danmaku-bar .jelly-radio{padding:2px 10px}
+.danmaku-bar #danmaku-toggle[aria-pressed="false"]{color:var(--text-muted)}
+.danmaku-bar #danmaku-toggle[aria-pressed="true"]{color:var(--primary)}
+.danmaku-settings{width:min(560px,92vw);border:1px solid var(--border);border-radius:16px;background:var(--bg-surface);color:var(--text-primary);padding:0}
+.danmaku-settings::backdrop{background:rgba(4,6,8,.62)}
+.danmaku-settings .dialog-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-soft)}
+.danmaku-settings h2{margin:0;font-size:16px}
+.danmaku-settings .dm-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.danmaku-settings .dm-section-title{display:block;color:var(--text-secondary);font-size:12px;letter-spacing:.04em;margin-bottom:9px}
+.dm-filters{display:flex;gap:9px;flex-wrap:wrap}
+.dm-chip{display:inline-flex;align-items:center;gap:7px;min-width:74px;justify-content:center;padding:9px 12px;border:1px solid var(--border);border-radius:11px;background:var(--bg-soft);color:var(--text-secondary);font:inherit;font-size:13px;cursor:pointer;transition:var(--transition)}
+.dm-chip:hover{border-color:var(--primary);color:var(--text-primary)}
+.dm-chip[aria-pressed="true"]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.dm-chip .ui-icon{width:16px;height:16px}
+.dm-note{margin:9px 0 0;color:var(--text-muted);font-size:12px}
+.dm-checks{display:flex;gap:18px;flex-wrap:wrap}
+.dm-checks label{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--text-secondary)}
+.dm-rows{display:flex;flex-direction:column;gap:13px}
+.dm-row{display:grid;grid-template-columns:74px minmax(0,1fr) 62px;align-items:center;gap:12px}
+.dm-row span{font-size:13px;color:var(--text-secondary)}
+.dm-row output{font-size:12px;color:var(--text-muted);text-align:right}
+.dm-row input[type=range]{width:100%;accent-color:var(--primary)}
+.dm-advanced textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-page);color:var(--text-primary);font:inherit;font-size:13px;resize:vertical}
+.dm-advanced p{margin:7px 0 0;color:var(--text-muted);font-size:12px}
+.dm-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:2px}
+.dm-foot p{margin:0;color:var(--text-muted);font-size:12px}
+@media(max-width:640px){.dm-row{grid-template-columns:64px minmax(0,1fr) 54px}.danmaku-bar{gap:8px 9px}.danmaku-bar .danmaku-count{order:0;min-width:0}.danmaku-bar .danmaku-group{flex:1 1 100%;display:flex;flex-direction:column;align-items:flex-start;gap:6px}.danmaku-bar .jelly-radio{flex-wrap:wrap;row-gap:6px;max-width:100%;padding:2px 0}}

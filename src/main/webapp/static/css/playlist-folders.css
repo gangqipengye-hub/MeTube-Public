@@ -1,0 +1,22 @@
+.playlist-card.playlist-folder{overflow:visible;transform:none;box-shadow:none;border-radius:12px;background:#111722;perspective:900px}
+.playlist-card.playlist-folder:hover{transform:none;box-shadow:none;border-color:#71e6ee50}
+.playlist-folder-stage{position:relative;display:block;aspect-ratio:16/10;min-height:155px;isolation:isolate;perspective:850px;overflow:hidden;border-radius:12px 12px 0 0;background:radial-gradient(ellipse at 50% 80%,#21434b66,transparent 65%),#0d141f}
+.folder-back,.folder-front,.folder-sheet{position:absolute;left:15%;right:15%;top:29%;bottom:12%;border-radius:7px;transform-origin:50% 100%;transition:transform 220ms ease,filter 180ms ease}
+.folder-back{background:#16404b;border:1px solid #71e6ee40;z-index:0}
+.folder-back::before{content:"";position:absolute;left:-1px;top:-10px;width:38%;height:12px;border:1px solid #71e6ee40;border-bottom:0;border-radius:6px 9px 0 0;background:#16404b}
+.folder-sheet{inset:25% 19% 19%;background:#344655;border:1px solid #b2dce433;overflow:hidden;z-index:1;transform:translateY(-4px) rotate(-4deg)}
+.folder-sheet:nth-of-type(3){transform:translateY(-8px) rotate(4deg)}
+.folder-sheet:nth-of-type(4){transform:translateY(-12px) rotate(-2deg)}
+.folder-sheet>img{width:100%;height:100%;display:block;object-fit:cover;filter:brightness(.86)}
+.folder-sheet[hidden]{display:none}
+.folder-front{top:40%;background:linear-gradient(145deg,#285666,#173340);border:1px solid #71e6ee55;z-index:3;box-shadow:0 8px 20px #0003;transform:rotateX(-10deg)}
+.folder-front>.ui-icon{position:absolute;left:14px;top:14px;width:22px;height:22px;color:#b8f7f7}
+.folder-front-label{position:absolute;right:13px;bottom:13px;color:#a5d8de;font:10px/1 var(--font-display);letter-spacing:.06em}
+.playlist-folder .playlist-count{top:14px;bottom:auto;right:14px;z-index:5;border:1px solid #71e6ee25;border-radius:5px;font-size:11px;background:#101925db}
+.playlist-folder:where(:hover,:focus-visible) .folder-front{transform:rotateX(-34deg);filter:brightness(1.12)}
+.playlist-folder:where(:hover,:focus-visible) .folder-sheet{transform:translate(-14%,-27%) rotate(-12deg)}
+.playlist-folder:where(:hover,:focus-visible) .folder-sheet:nth-of-type(3){transform:translate(13%,-40%) rotate(11deg)}
+.playlist-folder:where(:hover,:focus-visible) .folder-sheet:nth-of-type(4){transform:translate(0,-54%) rotate(-1deg)}
+.playlist-folder:focus-visible{outline:2px solid #8debf0;outline-offset:4px}
+.playlist-folder .playlist-copy{padding-top:14px}
+@media(hover:none),(prefers-reduced-motion:reduce){.playlist-folder .folder-front,.playlist-folder .folder-sheet{transition:none!important}.playlist-folder:where(:hover,:focus-visible) .folder-front{transform:rotateX(-10deg)}.playlist-folder:where(:hover,:focus-visible) .folder-sheet{transform:translateY(-4px) rotate(-4deg)}.playlist-folder:where(:hover,:focus-visible) .folder-sheet:nth-of-type(3){transform:translateY(-8px) rotate(4deg)}.playlist-folder:where(:hover,:focus-visible) .folder-sheet:nth-of-type(4){transform:translateY(-12px) rotate(-2deg)}}

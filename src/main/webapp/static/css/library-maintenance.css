@@ -1,0 +1,15 @@
+/* Scoped styles; no animation, inline style, or new dependency. */
+.metube-integrity,.metube-personal-backup{min-width:0;overflow-wrap:anywhere;margin-block:16px;padding:18px;}
+.metube-integrity h2,.metube-personal-backup h2{margin:0 0 8px;font-size:18px;}
+.metube-integrity h3,.metube-personal-backup h3{margin:16px 0 8px;font-size:15px;}
+.metube-integrity p,.metube-personal-backup p,.metube-personal-backup li{font-size:13px;line-height:1.65;}
+.metube-integrity-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-block:12px;}
+.metube-integrity-actions label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;min-width:0;max-width:100%;}
+.metube-personal-backup input[type=file]{font-size:12px;max-width:100%;min-width:0;}
+.metube-backup-confirm{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-block:12px;line-height:1.6;}
+.metube-backup-confirm input{flex:none;margin-top:4px;}
+.metube-personal-backup button{margin-inline-end:8px;margin-block-end:6px;}
+.metube-integrity .table-wrap{max-width:100%;overflow-x:auto;}
+.metube-integrity .admin-table{width:100%;font-size:13px;}
+.metube-integrity .admin-table td:last-child{font-variant-numeric:tabular-nums;}
+@media(max-width:480px){.metube-integrity,.metube-personal-backup{padding:12px;}.metube-integrity-actions{align-items:stretch;}.metube-integrity-actions>button{flex:1 1 auto;}}

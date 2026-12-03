@@ -1,0 +1,18 @@
+/* Local library onboarding and import, using the existing theme tokens. */
+.library-start{display:grid;gap:14px;padding:clamp(18px,2.6vw,30px);margin:0 0 20px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--bg-surface)}
+.library-start h2{font-size:clamp(20px,2.4vw,28px);margin:4px 0 8px}
+.library-start p{font-size:14px;line-height:1.65;color:var(--text-secondary);margin:0}
+.library-start-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.library-start-note{font-size:12px;color:var(--text-secondary)}
+#batch-import-dialog{width:min(640px,calc(100vw - 28px));max-height:calc(100vh - 32px);overflow:auto}
+#batch-import-form{display:grid;gap:12px}
+#batch-import-form p{margin:0;overflow-wrap:anywhere}
+#batch-import-progress{width:100%;accent-color:var(--primary)}
+.batch-import-list{display:grid;gap:6px;list-style:none;padding:0;margin:0;max-height:240px;overflow:auto}
+.batch-import-list li{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 12px;border:1px solid var(--border-soft);border-radius:var(--radius-md);background:var(--bg-soft)}
+.batch-import-list li span{font-size:13px;min-width:0;overflow-wrap:anywhere}
+.batch-import-list li small{font-size:12px;flex:0 1 45%;text-align:right;color:var(--text-secondary);overflow-wrap:anywhere}
+.batch-import-list li[data-status="failed"] small,.batch-import-list li[data-status="invalid"] small{color:var(--primary)}
+@media(max-width:600px){.library-start-actions .button{white-space:normal}.batch-import-list li{flex-direction:column;gap:4px}.batch-import-list li small{text-align:left}}
+
+#batch-import-form .batch-folder-field{min-height:100px;padding-block:14px}

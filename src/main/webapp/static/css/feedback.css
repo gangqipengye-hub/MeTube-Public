@@ -1,0 +1,21 @@
+/* Own the toast layout so earlier HUD clipping and entrance transforms cannot leak in. */
+#toast.feedback-toast{position:fixed;z-index:10020;left:50%;right:auto;bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));display:grid;grid-template-columns:22px minmax(0,1fr) 28px;align-items:center;gap:10px;width:max-content;min-width:min(280px,calc(100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-width:min(460px,calc(100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));box-sizing:border-box;margin-left:calc((env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))/2);padding:12px 12px 15px 14px;border:1px solid #71e6ee47;border-radius:10px;background:#0d151ff5;color:#e2edf4;box-shadow:0 8px 30px #0006;clip-path:none;filter:none;transform:translateX(-50%);font:13px/1.5 var(--font-sans);letter-spacing:0;isolation:isolate;overflow:visible}
+#toast.feedback-toast[hidden]{display:none!important}
+#toast.feedback-toast::before,#toast.feedback-toast::after{content:none;display:none}
+#toast.feedback-toast:not([hidden]){animation:feedback-in 180ms cubic-bezier(.22,1,.36,1) both}
+#toast.feedback-toast.error{border-color:#f14b6966;background:#1b1018f5;color:#ffe5e9}
+.feedback-icon{display:grid;place-items:center;align-self:start;width:21px;height:21px;margin-top:2px;border:1px solid #71e6ee66;border-radius:50%;color:#9cebed;font:700 13px/1 var(--font-sans)}
+.feedback-toast.error .feedback-icon{border-color:#ff6e8880;color:#ff9eaf}
+.feedback-message{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-dismiss{display:grid;place-items:center;align-self:start;width:28px;height:28px;margin:-2px 0;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:#a4b5c6;cursor:pointer;font:22px/1 var(--font-sans)}
+.feedback-dismiss:hover{border-color:#71e6ee33;background:#71e6ee0e;color:#e4fbfc}
+.feedback-dismiss:focus-visible{outline:2px solid #8debf0;outline-offset:2px}
+.feedback-lifetime{position:absolute;left:12px;right:12px;bottom:0;height:2px;overflow:hidden;border-radius:2px;background:#71e6ee12;pointer-events:none}
+.feedback-progress{display:block;width:100%;height:100%;background:#71e6ee;transform:scaleX(1);transform-origin:left center;pointer-events:none}
+.feedback-toast.error .feedback-lifetime{background:#ff6e8812}
+.feedback-toast.error .feedback-progress{background:#f45974}
+@keyframes feedback-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+#toast.feedback-toast.feedback-reduced:not([hidden]){animation:none!important}
+.feedback-reduced .feedback-progress{transition:none!important;transform:scaleX(1)!important}
+@media(max-width:520px){#toast.feedback-toast{bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px));gap:8px;padding:11px 10px 14px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#toast.feedback-toast:not([hidden]){animation:none!important}.feedback-progress{transition:none!important;transform:scaleX(1)!important}}

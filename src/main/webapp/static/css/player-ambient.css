@@ -1,0 +1,19 @@
+/* Upgrade the existing player halo; no additional full-screen layer or canvas. */
+@property --ambient-a{syntax:'<color>';inherits:true;initial-value:#f12447}
+@property --ambient-b{syntax:'<color>';inherits:true;initial-value:#71e6ee}
+.player-wrap[data-ambient-color="on"]{
+ --gemini-mesh:radial-gradient(ellipse at 15% 30%,var(--ambient-a),transparent 68%),radial-gradient(ellipse at 85% 70%,var(--ambient-b),transparent 68%);
+ transition:--ambient-a 1000ms ease,--ambient-b 1000ms ease;
+}
+.player-wrap[data-ambient-color="on"][data-gemini-glow]:not([data-gemini-glow="error"])::before{
+ inset:-16px;filter:blur(27px);background-image:var(--gemini-mesh);background-size:130% 130%;animation:none;will-change:opacity;transition:opacity 500ms ease;
+}
+.player-wrap[data-ambient-color="on"][data-gemini-glow]:not([data-gemini-glow="error"])::after{
+ background-image:linear-gradient(110deg,var(--ambient-a),var(--ambient-b),var(--ambient-a));animation:none;opacity:.18;
+}
+.player-wrap[data-ambient-color="on"][data-gemini-glow="playing"]{--glow-opacity:.32}
+.player-wrap[data-ambient-color="on"][data-gemini-glow="loading"]{--glow-opacity:.4}
+.player-wrap[data-ambient-color="on"][data-gemini-glow="idle"]::after{opacity:0}
+.player-wrap[data-ambient-color="on"][data-gemini-glow="error"]{--gemini-mesh:linear-gradient(110deg,#ef4444,#f97316,#dc2626)}
+.player-wrap:has(>video:fullscreen)::before,.player-wrap:has(>video:fullscreen)::after{display:none}
+@media(prefers-reduced-motion:reduce){.player-wrap[data-ambient-color="on"],.player-wrap[data-ambient-color="on"]::before,.player-wrap[data-ambient-color="on"]::after{transition:none!important;animation:none!important}}

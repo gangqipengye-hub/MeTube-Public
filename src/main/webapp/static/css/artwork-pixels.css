@@ -1,0 +1,11 @@
+/* Pixel dissolve sampled from the real artwork inside the lightbox.
+   Concept adapted from React Bits Pixel Transition:
+   https://reactbits.dev/animations/pixel-transition */
+.artwork-stage{isolation:isolate}
+.artwork-pixel-layer{position:absolute;z-index:2;display:grid;overflow:hidden;pointer-events:none;grid-template-columns:repeat(var(--apx-cols,16),minmax(0,1fr));grid-template-rows:repeat(var(--apx-rows,9),minmax(0,1fr))}
+.artwork-pixel-layer i{display:block;width:100%;height:100%;background:var(--apx-color,#1a1a20);opacity:0;transform:scale(.55);transition:opacity .16s ease,transform .18s ease;transition-delay:var(--apx-in,0ms);will-change:opacity,transform}
+.artwork-pixel-layer.is-covering i{opacity:1;transform:scale(1)}
+.artwork-pixel-layer.is-clearing i{opacity:0;transform:scale(.6)}
+.artwork-stage img.is-pixel-covering{opacity:0}
+.artwork-stage>.round-control{z-index:3}
+@media(prefers-reduced-motion:reduce){.artwork-pixel-layer{display:none}}

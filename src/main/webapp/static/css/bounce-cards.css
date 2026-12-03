@@ -1,0 +1,152 @@
+/* Bounce Cards empty-state art.
+   Three decorative mini cards behind the empty-state medallion. The module
+   (bounce-cards.js) owns transforms; this file owns the surfaces. Without
+   JavaScript the cards still rest in a static fan. */
+.empty-visual {
+  position: relative;
+  width: 176px;
+  height: 112px;
+  margin: 2px auto 14px;
+  isolation: isolate;
+}
+
+.empty-visual::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  z-index: 0;
+  width: 168px;
+  height: 104px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(113, 230, 238, .16), transparent 68%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.empty-visual .empty-icon {
+  position: absolute;
+  left: 50%;
+  top: 73px;
+  z-index: 6;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--glass-line, rgba(255, 255, 255, .14));
+  box-shadow:
+    0 14px 28px -14px rgba(0, 0, 0, .78),
+    0 0 0 5px rgba(7, 12, 19, .38);
+}
+
+.bounce-card {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 58px;
+  height: 76px;
+  border-radius: 10px;
+  will-change: transform;
+}
+
+.empty-visual:not(.is-live) .bounce-card:nth-child(1) {
+  transform: translate(-50%, -50%) translate(-34px, 5px) rotate(-12deg);
+}
+
+.empty-visual:not(.is-live) .bounce-card:nth-child(2) {
+  transform: translate(-50%, -50%) translate(0, -4px);
+}
+
+.empty-visual:not(.is-live) .bounce-card:nth-child(3) {
+  transform: translate(-50%, -50%) translate(34px, 5px) rotate(12deg);
+}
+
+.bounce-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 14px 26px -14px rgba(0, 0, 0, .78);
+  animation: bounce-card-idle 7s ease-in-out infinite;
+}
+
+.bounce-card-face::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 10px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .24);
+  box-shadow: 0 -7px 0 rgba(255, 255, 255, .1);
+}
+
+.bounce-card-face .ui-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.bounce-card--rose .bounce-card-face {
+  background: linear-gradient(165deg, rgba(239, 35, 60, .5), rgba(56, 12, 20, .92) 62%);
+  color: #ffd7dc;
+}
+
+.bounce-card--ink .bounce-card-face {
+  background: linear-gradient(165deg, rgba(92, 148, 178, .42), rgba(8, 18, 28, .94) 62%);
+  color: #cfe9f4;
+}
+
+.bounce-card--amber .bounce-card-face {
+  background: linear-gradient(165deg, rgba(223, 184, 115, .48), rgba(48, 32, 16, .94) 62%);
+  color: #ffe4b8;
+}
+
+.bounce-card:nth-child(1) .bounce-card-face {
+  animation-delay: -1.4s;
+}
+
+.bounce-card:nth-child(2) .bounce-card-face {
+  animation-delay: -3.1s;
+}
+
+.bounce-card:nth-child(3) .bounce-card-face {
+  animation-delay: -4.6s;
+}
+
+@keyframes bounce-card-idle {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 520px) {
+  .empty-visual {
+    width: 164px;
+  }
+
+  .bounce-card {
+    width: 54px;
+    height: 71px;
+  }
+
+  .empty-visual .empty-icon {
+    top: 70px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounce-card {
+    will-change: auto;
+  }
+
+  .bounce-card-face {
+    animation: none;
+  }
+}

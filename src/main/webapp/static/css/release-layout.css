@@ -1,0 +1,50 @@
+/* Scoped late overrides: retain existing glass, motion and 120 Hz policies. */
+.topbar #search-form{flex:1 1 220px;min-width:0;max-width:620px}
+.topbar #search-input{flex:1 1 0;width:0;min-width:0;max-width:100%}
+.topbar #search-form>button,.topbar>#sidebar-toggle,.topbar>#upload-button,.topbar>#visual-toggle,.topbar>#theme-toggle,.topbar>.notification-trigger,.topbar>#user-button{flex-shrink:0}
+.topbar .global-search-results{box-sizing:border-box;max-inline-size:calc(100% - 16px)}
+.topbar .global-search-results a{min-width:0;overflow-wrap:anywhere}
+.library-start-actions,.release-retry-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-width:0}
+.library-start-actions>.button,.release-retry-actions>.button{white-space:normal;min-width:0;max-width:100%}
+.release-retry{max-width:660px;margin-inline:auto;overflow-wrap:anywhere}
+html[data-clean-preview="true"] .library-start{background:linear-gradient(135deg,color-mix(in srgb,var(--bg-surface) 96%,#77aca0),var(--bg-surface));border-color:color-mix(in srgb,var(--primary) 32%,var(--border))}
+html[data-clean-preview="true"] .scene-dock,html[data-clean-preview="true"] #scene-picker{display:none}
+@media(max-width:900px){
+ .topbar #search-form{flex:1 1 160px;max-width:560px}
+}
+@media(max-width:660px){
+ .topbar #search-form{flex:1 1 0;margin:0;min-width:0}
+ .topbar #search-form>button{width:40px}
+ .topbar #search-input{padding-inline:10px}
+ .topbar #upload-button>span{display:none}
+ .topbar #upload-button{width:40px;min-width:40px;padding-inline:0}
+ .topbar .global-search-results{width:calc(100% - 16px);max-height:min(62dvh,480px)}
+ .library-start-actions>.button,.release-retry-actions>.button{flex:1 1 130px}
+ .anime-page,.cloud-music-page,.home-experience,.library-start{min-width:0}
+ .anime-search-form>*{min-width:0;max-width:100%}
+}
+
+/* Local synthetic demo: scoped to empty library; no animation or automatic import. */
+.library-demo{grid-column:1/-1;min-width:0;border-top:1px solid var(--border);padding-top:12px}
+.library-demo summary{cursor:pointer;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.library-demo p{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.library-demo [data-demo-cancel][hidden]{display:none}
+.library-demo-links>.button{font-size:12px;overflow-wrap:anywhere}
+
+/* Keep keyboard focus discernible on both glass themes and system high contrast. */
+dialog :is(button,input,select,textarea,a[href],summary):focus-visible,
+#entry-panel :is(button,input,a[href]):focus-visible,
+#visual-panel :is(button,input,a[href]):focus-visible{
+ outline:2px solid var(--text-primary);
+ outline-offset:3px;
+}
+@media(forced-colors:active){
+ dialog,#entry-panel,#visual-panel{border:1px solid CanvasText;background:Canvas;color:CanvasText}
+ dialog :is(button,input,select,textarea,a[href],summary):focus-visible,
+ #entry-panel :is(button,input,a[href]):focus-visible,
+ #visual-panel :is(button,input,a[href]):focus-visible{outline:2px solid Highlight;outline-offset:3px}
+}
+
+/* Keep focus on the auth dialog itself if all form controls are temporarily disabled. */
+#entry-panel[aria-modal="true"]:focus-visible{outline:2px solid var(--text-primary);outline-offset:-3px}
+@media(forced-colors:active){#entry-panel[aria-modal="true"]:focus-visible{outline-color:Highlight}}

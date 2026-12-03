@@ -1,0 +1,15 @@
+/* Pulse Heart. Ported from React Bits Pulse Heart; the pill surface stays on the existing .coin-menu summary so the control matches every other watch button. */
+.pulse-heart{position:relative;display:inline-flex;align-items:center;transform-origin:center;transition:transform 160ms cubic-bezier(.23,1,.32,1);outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pulse-heart[data-pressed]{transform:scale(.97)}
+.pulse-heart__pill{display:inline-flex;align-items:center;gap:8px}
+.pulse-heart__icon{display:block;width:18px;height:18px;color:var(--text-secondary);transform-origin:center;transition:color 160ms ease}
+.pulse-heart__icon .ui-icon{width:100%;height:100%;display:block}
+.pulse-heart[data-liked="true"] .pulse-heart__icon{color:var(--amber)}
+.pulse-heart[data-liked="true"]{color:var(--amber)}
+.pulse-heart__count{display:inline-flex;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.pulse-heart__count>span{display:block;height:1em;line-height:1}
+.pulse-heart__slot{position:relative;overflow:hidden}
+.pulse-heart__roll{display:flex;flex-direction:column;transition:transform 350ms cubic-bezier(.23,1,.32,1)}
+.pulse-heart__roll>span{display:block;height:1em;line-height:1}
+@media(hover:hover) and (pointer:fine){.pulse-heart[data-liked="false"]:not([data-pressed]):hover .pulse-heart__icon{color:var(--amber-soft)}}
+@media(prefers-reduced-motion:reduce){.pulse-heart,.pulse-heart__icon,.pulse-heart__roll{transition:none}}

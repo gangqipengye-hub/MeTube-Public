@@ -1,0 +1,22 @@
+/* Rotating browse modes in the home discovery eyebrow. */
+.browse-rotate {
+  display: inline-block;
+  height: 1.35em;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: #bfe7ea;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.browse-rotate .rotate-word {
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browse-rotate {
+    overflow: visible;
+  }
+}

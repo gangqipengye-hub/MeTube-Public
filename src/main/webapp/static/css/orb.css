@@ -1,0 +1,13 @@
+/* Orb behind the login form. The intro keeps its own Ember canvas; this layer
+   only occupies the form column so neither effect is hidden or restyled. */
+.auth-form-wrap.has-orb .orb-canvas{
+ position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+ pointer-events:none;opacity:.92;
+}
+.auth-form-wrap.has-orb #auth-form{position:relative;z-index:1}
+@media(max-width:900px){
+ .auth-form-wrap.has-orb .orb-canvas{opacity:.82}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-form-wrap.has-orb .orb-canvas{opacity:.8}
+}

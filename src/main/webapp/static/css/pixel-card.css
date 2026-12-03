@@ -1,0 +1,71 @@
+/* React Bits "PixelCard" adaptation. The tunables below are read back by
+ * pixel-card.js through getComputedStyle, so the stylesheet — not the script — owns
+ * the look: cell size, gap, twinkle speed, ceiling alpha, shape, glow and the
+ * origin the sweep spreads from. Palette stays in the site's blue-green field. */
+.video-card .cover,
+.artwork-card .artwork-thumb,
+.depth-carousel__card {
+  --pc-cell: 9px;
+  --pc-gap: 2px;
+  --pc-speed: 1;
+  --pc-opacity: 0.5;
+  --pc-shape: square;
+  --pc-origin: pointer;
+  --pc-glow: 0;
+  --pc-colors: #8ee9f2, #6adbb0, #d8f7ff;
+  /* The field blends against the artwork only, never against the page behind it. */
+  isolation: isolate;
+}
+
+.video-card.compact-card .cover {
+  --pc-cell: 7px;
+  --pc-opacity: 0.42;
+}
+
+.artwork-card .artwork-thumb {
+  --pc-cell: 8px;
+}
+
+/* Pale artwork cannot carry the screen-blended field: bright pixels over a bright picture
+ * read as fog, not glitter. pixel-card.js measures the mean luminance of the cover already
+ * on screen and tags the host with it, and the tag flips both ends of the look together —
+ * dark teal ink, multiplied into the light instead of added to it. */
+.video-card .cover[data-pc-tone='light'],
+.artwork-card .artwork-thumb[data-pc-tone='light'],
+.depth-carousel__card[data-pc-tone='light'] {
+  --pc-colors: #0d4a5c, #0a5f4a, #062c39;
+  /* Multiplied ink costs a pale picture far more than the same alpha of light costs a dark
+   * one, so the ceiling comes down with the flip: the grid should read as pixels popping,
+   * not as a screen drawn over the artwork. */
+  --pc-opacity: 0.3;
+}
+
+[data-pc-tone='light'] .pc-field {
+  mix-blend-mode: multiply;
+}
+
+.pc-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* The expand badge is the affordance the pointer came for, so it keeps its own layer
+ * above the field, the same way the duration chip already does on a video cover. */
+.artwork-card .artwork-thumb .artwork-open {
+  z-index: 2;
+}
+
+/* Belt and braces: the script never mounts here, but a media flip can land between
+ * two frames while a field is still collapsing. */
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .pc-field {
+    display: none;
+  }
+}
